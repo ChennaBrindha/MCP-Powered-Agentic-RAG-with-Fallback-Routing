@@ -1,0 +1,601 @@
+  FIXES ARE AVAILABLE
+8.5.5.2: WebSphere Application Server V8.5.5 Fix Pack 2 [http://www-01.ibm.com/support/docview.wss?uid=swg24037250]
+8.5.5.3: WebSphere Application Server V8.5.5 Fix Pack 3 [http://www-01.ibm.com/support/docview.wss?uid=swg24038133]
+8.5.5.4: WebSphere Application Server V8.5.5 Fix Pack 4 [http://www-01.ibm.com/support/docview.wss?uid=swg24038539]
+8.5.5.5: WebSphere Application Server V8.5.5 Fix Pack 5 [http://www-01.ibm.com/support/docview.wss?uid=swg24039425]
+8.5.5.6: WebSphere Application Server V8.5.5 Fix Pack 6 [http://www-01.ibm.com/support/docview.wss?uid=swg24040035]
+8.5.5.7: WebSphere Application Server V8.5.5 Fix Pack 7 [http://www-01.ibm.com/support/docview.wss?uid=swg24040533]
+8.5.5.8: WebSphere Application Server V8.5.5 Fix Pack 8 [http://www-01.ibm.com/support/docview.wss?uid=swg24041178]
+8.5.5.9: WebSphere Application Server V8.5.5 Fix Pack 9 [http://www-01.ibm.com/support/docview.wss?uid=swg24041819]
+8.5.5.10: WebSphere Application Server V8.5.5 Fix Pack 10 [http://www-01.ibm.com/support/docview.wss?uid=swg24042150]
+8.5.5.11: WebSphere Application Server V8.5.5 Fix Pack 11 [http://www-01.ibm.com/support/docview.wss?uid=swg24043005]
+8.5.5.12: WebSphere Application Server V8.5.5 Fix Pack 12 [http://www-01.ibm.com/support/docview.wss?uid=swg24043844]
+8.5.5.13: WebSphere Application Server V8.5.5 Fix Pack 13 [http://www-01.ibm.com/support/docview.wss?uid=swg24044479]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Fail to login to an application with exception:]
+   javax.net.ssl.SSLHandshakeException: com.ibm.jsse2.util.j:
+   PKIX path building failed:
+   java.security.cert.CertPathBuilderException: unable to find
+   valid certification path to requested target.
+   
+   The application relies on the fact that the Liberty profile
+   server sets a SSLContext created with the default SSL
+   configuration as the process's default.  When running in just
+   a Liberty Profile server all is okay.  When they run in a
+   collective a cert path error is hit.  This happens because the
+   default SSL Configuration is being used when the app make it's
+   httpsURLConnection call.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:  All users of IBM WebSphere Application      *
+   *                  Server Liberty Profile version 8.5.5        *
+   *                  Collective Members.                         *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: Fail to login to an application with    *
+   *                      SSLHandshakeException on a              *
+   *                      server with collectiveMember-1.0        *
+   *                      feature.                                *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   This problem was caused because the code setting the
+   SSLSocketFactory for the entire JVM which resulted in
+   failure to login to an application with the following
+   exception:
+   javax.net.ssl.SSLHandshakeException: com.ibm.jsse2.util.j:
+   PKIX path building failed:
+   java.security.cert.CertPathBuilderException: unable to find
+   valid certification path to requested target.
+   This can also be caused by application code doing the same
+   thing.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  We now have instance base setting of the SSL Socket factory on
+   the JMXConnector.
+   The fix for this APAR is currently targeted for inclusion in
+   fix pack 8.5.5.2. Please refer to the Recommended Updates
+   page for delivery information:
+   http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980 [http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PI05059
+   
+   
+ * REPORTED COMPONENT NAME
+   LIBERTY PROFILE
+   
+   
+ * REPORTED COMPONENT ID
+   5724J0814
+   
+   
+ * REPORTED RELEASE
+   850
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-10-30
+   
+   
+ * CLOSED DATE
+   2013-11-05
+   
+   
+ * LAST MODIFIED DATE
+   2014-03-24
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   LIBERTY PROFILE
+   
+   
+ * FIXED COMPONENT ID
+   5724J0814
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R850 PSY
+   UP
+
+ TECHNOTE (FAQ)
+
+QUESTION
+ How to generate Common Event Infrastructure events from the rule executions ? 
+How to monitor rule executions with WebSphere Business Monitor ? 
+
+ANSWER
+The decision trace captured for JRules Decision Warehouse (DW) can be customized so that Common Event Infrastructure (CEI) events are emitted whenever a ruleset, a task or a rule is executed. Based on the rule execution CEI event format, a business rule monitoring model can be defined with the WebSphere Business Monitor Development Toolkit 7.0 in WebSphere Integration Developer 7.0.
+A dashboard can then present the information in Business Space., with graphs such as:
+
+[/support/docview.wss?uid=swg21440000&aid=1] [/support/docview.wss?uid=swg21440000&aid=1]
+
+
+Instructions to generate CEI events from rule execution events:
+jrules-ceitrace.zip [/support/docview.wss?uid=swg21440000&aid=3] [/support/docview.wss?uid=swg21440000&aid=2] 
+
+ 1. Unzip the attached sample jrules-ceitrace.zip to a local folder 
+ 2. Edit the file jrules-ceitrace/build.xml and modify properties to reflect your environment : jrules.home should point to the base folder of your JRules installation and wps.home to WebSphere Process Server ( or corresponding WebSphere Integration Developer test environment ) 
+ 3. By default this sample generates CEI events without saving the decision trace in DW. If you want to have both DW persistence and CEI events emitted, replace the content of the file jrules-ceitrace/src/dvs-dw.properties with the file jrules-ceitrace/src/dvs-dw-both-dw-and-cei.properties 
+ 4. From a command line execute : ant build 
+ 5. Bundle the library jrules-ceitrace/build/jrules-ceitrace.jar with the application executing rules:  * If you are using JRules Hosted Transparent Decision Service (HTDS), in jrules-res-htds-<appserver>.ear/jrules-res-htds-<appserver>.war/WEB-INF/lib 
+     * If you are using JRules Scenario Service Provider (SSP) in jrules-ssp-<appserver>.ear/jrules-ssp-server.war/WEB-INF/lib 
+     * If you are executing rules from your application, the sample should be packaged alongside the RES session library that your application already bundles 
+    
+    
+ 6. On the ruleset(s) that you wish to monitor set the properties:  * monitoring.enabled =true 
+     * ruleset.trace.sequential.enabled = true (if you are using sequential rule tasks)
+    
+    
+
+
+Instructions to monitor rule CEI events with WebSphere Business Monitor 7: 
+wbm-jrules.zip [/support/docview.wss?uid=swg21440000&aid=5] [/support/docview.wss?uid=swg21440000&aid=4]  1. Import the attached sample wbm-jrules.zip in "WebSphere Integration Developer 7 .0 with WebSphere Business Monitor Development Toolkit 7.0" 
+ 2. Right-click on BusinessRulesMonitoring.mm monitoring model, and select Generate Monitor JEE Projects 
+ 3. Deploy the generated BusinessRuleMonitoringApplication 
+ 4. Launch Business Space, create a new page named "Business Rules" and add an "Instances" and a "Dimensions" widget 
+ 5. Configure the widgets to use "Business Rule Monitoring" as the monitoring model and choose the "Rule MC" monitoring context. Choose to display information such as "Rule Name" and "Execution Date". 
+ 6. The CEI events generated with the jrules-ceitrace sample above can then be monitored through these widgets in Business Space. A simple setup is presented here: 
+
+wbm-jrules.png [/support/docview.wss?uid=swg21440000&aid=7] [/support/docview.wss?uid=swg21440000&aid=6] 
+
+
+Notes:  * Because of issue JR35504 an installation of WebSphere Business Monitor v7.0.0.0 should be upgraded to fix pack 2, for more information see: WebSphere Business Monitor V7.0 Fix Pack 2 (7.0.0.2) [http://www-01.ibm.com/support/docview.wss?uid=swg24026057] 
+ * The creation of CEI events may require eventCreator credentials, for which either option below can be used :  * the thread invoking ruleset executions (and generating CEI events) is authenticated and has an eventCreator role 
+    * the invocation of ruleset executions happens through an EJB ( or a servlet ) with a runAs configuration to grant an eventCreator role 
+    * through the WebSphere Administration console, allow everyone to create CEI events by going in Service integration > Common Event Infrastructure > Event service > Security role to user/group mapping then select eventCreator role and map special subject Everyone 
+   
+   
+
+,  
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Integration IBM Operational Decision Manager Platform Independent 8.6, 8.5, 8.0, 7.5
+
+CWLLG0594E; PKIX; GenericREST; com.ibm.orchestrator.restcall.GenericREST TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ A "PKIX path building failed" message is seen in the IBM SmartCloud Orchestrator user interface when you click an offering on the Self-service tab. 
+
+SYMPTOM
+The following exception is received:
+
+[2/10/14 19:15:16:814 CST] 00000111 wle E CWLLG0594E: An exception occurred while initializing the runnable thread. Error:com.lombardisoftware.component.common.workflow.WorkflowProcessItemException: javax.net.ssl.SSLHandshakeException: com.ibm.jsse2.util.j: PKIX path building failed:java.security.cert.CertPathBuilderException: unable to find valid certification path to requested target in
+com.ibm.orchestrator.restcall.GenericREST
+
+at com.lombardisoftware.component.common.workflow.ExecutionJob.doJob(ExecutionJob.java:421)
+at com.lombardisoftware.server.ejb.workflow.EJBWorkflowManagerBean.doResumeWorkflowEngine(EJBWorkflowManagerBean.java:1287)
+at com.lombardisoftware.server.ejb.workflow.EJBWorkflowManagerBean.resumeProcess(EJBWorkflowManagerBean.java:407)
+at com.lombardisoftware.server.ejb.workflow.EJSRemoteStatefulEJBWorkflowManager_82478d70.resumeProcess(Unknown Source)
+at com.lombardisoftware.server.ejb.workflow._EJBWorkflowManagerInterface_St
+ub.resumeProcess(_EJBWorkflowManagerInterface_Stub.java:518)
+at com.lombardisoftware.component.common.workflow.EJBWorkflowManagerDelegat
+eDefault.resumeProcess(EJBWorkflowManagerDelegateDefault.java:144)
+at com.lombardisoftware.component.common.workflow.EJBWorkflowManagerDelegat
+eWebSphere$6.run(EJBWorkflowManagerDelegateWebSphere.java:84)
+at java.security.AccessController.doPrivileged(AccessController.java:280)
+
+
+RESOLVING THE PROBLEM
+To resolve the problem, complete the following steps: 
+
+ 1. Restart IBM Business Process Manager from the administrative console. To restart it, click Servers > All servers > SingleClusterServer1. 
+    
+    
+ 2. Stop the Deployment Manager by running the /opt/ibm/BPM/v8.5/profiles/DmgrProfile/bin/stopManager.sh command.
+    
+    
+ 3. Restart the Deployment Manager by running the /opt/ibm/BPM/v8.5/profiles/DmgrProfile/bin/startManager.sh command.
+
+
+
+You can access the Administrative Console for IBM Business Process Manager using the following URL syntax: https://<Central Server 4>:9043/ibm/console 
+Replace the <Central Server 4> variable with the address of the Center Server 4 in your environment.
+
+ TECHNOTE (FAQ)
+
+QUESTION
+ How do I increase the heap size of the JVM used to run Decision Validation Services (DVS) tests in Rule Studio? 
+
+CAUSE
+When running DVS tests from Rule Studio against a local Scenario Service Provider (SSP) service, the environment is subject to the memory limitations of the running Eclipse JVM. 
+
+You may encounter the following error: 
+
+ilog.rules.dvs.util.IlrDVSLogger error
+SEVERE: scenario provider or scenario execution threw exception !
+adding an error to the report java.lang.OutOfMemoryError: Java heap space
+
+
+ANSWER
+Use Java options, -Xms (initial heap size) and -Xmx (maximum heap size), to increase the heap size of the JVM used to launch the DVS test. 
+
+As you will be changing the default heap configuration of the JVM, we recommend that you designate a separate JRE for the DVS tests to avoid modifying the workspace default JVM options, which may impact other run configurations. 
+
+Follow the steps below: 
+
+ 1. In the DVS run configuration, under the JRE tab, select Alternate JRE. Click Installed JREs
+    [/support/docview.wss?uid=swg21427125&aid=1] [/support/docview.wss?uid=swg21427125&aid=1] 
+    
+ 2. Select a jdk of your choice and click Duplicate
+    [/support/docview.wss?uid=swg21427125&aid=2] [/support/docview.wss?uid=swg21427125&aid=2]
+    
+    
+ 3. Set Default VM arguments: use Java options, -Xms and -Xmx, to tune the JVM heap size. Name the new JRE. Click Finish. 
+    [/support/docview.wss?uid=swg21427125&aid=3] [/support/docview.wss?uid=swg21427125&aid=3]
+    
+    
+ 4. Click OK in the Preferences window. 
+ 5.  In the Run Configuration window, select the newly added JRE. Click Apply and Run.
+    [/support/docview.wss?uid=swg21427125&aid=4] [/support/docview.wss?uid=swg21427125&aid=4]
+
+ 
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Integration WebSphere ILOG JRules Modules:Rule Studio (Eclipse) Business Integration IBM Operational Decision Manager Modules:Rule Studio Platform Independent 7.5 Enterprise Business Integration IBM Operational Decision Manager Modules:Rule Studio Platform Independent 8.0 Enterprise
+
+ SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  When assimilating one appliance into another to form a
+   two-appliance collective, the assimilation task might fail. The
+   following error is displayed in the "Tasks" view of the web
+   console at the end of the page:
+   
+   info Feb 20, 2013 11:33:21 AM     Placed task into queue.
+   info Feb 20, 2013 11:33:21 AM     Task has begun running.
+   info Feb 20, 2013 11:33:21 AM     Start the assimilation process
+   with the appliance 10.1.1.136.
+   info Feb 20, 2013 11:33:22 AM     Verify the secret key of
+   10.1.1.136 is valid.
+   info Feb 20, 2013 11:33:23 AM     Request was validated, now
+   requesting the appliance 10.1.1.136 to restart.
+   info Feb 20, 2013 11:34:26 AM     Stopping the servers on
+   appliance 10.1.1.136.
+   info Feb 20, 2013 11:35:36 AM     Notify appliance 10.1.1.135 of
+   new catalog servers.
+   info Feb 20, 2013 11:36:03 AM     Stopping the servers on
+   appliance 10.1.1.135.
+   info Feb 20, 2013 11:36:03 AM     All appliances have restarted
+   with new catalog servers. Restarting 10.1.1.136 now.
+   info Feb 20, 2013 11:36:11 AM     Restarting appliance
+   10.1.1.135 with the catalog servers [10.1.1.135:2809,
+   10.1.1.136:2809].
+   info Feb 20, 2013 11:37:06 AM     The appliance 10.1.1.136 has
+   successfully restarted with the new catalog servers.
+   info Feb 20, 2013 11:37:06 AM     The appliance 10.1.1.135 has
+   successfully restarted with the new catalog servers.
+   error Feb 20, 2013 12:06:11 PM     The appliance 10.1.1.135 did
+   not restart in the allotted time.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:  Administrators of the IBM WebSphere         *
+   *                  DataPower XC10 Appliance using appliance    *
+   *                  collectives Version 2.1 and higher.         *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: The appliance assimilation task fails   *
+   *                      with an error.                          *
+   ****************************************************************
+   * RECOMMENDATION:  Install a firmware version that contains    *
+   *                  this APAR.                                  *
+   ****************************************************************
+   During assimilation, the appliance that you assimilate into the
+   new appliance (the source appliance), does not restart
+   correctly.
+   The StartHandler process for the xsa.admin command does not
+   have the system SSL properties set early enough during
+   processing, which results in the following exceptions that are
+   displayed in the xsa.admin log files:
+   [2013-03-19 19:17:11:848 EDT] 00000001 XSMBeanHelper W
+   com.ibm.ws.xsa.server.mbean.XSMBeanHelper
+   getCatalogServerConnection Failed to create connection to
+   service:jmx:rmi:///jndi/rmi://10.1.1.137:109
+   java.rmi.ConnectIOException: error during JRMP connection
+   establishment; nested exception is:
+   javax.net.ssl.SSLHandshakeException:
+   com.ibm.jsse2.util.h: PKIX path building failed:
+   java.security.cert.CertPathBuilderException: unable to find
+   valid certification path to requested target
+   at
+   sun.rmi.transport.tcp.TCPChannel.createConnection(TCPChannel.jav
+   a:298)
+   at
+   sun.rmi.transport.tcp.TCPChannel.newConnection(TCPChannel.java:1
+   96)
+   at sun.rmi.server.UnicastRef.invoke(UnicastRef.java:122)
+   at
+   javax.management.remote.rmi.RMIServerImpl_Stub.newClient(RMIServ
+   erImpl_Stub.java:53)
+   at
+   javax.management.remote.rmi.RMIConnector.getConnection(RMIConnec
+   tor.java:2338)
+   at
+   javax.management.remote.rmi.RMIConnector.connect(RMIConnector.ja
+   va:288)
+   at
+   com.ibm.ws.xsa.server.mbean.XSMBeanHelper.getCatalogServerConnec
+   tion(XSMBeanHelper.java:282)
+   at
+   com.ibm.ws.xsa.server.mbean.XSMBeanHelper.getCatalogServerConnec
+   tionFromCatalogServers(XSMBeanHelper.java:137)
+   at
+   com.ibm.ws.xsa.server.mbean.XSMBeanHelper.getPlacementServiceMBe
+   an(XSMBeanHelper.java:454)
+   at
+   com.ibm.websphere.xsa.admin.StartHandler.waitForPlacementConnect
+   ion(StartHandler.java:1649)
+   at
+   com.ibm.websphere.xsa.admin.StartHandler.startCatalogServer(Star
+   tHandler.java:1464)
+   at
+   com.ibm.websphere.xsa.admin.StartHandler.startSequence(StartHand
+   ler.java:281)
+   at
+   com.ibm.websphere.xsa.admin.StartHandler.onStartDaemon(StartHand
+   ler.java:128)
+   at sun.reflect.NativeMethodAccessorImpl.invoke0(Native
+   Method)
+   at
+   sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessor
+   Impl.java:60)
+   at
+   sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethod
+   AccessorImpl.java:37)
+   at java.lang.reflect.Method.invoke(Method.java:611)
+   at
+   zero.core.interpreter.JavaInterpreter.invoke(JavaInterpreter.jav
+   a:64)
+   at
+   zero.core.events.EventEngine.dispatch(EventEngine.java:305)
+   at
+   zero.core.events.EventEngine.fire(EventEngine.java:135)
+   at zero.core.DaemonManager.start(DaemonManager.java:90)
+   at zero.core.tasks.Run.onCliTask(Run.java:44)
+   at sun.reflect.NativeMethodAccessorImpl.invoke0(Native
+   Method)
+   at
+   sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessor
+   Impl.java:60)
+   at
+   sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethod
+   AccessorImpl.java:37)
+   at java.lang.reflect.Method.invoke(Method.java:611)
+   at
+   zero.core.interpreter.JavaInterpreter.invoke(JavaInterpreter.jav
+   a:64)
+   at
+   zero.core.events.dispatcher.EventDispatcher.invoke(EventDispatch
+   er.java:73)
+   at
+   zero.core.events.dispatcher.OneDispatcher.invoke(OneDispatcher.j
+   ava:43)
+   at
+   zero.core.events.EventEngine.dispatch(EventEngine.java:305)
+   at
+   zero.core.events.EventEngine.fire(EventEngine.java:135)
+   at zero.core.Main.fireCliTask(Main.java:368)
+   at zero.core.Main.invoke(Main.java:345)
+   at zero.core.Main.main(Main.java:113)
+   Caused by: javax.net.ssl.SSLHandshakeException:
+   com.ibm.jsse2.util.h: PKIX path building failed:
+   java.security.cert.CertPathBuilderException: unable to find
+   valid certification path to requested target
+   at com.ibm.jsse2.o.a(o.java:33)
+   at com.ibm.jsse2.SSLSocketImpl.a(SSLSocketImpl.java:649)
+   at com.ibm.jsse2.kb.a(kb.java:56)
+   at com.ibm.jsse2.kb.a(kb.java:502)
+   at com.ibm.jsse2.lb.a(lb.java:107)
+   at com.ibm.jsse2.lb.a(lb.java:570)
+   at com.ibm.jsse2.kb.s(kb.java:327)
+   at com.ibm.jsse2.kb.a(kb.java:529)
+   at com.ibm.jsse2.SSLSocketImpl.a(SSLSocketImpl.java:300)
+   at com.ibm.jsse2.SSLSocketImpl.h(SSLSocketImpl.java:403)
+   at com.ibm.jsse2.SSLSocketImpl.a(SSLSocketImpl.java:774)
+   at com.ibm.jsse2.k.write(k.java:7)
+   at
+   java.io.BufferedOutputStream.flushBuffer(BufferedOutputStream.ja
+   va:76)
+   at
+   java.io.BufferedOutputStream.flush(BufferedOutputStream.java:134
+   )
+   at
+   java.io.DataOutputStream.flush(DataOutputStream.java:117)
+   at
+   sun.rmi.transport.tcp.TCPChannel.createConnection(TCPChannel.jav
+   a:223)
+   ... 34 more
+   Caused by: com.ibm.jsse2.util.h: PKIX path building failed:
+   java.security.cert.CertPathBuilderException: unable to find
+   valid certification path to requested target
+   at com.ibm.jsse2.util.f.b(f.java:37)
+   at com.ibm.jsse2.util.f.b(f.java:15)
+   at com.ibm.jsse2.util.e.a(e.java:19)
+   at com.ibm.jsse2.pc.a(pc.java:17)
+   at com.ibm.jsse2.pc.checkServerTrusted(pc.java:85)
+   at com.ibm.jsse2.pc.b(pc.java:31)
+   at com.ibm.jsse2.lb.a(lb.java:49)
+   ... 45 more
+   Caused by: java.security.cert.CertPathBuilderException: unable
+   to find valid certification path to requested target
+   at
+   com.ibm.security.cert.PKIXCertPathBuilderImpl.buildCertPath(PKIX
+   CertPathBuilderImpl.java:642)
+   at
+   com.ibm.security.cert.PKIXCertPathBuilderImpl.engineBuild(PKIXCe
+   rtPathBuilderImpl.java:357)
+   at
+   java.security.cert.CertPathBuilder.build(CertPathBuilder.java:25
+   8)
+   at com.ibm.jsse2.util.f.b(f.java:11)
+   ... 51 more
+   The assimilation task never finishes in time, which causes the
+   error that is displayed in the "Tasks" view, and assimilation
+   fails.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The StartHandler has been corrected to set the SSL properties
+   early enough during processing to prevent the error from
+   occurring.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IC91195
+   
+   
+ * REPORTED COMPONENT NAME
+   WSDATAPOWER XC1
+   
+   
+ * REPORTED COMPONENT ID
+   5765H4200
+   
+   
+ * REPORTED RELEASE
+   210
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-04-02
+   
+   
+ * CLOSED DATE
+   2013-04-08
+   
+   
+ * LAST MODIFIED DATE
+   2013-04-08
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WSDATAPOWER XC1
+   
+   
+ * FIXED COMPONENT ID
+   5765H4200
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R210 PSY
+   UP

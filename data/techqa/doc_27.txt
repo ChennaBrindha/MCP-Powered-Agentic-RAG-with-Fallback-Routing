@@ -1,0 +1,470 @@
+Oracle; 12c TECHNOTE (FAQ)
+
+QUESTION
+ What versions of Tivoli Workload Scheduler (TWS) are supported with Oracle 12c? 
+
+ANSWER
+Oracle 12c is supported with IBM Workload Scheduler (IWS) v9.1, v9.2, and v9.3. 
+
+NOTE: You can check the compatibility of TWS with various components by using the Software Product Compatibility Reports (SPCR) website: 
+http://www.ibm.com/software/reports/compatibility/clarity/index.html [http://www.ibm.com/software/reports/compatibility/clarity/index.html]
+
+ 
+
+PRODUCT ALIAS/SYNONYM
+ Maestro
+TWS
+IWS
+TWA
+
+ TECHNOTE (FAQ)
+
+QUESTION
+Is it possible to use Oracle 12c with IBM Enterprise Integrator for Domino 9.0.1?
+
+ANSWER
+Yes, IBM Enterprise Integrator for Domino 9.0.1 supports Oracle 12c on platforms Windows 2008 / R2 / 2012, RHEL 6, SLES 11 and AIX 7.1 as native client and ODBC. You should install the Oracle 12c client as per Oracle documentation on the machine for using as native client. You can use Oracle 12c similarly as with earlier versions of Oracle.
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Based on Oracle documentation, it is always recommended to apply post-upgrade step after applying database patch. If you are using Oracle 12c or newer, it is recommended to run datapatch. If you are using Oracle 10 and 11, then you should do the @catbundle.sql psu apply. 
+
+SYMPTOM
+VA and unsupported patch detected for Oracle 12.1.0.2.0 
+
+Guardium VA and Oracle 12c datapatch
+
+
+CAUSE
+Based on Oracle documentation, it is always recommended to apply post-upgrade step after applying database patch. If you are using Oracle 12c or newer, it is recommended to run datapatch. If you are using Oracle 10 and 11, then you should do the @catbundle.sql psu apply. For more information on these post-upgrade step, please refer to Oracle support portal for more instruction. 
+
+If customer database does not show anything in the DBA_REGISTRY_SQLPATCH view, then it is likely that the DBA never applied the post database patch step. 
+
+See these Oracle references and make sure datapatch is run to make sure the database is upgraded. 
+
+https://blogs.oracle.com/UPGRADE/entry/dbua_and_datapatch_some_things [https://blogs.oracle.com/UPGRADE/entry/dbua_and_datapatch_some_things]
+
+
+
+DIAGNOSING THE PROBLEM
+VA and unsupported patch detected for Oracle 12.1.0.2.0
+
+
+
+RESOLVING THE PROBLEM
+The post-upgrade datapatch execution in Oracle 12.1.0.2 is not completed. 
+
+The solution is to apply the SQL changes manually after the DBA has completed the database upgrade to Oracle Database 12c: 
+
+ cd $ORACLE_HOME/OPatch 
+
+ ./datapatch -verbose 
+
+ 
+
+https://www.pythian.com/blog/oracle-database-12c-patching-dbms_qopatch-opatch_xml_inv-and-datapatch/ [https://www.pythian.com/blog/oracle-database-12c-patching-dbms_qopatch-opatch_xml_inv-and-datapatch/] 
+
+With Oracle 11g the latest patch is applied within the database using: 
+
+ SQL> @catbundle.sql psu apply 
+
+ 
+
+Summary 
+
+Oracle 12c introduced a new utility called datapatch which replaces the need to run the 11g command shown above. 
+
+As with Oracle 11g, you first install the patch into the Oracle Home with all services & databases down. But with Oracle Database 12c, after restarting the database, simply run datapatch from the OPatch directory: 
+
+ cd $ORACLE_HOME/OPatch 
+
+ ./datapatch -verbose 
+
+ 
+
+Now, the customer is saying that they installed a fresh new Oracle 12c and then patched the server. Then they created the database and ran select * from dba_registry_sqlpatch and no record was found. That because they did not run the datapatch step. The customer then questioned whether they need to run datapatch or not since this database is created after the server patch. That is a good question. 
+
+Let's look at the possible scenario. 
+
+If you don't run datapatch, then dba_registry_sqlpatch will have 0 row. There is no way for Guardium's Vulnerability Assessment to know if you really did patch the database or not as there is no other way to find this information by doing a JDBC connection. That is why when the Guardium test ran, it showed "Unsupported CVE database patch detected" as Guardium found nothing or potentially something that Guardium does not recognize and would not be able to parse it. Guardium cannot simply fail the test as failing it may or may not be the desired result. One can argue that I don't need to run datapatch because this database is created after the server was patched. This assumption may or may not be correct depending on how the database is created. 
+
+Therefore, Guardium recommends running the datapatch step regardless. Also this is an abnormal case where it would only happen during the first few months of your database creation. After that, you would need to patch your database on a quarterly basis to satisfy Oracle security, so you will have to run datapatch each time. 
+
+In an Oracle database, when the server is patched and a new database is created, here is what happens in dba_registry_sqlpatch 
+
+ 
+
+ SELECT VERSION, FLAGS, DESCRIPTION, BUNDLE_ID, BUNDLE_SERIES 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%B%' 
+
+ AND ACTION_TIME = (SELECT MAX(ACTION_TIME) 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%B%'); 
+
+ 
+
+ SELECT VERSION, FLAGS, DESCRIPTION, BUNDLE_ID, BUNDLE_SERIES 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%J%' 
+
+ AND ACTION_TIME = (SELECT MAX(ACTION_TIME) 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%J%'); 
+
+ 
+
+ VERSION FLAGS DESCRIPTION BUNDLE_ID BUNDLE_SERIES 
+
+ ---------- -------- -------------- ------------ ---------------- 
+
+ 0 record(s) selected [Fetch MetaData: 0ms] [Fetch Data: 0ms] 
+
+[Executed: 7/12/2016 12:55:47 PM] [Execution: 25ms] 
+
+ 
+
+VERSION FLAGS DESCRIPTION BUNDLE_ID BUNDLE_SERIES 
+
+ ---------- -------- -------------- ------------ ---------------- 
+
+0 record(s) selected [Fetch MetaData: 0ms] [Fetch Data: 0ms] 
+
+ 
+
+After running datapatch. 
+
+ 
+
+ SELECT VERSION, FLAGS, DESCRIPTION, BUNDLE_ID, BUNDLE_SERIES 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%B%' 
+
+ AND ACTION_TIME = (SELECT MAX(ACTION_TIME) 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%B%'); 
+
+ 
+
+ SELECT VERSION, FLAGS, DESCRIPTION, BUNDLE_ID, BUNDLE_SERIES 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%J%' 
+
+ AND ACTION_TIME = (SELECT MAX(ACTION_TIME) 
+
+ FROM DBA_REGISTRY_SQLPATCH 
+
+ WHERE ACTION = 'APPLY' 
+
+ AND STATUS = 'SUCCESS' 
+
+ AND VERSION = (SELECT SUBSTR(VERSION,1,LENGTH(VERSION) -2) FROM V$INSTANCE) 
+
+ AND FLAGS LIKE '%J%'); 
+
+ 
+
+VERSION FLAGS DESCRIPTION BUNDLE_ID BUNDLE_SERIES 
+
+ ---------- -------- ------------------------------------------------------- ------------ ---------------- 
+
+ 12.1.0.2 NB WINDOWS DB BUNDLE PATCH 12.1.0.2.160119(64bit):22310559 160119 PSU 
+
+ 1 record(s) selected [Fetch MetaData: 0ms] [Fetch Data: 0ms] 
+
+ 
+
+VERSION FLAGS DESCRIPTION BUNDLE_ID BUNDLE_SERIES 
+
+--------------------------------------------------------------------- ------------ ---------------- 
+
+ 12.1.0.2 UJJ WINDOWS ORACLE JAVAVM COMPONENT BUNDLE PATCH 12.1.0.2.160119(64bit):22311086 (null) (null) 
+
+ 1 record(s) selected [Fetch MetaData: 0ms] [Fetch Data: 1ms]
+
+ SECURITY BULLETIN
+
+SUMMARY
+ The IBM Emptoris Strategic Supply Management Suite, IBM Emptoris Rivermine Telecom Expense Management and IBM Emptoris Services Procurement products are affected by multiple security vulnerabilities that exist in the IBM SDK Java Technology Edition that is shipped with IBM WebSphere Application Server. The issues are disclosed in the Oracle Oct 2014 Java SE Critical Patch Update. 
+
+VULNERABILITY DETAILS
+
+CVEID: CVE-2014-3566 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-3566]
+
+DESCRIPTION: Product could allow a remote attacker to obtain sensitive information, caused by a design error when using the SSLv3 protocol. A remote user with the ability to conduct a man-in-the-middle attack could exploit this vulnerability via a POODLE (Padding Oracle On Downgraded Legacy Encryption) attack to decrypt SSL sessions and access the plaintext of encrypted connections.
+
+CVSS Base Score: 4.3
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/97013 [https://exchange.xforce.ibmcloud.com/vulnerabilities/97013] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (AV:N/AC:M/Au:N/C:P/I:N/A:N)
+
+CVEID: CVE-2014-6457 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-6457]
+
+DESCRIPTION: An unspecified vulnerability in Oracle Java SE and JRockit related to the JSSE component has partial confidentiality impact, partial integrity impact, and no availability impact.
+
+CVSS Base Score: 4
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/97148 [https://exchange.xforce.ibmcloud.com/vulnerabilities/97148] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (AV:N/AC:H/Au:N/C:P/I:P/A:N)
+
+AFFECTED PRODUCTS AND VERSIONS
+
+IBM Emptoris Contract Management 9.5 through 10.0.2.5
+IBM Emptoris Program Management 10.0.0 through 10.0.2.5
+IBM Emptoris Sourcing 10.0.0 through 10.0.2.5
+IBM Emptoris Spend Analysis 10.0.0 through 10.0.2.5
+IBM Emptoris Supplier Lifecycle Management 9.5 through 10.0.2.5
+IBM Emptoris Strategic Supply Management 10.0.0 through 10.0.2.5
+IBM Emptoris Rivermine Telecom Expense Management 6.5.x through 7.0.1
+IBM Emptoris Services Procurement 10.0.0
+
+REMEDIATION/FIXES
+An interim fix has been issued for the IBM WebSphere Application Server which will upgrade the IBM Java Development Kit to a version which is not susceptible to this vulnerability. Customers running any of the IBM Emptoris products listed above should apply the interim fix to all IBM WebSphere Application Server installations that are used to run IBM Emptoris applications. See Security Bulletin: Multiple vulnerabilities in IBM Java SDK affect WebSphere Application Server Oct 2014 CPU [https://www-304.ibm.com/support/docview.wss?uid=swg21687740] [http://www-01.ibm.com/support/docview.wss?uid=swg21663938] for more details on upgrade versions. 
+
+Select the appropriate WebSphere application server fix based on the version being used for IBM Emptoris product version. The following table lists the IBM Emptoris application versions along with the corresponding required version of IBM WebSphere Application Server and a link to the corresponding fix version where further installation instructions are provided.
+
+
+
+
+Emptoris Product Version WebSphere Version Interim Fix 9.5.x.x 8.0.0.x PI27100: SHIP JAVA 6/26 SR8 FP2 FOR WSAS V8.0.0.X [https://www-304.ibm.com/support/docview.wss?uid=swg24038812] 10.0.0.x, 10.0.1.x 8.5.0.x PI27099: SHIP JAVA 6/26 SR8 FP2 FOR WSAS V8.5.0.X AND V8.5.5.X [https://www-304.ibm.com/support/docview.wss?uid=swg24038811] 10.0.2.x 8.5.5.x PI27099: SHIP JAVA 6/26 SR8 FP2 FOR WSAS V8.5.0.X AND V8.5.5.X [https://www-304.ibm.com/support/docview.wss?uid=swg24038811] 6.5, 6.5.1 8.0.0.x PI20798: SHIP JAVA 6/26 SR8 FP1 FOR WSAS V8.0.0.X [http://www-01.ibm.com/support/docview.wss?uid=swg24038093] 6.5.1.1 8.5.0.x JRE 6
+PI27099: SHIP JAVA 6/26 SR8 FP2 FOR WSAS V8.5.0.X AND V8.5.5.X [https://www-304.ibm.com/support/docview.wss?uid=swg24038811] 
+
+JRE 7
+PI27097: SHIP JAVA 7.1 SR2 FOR WSAS V8.4.4.2 and higher [https://www-304.ibm.com/support/docview.wss?uid=swg24038809]
+OR
+PI27098: SHIP JAVA 7 SR8 FOR WSAS V8.5.0.X AND V8.5.5.X [https://www-304.ibm.com/support/docview.wss?uid=swg24038810] 6.5.1.2, 7.0.0.x, 7.0.1.x 8.5.5.x JRE 6
+PI27099: SHIP JAVA 6/26 SR8 FP2 FOR WSAS V8.5.0.X AND V8.5.5.X [https://www-304.ibm.com/support/docview.wss?uid=swg24038811] 
+
+JRE 7
+PI27097: SHIP JAVA 7.1 SR2 FOR WSAS V8.4.4.2 and higher [https://www-304.ibm.com/support/docview.wss?uid=swg24038809]
+OR
+[https://www-304.ibm.com/support/docview.wss?uid=swg24038810]PI27098: SHIP JAVA 7 SR8 FOR WSAS V8.5.0.X AND V8.5.5.X [https://www-304.ibm.com/support/docview.wss?uid=swg24038810] WORKAROUNDS AND MITIGATIONS
+None
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+REFERENCES
+Complete CVSS v2 Guide [http://www.first.org/cvss/v2/guide] 
+On-line Calculator v2 [http://nvd.nist.gov/CVSS-v2-Calculator] 
+Security Bulletin: Multiple vulnerabilities in current releases of the IBM® SDK, Java™ Technology Edition [http://www-01.ibm.com/support/docview.wss?uid=swg21688283] 
+RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/psirt] 
+
+CHANGE HISTORY
+ 23rd, January 2015 - Original version published 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY. 
+
+
+
+
+
+Cross reference information Segment Product Component Platform Version Edition Commerce Emptoris Contract Management Commerce Emptoris Program Management Commerce Emptoris Services Procurement Commerce Emptoris Sourcing Commerce Emptoris Spend Analysis Commerce Emptoris Supplier Lifecycle Management
+
+  A FIX IS AVAILABLE
+Rational Insight Fix Pack 7 (1.1.1.7) for 1.1.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24039168]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  The Jazz Reporting Service (JRS) gives an error if Oracle 12c is
+   used as the database, and fails to connect with the following
+   error message:
+   
+   "Data source connection test failed: CRRGW5548E An
+   com.ibm.team.integration.reporting.db.exception.DbAccessExceptio
+   n error occurred when validating the database connection, caused
+   by !CRRGW6011E Database version detected is "Oracle Database 12c
+   Enterprise Edition Release 12.1.0.2.0 - 64bit Production With
+   the Partitioning, OLAP, Advanced Analytics and Real Application
+   Testing options" but Oracle 10.2.0.0 or 11.2.0.2 or later is
+   required"
+   
+   The workaround is to ignore the version check by adding
+   com.ibm.team.datawarehouse.db.override.versioncheck=true to the
+   app.properties file to ignore the version check.
+   
+   Refer to the following defect work item for details:
+   
+   https://jazz.net/jazz/resource/itemName/com.ibm.team.workitem.Wo [https://jazz.net/jazz/resource/itemName/com.ibm.team.workitem.Wo]
+   rkItem/339475
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:                                              *
+   * Users using version prior to 6.0                             *
+   ****************************************************************
+   * PROBLEM DESCRIPTION:                                         *
+   * Version check fails for Oracle 12c data warehouse            *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  Solution:
+   The Oracle driver code in JRS was only supporting versions 10g
+   and 11g of the database. Support for a 12c database was added.
+   In addition, the JRS driver now allows versions 11.2+ and 12.1+
+   of the Oracle JDBC driver.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PI42042
+   
+   
+ * REPORTED COMPONENT NAME
+   JAZZ REPT SERVI
+   
+   
+ * REPORTED COMPONENT ID
+   RATLJRS00
+   
+   
+ * REPORTED RELEASE
+   600
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt / Xsystem
+   
+   
+ * SUBMITTED DATE
+   2015-05-29
+   
+   
+ * CLOSED DATE
+   2015-06-26
+   
+   
+ * LAST MODIFIED DATE
+   2015-06-26
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+    PI41944
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   JAZZ REPT SERVI
+   
+   
+ * FIXED COMPONENT ID
+   RATLJRS00
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R600 PSY
+   UP

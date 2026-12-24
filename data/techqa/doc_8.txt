@@ -1,0 +1,190 @@
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ I have encountered program crashes and unexplained assertion errors while trying to run a a linear mixed-model analysis (MIXED command) in Statistics 18.0. I know my data is structured properly, with a single row for each data point and with no duplication of the combinations of repeated (within-subject) factor levels within the cases for each subject. However, I get a processor crash and "program terminating" message whenever I try to run the analysisit. Immediately following the log of the MIXED command in the output viewer is the message:
+
+" _ASSERT(qfirst) failed in mxceff "
+
+This message is followed by some messages regarding resources used and the following termination message:
+
+"Warnings
+Undefined error #91 - Cannot open text file "C:\Program Files\SPSSInc\PASWStatistics18\lang\en\spss.err": No such file or directory
+This is an error from which Statistics cannot recover.
+The Statistics run will terminate now."
+
+
+A colleague has run the same analysis with the same data set on his own computer and not encountered the error. What does the message mean and why is the crash triggered on my computer? 
+
+RESOLVING THE PROBLEM
+A program defect was filed with SPSS Development. Technical Support was unable to replicate the crash. SPSS Development was able to trigger ASSERT_ warnings with program crashes by renaming the spss.err file that was mentioned in the later part of your error messages. They have made program changes to avoid such crashes in the future. However, they were unable to replicate the error in the context of running the customer's MIXED syntax on the customer's data. 
+
+The customer has since reported that all of the computers involved in these crashes had Iolo System Mechanic Professional installed. Subsequent runs of the same analysis on computers without System Mechanic ran without error messages or crashes. Users that experience system crashes with the message:
+
+_ASSERT(qfirst) failed in mxceff
+
+should examine the computer to see if Iolo System Mechanic is installed. If so, try the analysis on a computer without System Mechanic.
+
+RELATED INFORMATION
+ Need more help? Our Statistics forum is Live! [https://developer.ibm.com/answers/topics/statistics.html?smartspace=predictive-analytics]
+
+
+ 
+
+HISTORICAL NUMBER
+ 91124
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ I have placed my IBM SPSS product installation CD in my computers CD/DVD drive, but I can't install my software. Either the CD just spins and the product installation menu never appears or, if the installation menu appears, I select the 'install' option, but the product does not install. What can I do? 
+
+RESOLVING THE PROBLEM
+There are a number of possible causes for this symptom. The following instructions are designed to guide you through resolving most common causes.
+
+The two most common types of problems are:
+
+(1) Upon inserting the IBM SPSS product installation CD, no menu appears providing you with the option to install SPSS. 
+(2) Upon inserting the IBM SPSS product installation CD, a menu appears allowing you to select the option to install my IBM SPSS product. However, after selecting this option the SPSS program does not install.
+
+If the problem you are experiencing is more like (1) go to (A1).
+If the problem you are experiencing is more like (2), select the "Browse the CD ROM" option and see instructions in (B1)
+
+(A1)
+If available, insert the IBM SPSS product installation CD in a different computer.
+If the same problem occurs, see instructions in (A2).
+If the problem does not occur, see instructions in (B1).
+
+(A2)
+Remove the IBM SPSS product installation CD.
+If disk is clean and without cracks, see instructions in (A4).
+If the IBM SPSS product installation CD is not clean, see instructions in section (A3)
+If the IBM SPSS product installation CD is cracked, contact your software vendor to request a replacement.
+
+(A3)
+Use soap, warm water and a soft cloth that is not abrasive to clean the surface.
+Thoroughly dry with a clean, soft cloth.
+Verify that all foreign material has been removed.
+Reinsert the the IBM SPSS product installation CD . 
+If the installation menu still does not appear, see instructions in (A4)
+If the installation menu appears, select the "Browse the CD ROM" option and see instructions in (B1)
+
+(A4)
+Open My Computer (XP) or Computer (Vista) or Finder (Macintosh).
+Browse to CD drive.
+If you can view the files/folders on the CD, see instructions in (B1a) for Microsoft Windows operating systems OR (B1b) for Apple Macintosh operating systems.
+If you can not view the files or folders on the CD, see instructions in (A5)
+
+(A5)
+Remove the the IBM SPSS product installation CD .
+Locate another program installation CD from another product.
+Insert the CD.
+If the alternate CD starts normally, contact your vendor for a replacement SPSS installation CD.
+If the alternative CD does not start normally, you may be experiencing a problem with your drive which may require technical assistance to correct.
+
+(B1a)
+Locate the folder labeled 'SPSS' or 'Statistics' (without quotes).
+Right-click on the folder.
+Select the Copy menu option.
+Minimize the window where the CD files appear.
+Go to your Windows or Macintosh Desktop (which appears when you boot the computer).
+Right-click on an open area of the Windows Desktop (not on a folder).
+Select the Paste menu option.
+Wait for your computer to complete copying the folder and included files.
+If the SPSS folder and included files copies successfully, there should be a folder labeled 'SPSS' or 'Statistics' (without quotes) on your Windows Desktop. See instructions in (B2a).
+If the folder and included files do not copy successfully, contact SPSS Technical Support.
+
+(B1b)
+Locate the folder labeled 'SPSS' or 'Statistics' (without quotes).
+Drag (or copy) the folder to your Macintosh Desktop.
+If the SPSS folder and included files copies successfully, there should be a folder labeled 'SPSS' or 'Statistics' (without quotes) on your Macintosh Desktop. See instructions in (B2b).
+If the folder and included files do not copy successfully, contact SPSS Technical Support.
+
+(B2a)
+Double-click the SPSS folder located on your Windows Desktop.
+Vista users: Right-click on the file labeled 'Setup' (without quotes) and select the 'Run as administrator' (without quotes) menu option.
+XP users: Double-click on the file labeled 'Setup' (without quotes).
+Install the software providing the correct responses when prompted.
+If SPSS installs normally, proceed to license your product in the normal manner.
+If SPSS does not install normally, contact SPSS Technical Support.
+
+(B2b)
+Open the 'SPSS' or 'Statistics' folder.
+Locate the file whose label includes 'Installer'.
+(This file should be a 'disk image' file with the file extension of 'dmg'.)
+Double-click the 'dmg' file.
+Another file with the name 'Installer' should appear in a separate window.
+(This file should be an 'application' file with the file extension of 'app'.)
+Drag the 'app' file to your Desktop.
+Double-click this file.
+The installation process should begin.
+Install the software providing the correct responses when prompted
+
+RELATED INFORMATION
+ Need more help? Our Statistics forum is Live! [https://developer.ibm.com/answers/topics/statistics.html?smartspace=predictive-analytics]
+
+
+ 
+
+HISTORICAL NUMBER
+ 79748
+
+ TECHNOTE (FAQ)
+
+QUESTION
+ I have SPSS AMOS installed on my Windows computer. I do not have SPSS Statistics installed on that computer but I oftern receive SPSS Statistics data files (.sav) to analyze. When I try to view the data, either from the File->Data Files dialog in AMOS or by the View Data choice in the IBM SPSS AMOS section of the Start->All Programs menu, I receive a message that SPSS Base must be installed to view an SPSS data file in AMOS. 
+
+ANSWER
+The message is correct. When you choose View Data in AMOS and point to an SPSS Statistics data file (.sav), SPSS Statistics is launched with the data viewer forward. If SPSS Statistics is not installed, then the error message will be printed. (Several years ago, the facilities that used to be packaged as the Base module were divided in previo into the Core, which includes the Data Viewer, and the Base Module, which includes procedures such as Frequencies, Correlations and Linear Regression. The core would be enough to launch the Data Viewer from AMOS). 
+
+RELATED INFORMATION
+ Need more help? Our AMOS forum is Live! [https://developer.ibm.com/answers/search.html?f=&type=question&redirect=search%2Fsearch&sort=relevance&q=%2B[amos]]
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ I am using Statistics 17 was sent a licence file (lservrc) by Technical Support/Licensing to correct a license error.
+
+After saving this file to my Statistics installation directory, starting Statistics will result in error 7001 symptom 18.
+
+I tried right clicking on Statistics then "Run as Administrator" but I still receive the same error. 
+
+RESOLVING THE PROBLEM
+The workaround is to turn off "Hide extension for known files types", then rename lservrc to it's correct state.
+
+For Windows XP - Open "My Computer" > "Tools" > "Folder Options"
+For Windows Vista - Open "Computer" > "Organise" > "Folder and Search Options".
+
+Once extensions are viewable, open the Statistics 17 installation directory, default being: C:\Program Files\SPSSinc\Statistics17 or \PASWStatistics17.
+Right click the file 'lservrc.txt' / 'lservrc.dat' and rename it to just 'lservrc'
+You should now be able to restart Statistics
+
+RELATED INFORMATION
+ Need more help? Our AMOS forum is Live! [https://developer.ibm.com/answers/search.html?f=&type=question&redirect=search%2Fsearch&sort=relevance&q=%2B[amos]]
+
+
+ 
+
+HISTORICAL NUMBER
+ 86020
+
+SPSS Support Acquisition Statistics Stats Grad Pack Student TECHNOTE (FAQ)
+
+QUESTION
+ Where do I get support for IBM SPSS Student Version or Graduate Pack software? 
+
+ANSWER
+Step 1: 
+For installation & licensing issues on Student version and Graduate pack, contact your vendor. 
+
+ * Hearne [http://www.hearne.software/Software/SPSS-Grad-Packs-for-Students-by-IBM/FAQ] 
+ * On the Hub [http://onthehub.com/] 
+ * StudentDiscounts.com [http://studentdiscounts.com/contact-us.aspx] 
+ * JourneyEd [https://www.journeyed.com/contact] 
+ * thinkEDU [https://thinkedu.desk.com/] 
+ * Studica [http://www.studica.com/technical-support]
+
+
+
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Analytics SPSS Amos Windows Not Applicable Grad Pack, Shrinkwrap, Campus Business Analytics SPSS Modeler Platform Independent Not Applicable Business Analytics SPSS Text Analytics for Surveys Windows Not Applicable Business Analytics SPSS Statistics Platform Independent Not Applicable Campus Edition, Grad Pack, Student Version

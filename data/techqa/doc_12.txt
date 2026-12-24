@@ -1,0 +1,295 @@
+ SECURITY BULLETIN
+
+SUMMARY
+ OpenSSL vulnerabilities were disclosed on December 7, 2017 by the OpenSSL Project. OpenSSL is used by IBM SDK for Node.js. IBM SDK for Node.js has addressed the applicable CVEs. 
+
+VULNERABILITY DETAILS
+CVEID:CVE-2017-3737 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-3737]
+DESCRIPTION:OpenSSL could allow a remote attacker to bypass security restrictions, caused by a flaw in the \"error state\" mechanism when directly calling SSL_read() or SSL_write() for an SSL object after receiving a fatal error. An attacker could exploit this vulnerability to bypass the decryption or encryption process and perform unauthorized actions.
+CVSS Base Score: 5.3
+CVSS Temporal Score: Seehttps://exchange.xforce.ibmcloud.com/vulnerabilities/136077 [https://exchange.xforce.ibmcloud.com/vulnerabilities/136077]for more information
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N)
+
+CVEID: CVE-2017-3738 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-3738]
+DESCRIPTION:OpenSSL could allow a remote attacker to obtain sensitive information, caused by an overflow bug in the AVX2 Montgomery multiplication procedure used in exponentiation with 1024-bit moduli. An attacker could exploit this vulnerability to obtain information about the private key. Note: In order to exploit this vulnerability, the server would have to share the DH1024 private key among multiple clients, which is no longer an option since CVE-2016-0701.
+CVSS Base Score: 3.1
+CVSS Temporal Score: Seehttps://exchange.xforce.ibmcloud.com/vulnerabilities/136078 [https://exchange.xforce.ibmcloud.com/vulnerabilities/136078]for more information
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N) 
+
+AFFECTED PRODUCTS AND VERSIONS
+These vulnerabilities affect IBM SDK for Node.js v4.8.6.0 and earlier releases.
+These vulnerabilities affect IBM SDK for Node.js v6.12.0.0 and earlier releases.
+These vulnerabilities affect IBM SDK for Node.js v8.9.0.0 and earlier releases.
+
+REMEDIATION/FIXES
+The fixes for these vulnerabilities are included in IBM SDK for Node.js v4.8.7.0 and subsequent releases.
+The fixes for these vulnerabilities are included in IBM SDK for Node.js v6.12.2.0 and subsequent releases.
+The fixes for these vulnerabilities are included in IBM SDK for Node.js v8.9.3.0 and subsequent releases.
+
+IBM SDK for Node.js can be downloaded, subject to the terms of the developerWorks license, fromhere [http://www.ibm.com/developerworks/web/nodesdk/].
+
+IBM customers requiring an update for an SDK shipped with an IBM product should contactIBM support [http://www.ibm.com/support/], and/or refer to the appropriate product security bulletin.
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+REFERENCES
+Complete CVSS v3 Guide [http://www.first.org/cvss/user-guide] 
+On-line Calculator v3 [http://www.first.org/cvss/calculator/3.0] 
+
+RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/psirt] 
+Node.js 4.8.7 [https://nodejs.org/en/blog/release/v4.8.7/] Node.js 6.12.2 [https://nodejs.org/en/blog/release/v6.12.2/] 
+
+Node.js 8.9.3 [https://nodejs.org/en/blog/release/v8.9.3/]
+
+
+CHANGE HISTORY
+ December 22 2017: Original version published
+January 30 2018: Corrected CVSS reference 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY.
+
+ SECURITY BULLETIN
+
+SUMMARY
+ This bulletin describes CVE-2015-3197 that was reported on January 26, 2015 by the OpenSSL Project, plus two additional vulnerabilities. 
+
+VULNERABILITY DETAILS
+CVEID:CVE-2015-3197 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-3197]
+DESCRIPTION:OpenSSL could allow a remote attacker to conduct man-in-the-middle attacks, caused by the use of weak Diffie-Hellman parameters based on unsafe primes that are generated and stored in X9.42-style parameter files. By performing multiple handshakes using the same private DH exponent, an attacker could exploit this vulnerability to conduct man-in-the-middle attacks.
+CVSS Base Score: 5.4
+CVSS Temporal Score: Seehttps://exchange.xforce.ibmcloud.com/vulnerabilities/110235 [https://exchange.xforce.ibmcloud.com/vulnerabilities/110235] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N)
+
+CVE-ID: CVE-2016-2086 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-2086]
+DESCRIPTION: Node.js is vulnerable to HTTP request smuggling, caused by the improper handling of the Content-Length header. A remote attacker could send a specially-crafted request in a malformed chunked header to the Web server to cause multiple processing conflicts on the servers. An attacker could exploit this vulnerability to poison the web cache, bypass web application firewall protection, and conduct XSS attacks.
+CVSS Base Score: 6.100
+CVSS Temporal Score: https://exchange.xforce.ibmcloud.com/vulnerabilities/110530 [https://exchange.xforce.ibmcloud.com/vulnerabilities/110530] for more information
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N)
+
+CVE-ID: CVE-2016-2216 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-2216]
+DESCRIPTION: Node.js is vulnerable to HTTP response splitting attacks, caused by improper validation of user-supplied input when processing malicious requests. A remote attacker could exploit this vulnerability to inject arbitrary HTTP headers containing unicode charactesr and cause the server to return a split response, once the URL is clicked. This would allow the attacker to perform further attacks, such as Web cache poisoning or cross-site scripting, and possibly obtain sensitive information.
+CVSS Base Score: 6.100
+CVSS Temporal Score: https://exchange.xforce.ibmcloud.com/vulnerabilities/110529 [https://exchange.xforce.ibmcloud.com/vulnerabilities/110529] for more information
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N) 
+
+AFFECTED PRODUCTS AND VERSIONS
+These vulnerabilities affect IBM SDK for Node.js v1.1.0.18 and earlier releases. 
+
+These vulnerabilities affect IBM SDK for Node.js v1.2.0.8 and earlier releases. 
+A subset of these vulnerabilities affect IBM SDK for Node.js v4.2.6.0 and earlier releases. See Remediation/Fixes section for details.
+
+REMEDIATION/FIXES
+ 
+
+CVE ID Fixed IBM SDK for Node.js releases 1.1.x 1.2.x 4.x CVE-2015-3197 1.1.0.19 1.2.0.9 N/A CVE-2016-2086 1.1.0.19 1.2.0.9 4.3.0.0 CVE-2016-2216 1.1.0.19 1.2.0.9 4.3.0.0 
+IBM SDK for Node.js can be downloaded, subject to the terms of the developerWorks license, from here [http://www.ibm.com/developerworks/web/nodesdk/]. 
+
+IBM customers requiring an update for an SDK shipped with an IBM product should contact IBM support [http://www.ibm.com/support/], and/or refer to the appropriate product security bulletin. WORKAROUNDS AND MITIGATIONS
+CVE-2015-3197 only applies to IBM SDK for Node.js v1.1.x and 1.2.x if the --enable-ssl2 command line argument is being used. This option is not enabled by default.
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+REFERENCES
+Complete CVSS v3 Guide [http://www.first.org/cvss/user-guide] 
+On-line Calculator v3 [http://www.first.org/cvss/calculator/3.0] RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/PSIRT] Node.js 0.10.42 [https://nodejs.org/en/blog/release/v0.10.42/] 
+Node.js 0.12.10 [https://nodejs.org/en/blog/release/v0.12.10/] 
+Node.js 4.3.0 [https://nodejs.org/en/blog/release/v4.3.0/] 
+Node.js February 2016 Security Release [https://nodejs.org/en/blog/vulnerability/february-2016-security-releases/] CHANGE HISTORY
+ February 16 2016: Original version published 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY.
+
+ SECURITY BULLETIN
+
+SUMMARY
+ OpenSSL vulnerabilities were disclosed on November 2, 2017 by the OpenSSL Project. OpenSSL is used by IBM SDK for Node.js. IBM SDK for Node.js has addressed the applicable CVEs. 
+
+VULNERABILITY DETAILS
+CVEID:CVE-2017-3735 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-3735]
+Description:OpenSSL could allow a remote attacker to obtain sensitive information, caused by an error while parsing an IPAdressFamily extension in an X.509 certificate. An attacker could exploit this vulnerability to trigger an out-of-bounds read, resulting in an incorrect text display of the certificate.
+CVSS Base Score: 4.3
+CVSS Temporal Score:https://exchange.xforce.ibmcloud.com/vulnerabilities/131047 [https://exchange.xforce.ibmcloud.com/vulnerabilities/131047] for more information
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N)
+
+CVEID: CVE-2017-3736 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-3736]
+DESCRIPTION: OpenSSL could allow a remote attacker to obtain sensitive information, caused by a carry propagation flaw in the the x86_64 Montgomery squaring function bn_sqrx8x_internal(). An attacker with online access to an unpatched system could exploit this vulnerability to obtain information about the private key.
+CVSS Base Score: 5.9
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/134397 [https://exchange.xforce.ibmcloud.com/vulnerabilities/134397] for more information
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N)
+
+AFFECTED PRODUCTS AND VERSIONS
+These vulnerabilities affect IBM SDK for Node.js v4.8.5.0 and earlier releases.
+These vulnerabilities affect IBM SDK for Node.js v6.11.5.0 and earlier releases.
+These vulnerabilities affect IBM SDK for Node.js v8.9.0.0 and earlier releases.
+
+REMEDIATION/FIXES
+The fixes for these vulnerabilities are included in IBM SDK for Node.js v4.8.6.0 and subsequent releases.
+The fixes for these vulnerabilities are included in IBM SDK for Node.js v6.12.0.0 and subsequent releases.
+The fixes for these vulnerabilities are included in IBM SDK for Node.js v8.9.3.0 and subsequent releases.
+
+IBM SDK for Node.js can be downloaded, subject to the terms of the developerWorks license, fromhere [http://www.ibm.com/developerworks/web/nodesdk/].
+
+IBM customers requiring an update for an SDK shipped with an IBM product should contactIBM support [http://www.ibm.com/support/], and/or refer to the appropriate product security bulletin.
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+REFERENCES
+Complete CVSS v3 Guide [http://www.first.org/cvss/user-guide] 
+On-line Calculator v3 [http://www.first.org/cvss/calculator/3.0] 
+
+RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/psirt] 
+Node.js 4.8.6 [https://nodejs.org/en/blog/release/v4.8.6/] Node.js 6.12.0 [https://nodejs.org/en/blog/release/v6.12.0/] 
+
+Node.js 8.9.1 [https://nodejs.org/en/blog/release/v8.9.1/]
+
+
+CHANGE HISTORY
+ December 22 2017: Original version published 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY.
+
+ SECURITY BULLETIN
+
+SUMMARY
+ Vulnerabilities in .NET Core, ASP.NET Core Could Allow Elevation of Privilege. Vulnerabilities in Node.js and the c-ares library were disclosed on July 11 2017 by the Node.js Foundation. IBM SDK for Node.js has addressed the applicable CVEs. 
+
+VULNERABILITY DETAILS
+CVEID: CVE-2017-0256 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-0256]
+DESCRIPTION: Microsoft ASP.NET Core could allow a remote attacker to conduct spoofing attacks, caused by improper validation of user supplied input.
+CVSS Base Score: 6.5
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/125327 [https://exchange.xforce.ibmcloud.com/vulnerabilities/125327] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N) 
+
+CVEID: CVE-2017-0249 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-0249]
+DESCRIPTION: Microsoft ASP.NET Core could allow a remote attacker to gain elevated privileges on the system, caused by improper validation of user supplied input.
+CVSS Base Score: 8.4
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/125299 [https://exchange.xforce.ibmcloud.com/vulnerabilities/125299] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H) 
+
+CVEID: CVE-2017-0247 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-0247]
+DESCRIPTION: Microsoft ASP.NET Core is vulnerable to a denial of service, caused by improper validation of web requests in the TextEncoder.EncodeCore function. By inserting specially-crafted content into any system using the function to encode content, a remote attacker could exploit this vulnerability to prevent any page delivering the content from loading.
+CVSS Base Score: 3.6
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/125297 [https://exchange.xforce.ibmcloud.com/vulnerabilities/125297] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:L)
+
+CVEID: CVE-2017-1000381 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-1000381]
+DESCRIPTION: c-ares could allow a remote attacker to obtain sensitive information, caused by an out-of-bounds read in the ares_parse_naptr_reply() function when parsing NAPTR responses. By sending specially crafted DNS response packet, an attacker could exploit this vulnerability to read memory outside of the given input buffer and cause a denial of service.
+CVSS Base Score: 6.5
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/128625 [https://exchange.xforce.ibmcloud.com/vulnerabilities/128625] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L) 
+
+CVEID: CVE-2017-11499 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-11499]
+DESCRIPTION: Node.js is vulnerable to a denial of service, caused by a flaw related to constant HashTable seeds. A remote attacker could exploit this vulnerability to flood the hash and cause a denial of service.
+CVSS Base Score: 7.5
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/129465 [https://exchange.xforce.ibmcloud.com/vulnerabilities/129465] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+
+AFFECTED PRODUCTS AND VERSIONS
+These vulnerabilities affect ASP.NET Core in IBM Bluemix v1.0.20 and earlier releases.
+
+You can also find this file through the command-line Cloud Foundry client by running the following command:
+
+cf ssh <appname> -c cat staging_info.yml
+
+Look for the following lines:
+{"detected_buildpack":"ASP.NET Core (buildpack-v1.xxx)","start_command":"cd . \u0026\u0026 dotnet dotnetstarter.dll --server.urls http://0.0.0.0:${PORT}" [http://0.0.0.0:$%7Bport%7D'/]}
+
+If the buildpack version is not at least v1.0.22 your application may be vulnerable.
+
+REMEDIATION/FIXES
+You will need to restage (or re-push) your application using the ASP.NET Core Buildpack v1.0.22.
+
+WORKAROUNDS AND MITIGATIONS
+None.
+
+ADDITIONAL BLUEMIX ALERT INFORMATION
+Monitor the Bluemix console (https://console.ng.bluemix.net/status/ [https://console.ng.bluemix.net/status/]) for additional important product alerts. 
+
+REFERENCES
+Complete CVSS v3 Guide [http://www.first.org/cvss/user-guide] 
+On-line Calculator v3 [http://www.first.org/cvss/calculator/3.0] 
+
+RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/psirt] 
+
+CHANGE HISTORY
+ August 17 2017: Original version published 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY.
+
+node.js; nodejs; vulnerable; vulnerability; cordova SECURITY BULLETIN
+
+SUMMARY
+ Portions of IBM Rational Application Developer for WebSphere Software are shipped as a component of Rational Developer for i (RPG and COBOL + Modernization Tools, Java and EGL editions), and Rational Developer for AIX and Linux. Information about a security vulnerability affecting Rational Application Developer has been published in a security bulletin. 
+
+VULNERABILITY DETAILS
+ 
+
+Subscribe to My Notifications to be notified of important product support alerts like this.  * Follow this link [https://www.ibm.com/systems/support/myview/subscription/css.wss/subscriptions?methodName=startSearchToSubscribe&uctug_rational_dcfsbblurb_2013-11-05_myn_adoption_promo] for more information (requires login with your IBM ID)
+
+
+Review Security Bulletin: Multiple vulnerabilities affecting the IBM SDK for Node.js used by the Cordova platform packaged with Rational Application Developer (CVE-2014-3508 CVE-2014-5139 CVE-2014-3509 CVE-2014-3505 CVE-2014-3506 CVE-2014-3507 CVE-2014-3510 CVE-2014-3511 CVE-2014-3512 CVE-2014-5256) [http://www.ibm.com/support/docview.wss?uid=swg21685467] for vulnerability details. AFFECTED PRODUCTS AND VERSIONS
+ 
+
+Affected Product and Version(s) Product and Version shipped as a component IBM Rational Developer for i v9.1, RPG and COBOL + Modernization Tools, Java Edition Rational Application Developer 9.1 IBM Rational Developer for i v9.1, RPG and COBOL + Modernization Tools, EGL Edition Rational Application Developer 9.1 IBM Rational Developer for AIX and Linux v9.1, AIX COBOL Edition Rational Application Developer 9.1 IBM Rational Developer for AIX and Linux v9.1, C/C++ Edition Rational Application Developer 9.1 REMEDIATION/FIXES
+Review the Remediation/Fixes section of Security Bulletin: Multiple vulnerabilities affecting the IBM SDK for Node.js used by the Cordova platform packaged with Rational Application Developer (CVE-2014-3508 CVE-2014-5139 CVE-2014-3509 CVE-2014-3505 CVE-2014-3506 CVE-2014-3507 CVE-2014-3510 CVE-2014-3511 CVE-2014-3512 CVE-2014-5256) [http://www.ibm.com/support/docview.wss?uid=swg21685467] for instructions on obtaining the fix for this issue.
+
+WORKAROUNDS AND MITIGATIONS
+None
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+REFERENCES
+Complete CVSS v2 Guide [http://www.first.org/cvss/v2/guide] 
+On-line Calculator v2 [http://nvd.nist.gov/CVSS-v2-Calculator] OpenSSL Project vulnerability website [http://www.openssl.org/news/vulnerabilities.html] RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/PSIRT] ACKNOWLEDGEMENT
+None 
+
+CHANGE HISTORY
+ * 21 October 2014: Original copy published 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY.
+
+ 
+
+
+Cross reference information Segment Product Component Platform Version Edition Software Development Rational Developer for AIX and Linux

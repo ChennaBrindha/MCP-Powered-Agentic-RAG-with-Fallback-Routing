@@ -1,0 +1,585 @@
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ When installing IBM WebSphere Transformation Extender (WTX) Design Studio 8.4.1.1 on the Windows platform over the top of an IBM WTX 8.4.1.0 installation, the COBOL Copybook importer may be missing after the upgrade. 
+
+SYMPTOM
+The COBOL Copybook importer option no longer appears in the list of available importers.
+
+
+CAUSE
+Some files are not correctly overwritten / modified during the upgrade.
+
+ENVIRONMENT
+IBM WebSphere Transformation Extender 8.4.1.1 Design Studio on Windows
+
+RESOLVING THE PROBLEM
+Install WTX Design Studio 8.4.1.1 in an empty directory, and then perform any installation customization.
+
+ SUBSCRIBE TO THIS APAR
+By subscribing, you receive periodic emails alerting you to the status of the APAR, along with a link to the fix after it becomes available. You can track this item individually or track all items by product.
+
+Notify me when this APAR changes.
+
+Notify me when an APAR for this component changes.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  IBM Developer for z systems 14.1.1 can't download copybooks when
+   Bidi setting is enable and the Property Group have a COBOL
+   SYSLIB defined with more than 1 PDSE.
+   
+   Steps to recreate:
+   1) Windows->Preferences->Bidirectional Development->Enable
+   Bidirectional development capabilities
+   2) Define a Property Group and a COBOL Syslib with 2 PDSE
+   3) Associate the Property group to a Cobol member defined
+   with copybooks
+   4) Open the cobol member
+   The copybooks are not downloading.
+   From the bottom task bar , Downloading copybook for program:
+   (0%) is shown and never progress.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  COBOL copybooks fail to download when BIDI options are enabled
+   and the Property Group contains a COBOL SYSLIB with two or more
+   PDSEs.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  BIDI option processing for copybooks has been updated in the
+   client
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PI93890
+   
+   
+ * REPORTED COMPONENT NAME
+   EXP FOR Z/OS CL
+   
+   
+ * REPORTED COMPONENT ID
+   5655EXP00
+   
+   
+ * REPORTED RELEASE
+   311
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt / Xsystem
+   
+   
+ * SUBMITTED DATE
+   2018-02-16
+   
+   
+ * CLOSED DATE
+   2018-03-26
+   
+   
+ * LAST MODIFIED DATE
+   2018-03-26
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   EXP FOR Z/OS CL
+   
+   
+ * FIXED COMPONENT ID
+   5655EXP00
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+
+  A FIX IS AVAILABLE
+Rational Developer for System z Fix Pack 1 (8.5.1.1) for 8.5.1, 8.5.0.1, and 8.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24034596]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Rational Developer for System z Software Analyzer hangs when
+   analyzing a program with many copybooks.
+   
+   There are two scenarios:
+   Common is that the default COBOL rules are selected. The use
+   of custom rules is not significant.
+   1) Start Software Analyzer while the copybooks were
+      downloading - hang with the large number (e.g. 2147483647%)
+      at the (bottom right) status area.
+   2) Wait until all the status message are done (copybook
+      downloads and COBOL syntax parser) in the status area
+      (bottom right) and then start Software Analyzer - hang
+      with the Running Software Analyzer 100% status at the
+      bottom right.
+   
+   Cause:
+   This problem is caused by a deadlock that occurs when
+   Software Analyzer is running while the copybooks are being
+   loaded
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  The locking of copybook resources collided with resource locking
+   of concurrent jobs.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  Modified code to avoid resource-locking collisions with
+   concurrent jobs.
+   
+   The problem listed in this APAR has been resolved with
+   IBM Rational Developer for System z V8.5.1.1 Fix Pack which
+   is available from the Recommended Fixes support download page:
+   http://www-1.ibm.com/support/docview.wss?rs=2294&uid=swg27006335 [http://www-1.ibm.com/support/docview.wss?rs=2294&uid=swg27006335]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PM80999
+   
+   
+ * REPORTED COMPONENT NAME
+   RATL DEV FOR SY
+   
+   
+ * REPORTED COMPONENT ID
+   5724T0700
+   
+   
+ * REPORTED RELEASE
+   850
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-01-21
+   
+   
+ * CLOSED DATE
+   2013-03-21
+   
+   
+ * LAST MODIFIED DATE
+   2013-03-21
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   RATL DEV FOR SY
+   
+   
+ * FIXED COMPONENT ID
+   5724T0700
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R850 PSY
+   UP
+
+ SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Correct copyright statement in COBOL version of DFHTCTTE the
+   cobol version of DFHTCTTE is currently coded as a PL/I style
+   comment which results in compiler error when any cobol program
+   including it is compiled.  Ditto for DFHJCADS.
+   Build process has added invalid COPYRIGHT statement to DFHTCTTE
+   and DFHJCADS COBOL copybooks.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED: CICS/VSE R230 users of the Cobol versions    *
+   *                 of copybooks DFHTCTTE and DFHJCADS.          *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: Compiler errors result when compiling   *
+   *                      the Cobol versions of copybooks         *
+   *                      DFHTCTTE and DFHJCADS.                  *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   The COBOL versions of copybooks DFHTCTTE and DFHJCADS are
+   currently coded with PL/1 style comments for the COPYRIGHT
+   header statements. Any COBOL program including these Cobol
+   copybooks will therefore compile with errors.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  DFHTCTTE and DFHJCADS have had their COPYRIGHT header
+   changed from PL/I style to Cobol style comments.
+   
+   Keywords: PTM 74316 PTM74316 PL1 PLI
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PN70961
+   
+   
+ * REPORTED COMPONENT NAME
+   CICS/VSE
+   
+   
+ * REPORTED COMPONENT ID
+   568602601
+   
+   
+ * REPORTED RELEASE
+   14X
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt / Xsystem
+   
+   
+ * SUBMITTED DATE
+   1995-05-03
+   
+   
+ * CLOSED DATE
+   1995-05-09
+   
+   
+ * LAST MODIFIED DATE
+   1995-06-16
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+    UN76709
+   
+   
+
+MODULES/MACROS
+ *  DFHJCADS DFHTCTTE
+   
+   
+    
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   CICS/VSE
+   
+   
+ * FIXED COMPONENT ID
+   568602601
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R14X PSY UN76709
+   UP95/05/10 P E140
+
+z/os  A FIX IS AVAILABLE
+Obtain the fix for this APAR.
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  You are running DFHWS2LS and the resulting cobol copybooks
+   contain level 88 fields with names that are longer than 30
+   characters. This will result in errors at compile time because
+   30 characters is the max length a cobol field can have. This
+   problem will occur even if you have specified
+   NAME-TRUNCATION=RIGHT in DFHWS2LS.
+   Additional Keywords:
+   KIXREVSCB
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED: All CICS users.                              *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: DFHWS2LS generates level88 cobol fields *
+   *                      with names over 30 characters in length *
+   *                      resulting in errors at compile time.    *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   DFHWS2LS is called to generate language structure in COBOL from
+   a WSDL file. There are names over 30 characters in length in
+   the WSDL file. These names are used in Level88 fields in the
+   language structure and are not truncated. It results in errors
+   at compile time as COBOL cannot handle names that are longer
+   than 30 characters.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  DFHWS2LS has been changed to generate valid COBOL level 88 field
+   names.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+ *  FIX AVAILABLE BY PTF ONLY
+   
+   
+    
+   
+   
+
+COMMENTS
+ *  ž**** PE11/09/13 FIX IN ERROR. SEE APAR PM47550 [http://www-01.ibm.com/support/docview.wss?uid=swg1PM47550]  FOR DESCRIPTION
+   ž**** PE12/07/03 FIX IN ERROR. SEE APAR PM65436 [http://www-01.ibm.com/support/docview.wss?uid=swg1PM65436]  FOR DESCRIPTION
+   
+   
+    
+   
+   
+
+APAR INFORMATION
+ * APAR NUMBER
+   PM43503
+   
+   
+ * REPORTED COMPONENT NAME
+   CICS TS Z/OS V4
+   
+   
+ * REPORTED COMPONENT ID
+   5655S9700
+   
+   
+ * REPORTED RELEASE
+   700
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2011-07-12
+   
+   
+ * CLOSED DATE
+   2011-07-28
+   
+   
+ * LAST MODIFIED DATE
+   2012-07-12
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+    PM37166 [http://www-01.ibm.com/support/docview.wss?uid=swg1PM37166]
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+    UK70146
+   
+   
+
+MODULES/MACROS
+ *     DFJ@H176
+   
+   
+    
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   CICS TS Z/OS V4
+   
+   
+ * FIXED COMPONENT ID
+   5655S9700
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R70D PSY UK70146 [HTTPS://WWW14.SOFTWARE.IBM.COM/WEBAPP/SET2/ORDERMEDIA/SHOPCART?PTFS=UK70146]
+   UP11/08/09 P F108
+   
+   
+
+FIX IS AVAILABLE
+ * SELECT THE PTF APPROPRIATE FOR YOUR COMPONENT LEVEL. YOU WILL BE REQUIRED TO SIGN IN. DISTRIBUTION ON PHYSICAL MEDIA IS NOT AVAILABLE IN ALL COUNTRIES.

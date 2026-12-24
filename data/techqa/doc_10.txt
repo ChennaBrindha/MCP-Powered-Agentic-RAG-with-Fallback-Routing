@@ -1,0 +1,776 @@
+  A FIX IS AVAILABLE
+WebSphere MQ V7.0 Fix Pack 7.0.1.12 [http://www-01.ibm.com/support/docview.wss?uid=swg24037169]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  WebSphere MQ Classes for Java/JMS V7.0.1.5 (or later): Failure
+   Data Capture (FDC) files
+   with Probe
+   ID JO076001 and JO205001 are generated following a remote
+   connection to a Queue Manager that has conversation sharing
+   disabled:
+   
+   | Probe Id     :- JO076001
+   | Component    :- RemoteFAP.MQOPEN(Hconn,MQOD,int,Phobj,Pi
+   | Probe Type   :- INCORROUT
+   | Comment1     :- MQOPEN reply expected
+   
+   | Probe Id     :- JO205001
+   | Component    :- RemoteConnection.removeHconn(RemoteTls,R
+   | Probe Type   :- INCORROUT
+   | Comment1     :- Hconn is not associated with this connection
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   USERS AFFECTED:
+   This issue affects users of the WebSphere MQ V7.0.1.5 Classes
+   for Java/JMS (or later) who have established a remote connection
+   to a Queue Manager via a channel that has Conversation Sharing
+   disabled (SHARECNV=0 or SHARECNV=1).
+   
+   This includes users of:
+   
+   - The WebSphere MQ V7.0.1 Classes for JMS
+   - The WebSphere MQ V7.0.1 Resource Adapter.
+   - The WebSphere Application Server V7.0 and V8.0 WebSphere MQ
+   messaging provider.
+   - The WebSphere Application Server V6.1 WebSphere MQ messaging
+   provider who have configured the WebSphere variable
+   MQ_INSTALL_ROOT to point to a WebSphere MQ V7.0.1 installation.
+   
+   Platforms affected:
+   All Distributed (iSeries, all Unix and Windows)
+   ****************************************************************
+   PROBLEM SUMMARY:
+   By default in the WebSphere MQ Classes for Java/JMS,
+   conversation
+   sharing is enabled and set to 10 on the client side. The client
+   only discovers that Conversation Sharing is disabled following
+   negotiation with a Queue Manager on the completion of a
+   connection over a Channel that has SHARECNV=0 or SHARECNV=1.
+   
+   When a WebSphere MQ Classes for Java/JMS application requests a
+   remote connection to a Queue Manager the client first attempts
+   to find an already established TCP/IP connection which can be
+   shared. As part of this process the list of known TCP/IP
+   connections are matched for their suitability, this list
+   includes connections which are in the process of being
+   established (MQCONN reply not received from the Queue Manager).
+   
+   When a WebSphere MQ Classes for Java/JMS application requested a
+   remote connection it was matched for sharing with a connection
+   that was still in the process of being established. The
+   WebSphere MQ Client waited for the connection to complete and
+   due to a small timing window began incorrectly sharing the
+   connection without confirming the connection's suitability. If
+   the connection's suitability had been checked then the
+   connection
+   would have been marked unsuitable due to the Negotiated Channel
+   specifying that Conversation Sharing was disabled (SHARECNV=0 or
+   SHARECNV=1).
+   As the connection (which did not support conversation sharing)
+   was now shared by two threads, packets destined for one thread
+   were erroneously received by the other, this led to the client
+   being in an inconsistent state and the two FDCs being generated.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The WebSphere MQ Classes for Java/JMS have been modified to
+   correctly restrict conversation sharing when using a connection
+   that does not support conversation sharing (SHARECNV=0 or
+   SHARECNV=1).
+   
+   ---------------------------------------------------------------
+   The fix is targeted for delivery in the following PTFs:
+   
+   Version    Maintenance Level
+   v7.0       7.0.1.12
+   
+   The latest available maintenance can be obtained from
+   'WebSphere MQ Recommended Fixes'
+   http://www-1.ibm.com/support/docview.wss?rs=171&uid=swg27006037 [http://www-1.ibm.com/support/docview.wss?rs=171&uid=swg27006037]
+   
+   If the maintenance level is not yet available information on
+   its planned availability can be found in 'WebSphere MQ
+   Planned Maintenance Release Dates'
+   http://www-1.ibm.com/support/docview.wss?rs=171&uid=swg27006309 [http://www-1.ibm.com/support/docview.wss?rs=171&uid=swg27006309]
+   ---------------------------------------------------------------
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IV47785
+   
+   
+ * REPORTED COMPONENT NAME
+   WMQ HP V7
+   
+   
+ * REPORTED COMPONENT ID
+   5724H7222
+   
+   
+ * REPORTED RELEASE
+   701
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-09-02
+   
+   
+ * CLOSED DATE
+   2013-09-26
+   
+   
+ * LAST MODIFIED DATE
+   2014-01-13
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WMQ HP V7
+   
+   
+ * FIXED COMPONENT ID
+   5724H7222
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R701 PSY
+   UP
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ When to enable Sharing Conversations in DataPower MQ Queue Manager (mq-qm) object along with SHARECNV attribute of the MQ SVRCONN channel? 
+
+RESOLVING THE PROBLEM
+IBM WebSphere MQ server version 7.0 and later releases provide sharing conversations (SHARECNV) attribute on SVRCONN channel that specifies the maximum number of conversations that can share each TCP/IP channel instance. This feature can be configured in DataPower as it uses client connection with queue manager SVRCONN channel. 
+The default setting of sharing conversations (SHARECNV) value is zero in DataPower mq-qm object. The same default value for MQ SVRCONN channel is 10. The sharing conversations value is 
+negotiated between MQ server and DataPower and the lower value takes effect. However, in current versions of the DataPower firmware, the sharing conversations setting of 1 is treated as 0 when negotiating with MQ server.
+
+There are three use cases to configure Sharing Conversations in DataPower mq-qm object: 
+
+Case #1 : The negotiated sharing conversations value is 0 - The channel runs in a mode similar to WebSphere MQ V6 and does not uses features such as
+
+· Administrator stop-quiesce
+· Heartbeating 
+· Read ahead 
+· Client asynchronous consume
+
+Set a value of 0 or 1 on the Sharing Conversations attribute of the mq-qm object in DataPower to disable sharing conversations regardless of the IBM WebSphere MQ SVRCONN setting.
+
+Case #2: The negotiated sharing conversations value is 1 - The channel supports IBM WebSphere MQ V7 and later release features as outlined in case #1, but each TCP/IP channel instance has a single conversation.
+
+Set a value of 1 on the Sharing Conversations attribute and select "on" in Share Single Conversation attribute of the mq-qm object in DataPower as shown in the following picture and a value of 1 on IBM WebSphere MQ SVRCONN setting.
+
+The Share Single Conversation attribute is only visible when "Sharing Conversations" is configured with value of "1" and then <RETURN> key is entered. For values greater than 1, the "Share Single Conversation" attribute is hidden in the mq-qm object.
+[/support/docview.wss?uid=swg21647231&aid=1] [/support/docview.wss?uid=swg21647231&aid=1] 
+
+Case #3: The negotiated sharing conversations value is 2 or more - The channel supports IBM WebSphere MQ 7 and later release features and each TCP/IP channel instance supports 2 or more conversations.
+
+Set a value of 2 or more on the Sharing Conversations attribute of the mq-qm object in DataPower and on the MQ SVRCONN channel.
+
+On average, processing of messages from client applications is 15 percent slower when using SHARECNV(10) as compared to SHARECNV(0). Please refer to Performance Implications of Sharing [http://www.ibm.com/support/knowledgecenter/SSFKSJ_7.0.1/com.ibm.mq.csqzaf.doc/mi12240_.htm]
+Conversations on Client-connection Channels. [http://www.ibm.com/support/knowledgecenter/SSFKSJ_7.0.1/com.ibm.mq.csqzaf.doc/mi12240_.htm].
+
+Since DataPower uses a connection pool in processing MQ messages, there are no additional benefits of using sharing conversations with the mq-qm object. However, in situations when mixed message sizes are used by the same mq-qm object, using case #2 will benefit mq-qm object as it will use new buffer management feature of IBM WebSphere MQ Version 7 when making MQGET API call.
+
+When using a negotiated shared conversations value of 0 as in case #1, mq-qm object uses maximum message size as the buffer pool for the MQGET API call. However, when mixed message sizes are processed by the same MQ Front Side Handler (FSH), it requests buffer pool based on maximum message size configured in the mq-qm object. The use of fixed buffer pool for small and large messages can deplete MQ server's allocated buffer and contribute to unexpected termination of MQ SVRCONN channel instance and may terminate the queue manager. In such a situation, using a negotiated sharing conversations value of 1 as in case #2 will benefit DataPower mq-qm object as it will use IBM WebSphere MQ Version 7 Read Ahead feature and the new buffer management feature for MQGET API call. IBM WebSphere MQ V8 release provides enhanced performance for case #2, when the negotiated sharing conversations value is 1.
+
+For DataPower firmware releases 7.0.0.x, 7.1.0.x, 7.2.0.x and earlier, one should follow case #1 and use a negotiated sharing conversations value of 0. If you configure these firmware versions with case #2 or case #3, DataPower device may reload or hang due to connection instability and generate many MQ errors with Reason Code - 2009 and 2059. 
+
+Cases #2 and #3 can be used in firmware releases 7.5.0.x, 7.5.1.x and later. We suggest to use a value of 10 or less in Sharing Conversations attribute of the mq-qm object and verify the configuration empirically to make sure that IBM WebSphere MQ server can sustain load from DataPower with the negotiated Sharing Conversations of 10.
+
+Note: In order to use sharing conversations, make sure you have applied APAR IV24821 [http://www.ibm.com/support/docview.wss?uid=swg1IV24821] ("Client C application process hangs after cancelling thread") to the IBM WebSphere MQ server. IV24821 is included in IBM WebSphere MQ V7.0.1.10 and later, IBM WebSphere MQ V7.1.0.3 and later, IBM WebSphere MQ V7.5.0.1 and later, and IBM WebSphere MQ V8.
+
+In order to identify the negotiated Sharing Conversations status, the following MQ commands are used in the distributed platform.
+
+runmqsc <qmgr>
+display chs(CHANNEL3) maxshcnv curshcnv
+
+display chs(CHANNEL3) maxshcnv curshcnv
+1 : display chs(CHANNEL3) maxshcnv curshcnv
+AMQ8417: Display Channel Status details.
+CHANNEL(CHANNEL3) CHLTYPE(SVRCONN)
+CONNAME(9.x1.x2.x3) CURRENT
+STATUS(RUNNING) SUBSTATE(RECEIVE)
+CURSHCNV(1) MAXSHCNV(1) <---- Negotiated Sharing Conversations value of 1
+AMQ8417: Display Channel Status details.
+CHANNEL(CHANNEL3) CHLTYPE(SVRCONN)
+CONNAME(9.y1.y2.y31) CURRENT
+STATUS(RUNNING) SUBSTATE(RECEIVE)
+CURSHCNV(0) MAXSHCNV(0) <---- Negotiated Sharing Conversations value of 0
+
+end
+--------------------------------------------------------------------------------------------------------------------------------------------
+In order to identify the negotiated Sharing Conversations status, the following MQ commands are used in the z/OS System.
+
+
+
+connect to <qmgr>
+On z/OS system, options for issuing the commands are described at http://www-01.ibm.com/support/knowledgecenter/SSFKSJ_8.0.0/com.ibm.mq.ref.adm.doc/q085120_.htm [http://www-01.ibm.com/support/knowledgecenter/SSFKSJ_8.0.0/com.ibm.mq.ref.adm.doc/q085120_.htm]. 
+/+RTP8 DIS CHSTATUS(channel_name) MAXSHCNV CURSHCNV
+where "+RTP8" is the command prefix.
+
+z/os  A FIX IS AVAILABLE
+Obtain the fix for this APAR.
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  You are running JOB CSQ45CTB with DB2 V12.
+   JOB CSQ45CTB
+   CREATE TYPE 2 INDEX CSQ.CLUS_INDEX
+                      ON CSQ.ADMIN_B_MESSAGES
+                      (BASEPART ASC)
+                      USING STOGROUP MQ2
+                      PRIQTY 16384
+                      SECQTY 16384
+                      CLUSTER
+                       (PART 1 VALUES(X'3FFF'),
+                        PART 2 VALUES(X'7FFF'),
+                        PART 3 VALUES(X'BFFF'),
+                        PART 4 VALUES(X'FFFF'))
+                      CLOSE NO
+     SQL ERROR DURING EXECUTE IMMEDIATE
+    DSNT408I SQLCODE = -876, ERROR:  INDEX CANNOT BE CREATED OR
+    ALTERED, REASON 6
+    DSNT418I SQLSTATE   = 53092 SQLSTATE RETURN CODE
+    DSNT415I SQLERRP    = DSNXICIX SQL PROCEDURE DETECTING ERROR
+    DSNT416I SQLERRD    = 77  0  0  -1  0  0 SQL DIAGNOSTIC
+    INFORMATION
+    DSNT416I SQLERRD    = X'0000004D'  X'00000000'  X'00000000'
+    X'FFFFFFFF'  X'00000000'  X'00000000' SQL DIAGNOSTIC
+             INFORMATION
+   .
+   CREATE TYPE 2 INDEX CSQ.CLUS_INDEX, TYPE 2 incorrect syntax for
+   CREATE INDEX at DB2 V12.
+   .
+   https://www.ibm.com/support/knowledgecenter/SSEPEK_12.0.0/sqlref
+   /src/tpc/db2z_sql_createindex.html [https://www.ibm.com/support/knowledgecenter/SSEPEK_12.0.0/sqlref/src/tpc/db2z_sql_createindex.html]
+   .
+   
+   
+   
+   JOB CSQ45CTB includes other references for "CREATE TYPE 2 INDEX"
+   and "CREATE TYPE 2 UNIQUE INDEX ..." which complete without
+   error. DSNT400I SQLCODE = 000,  SUCCESSFUL EXECUTION
+   .
+   The only one with an error is
+   CREATE TYPE 2 INDEX CSQ.CLUS_INDEX
+          ON CSQ.ADMIN_B_MESSAGES
+   .
+   
+   
+    
+   
+   
+
+LOCAL FIX
+ *  Changing PREVENT_NEW_IXCTRL_PART in macro DSN6SPRM to be "NO"
+   should allow the Db2 indexes to be created.
+   
+   
+    
+   
+   
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED: All users of IBM MQ for z/OS Version 8       *
+   *                 Release 0 Modification 0 using DB2 V12.      *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: Sample job CSQ45CTB to create DB2       *
+   *                      tables for a new QSG fails with message *
+   *                      DSNT408I SQLCODE = -876, ERROR: INDEX   *
+   *                      CANNOT BE CREATED OR ALTERED, REASON 6  *
+   *                      SQLSTATE = 53092 when run against DB2   *
+   *                      V12.                                    *
+   ****************************************************************
+   In DB2 V12 the PREVENT_NEW_IXCTRL_PART subsystem parameter has
+   changed to a default value of YES which disallows the creation
+   of new index-controlled partitioned tables. The sample JCL in
+   CSQ45CTB attempts to create table CSQ.ADMIN_B_MESSAGES of this
+   type, which leads to the error seen.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  New sample JCL, with prefix CSQ4X, is provided for use with DB2
+   V12.
+   
+   The following pages in the IBM MQ 8.0.0 Knowledge Center are
+   updated:
+   IBM MQ
+    Configuring
+     Configuring queue managers on z/OS
+      Customizing IBM MQ for z/OS
+       Set up the Db2 environment
+   
+   https://www.ibm.com/support/knowledgecenter/SSFKSJ_8.0.0/com.ibm
+   .mq.con.doc/q019210_.htm [https://www.ibm.com/support/knowledgecenter/SSFKSJ_8.0.0/com.ibm.mq.con.doc/q019210_.htm]
+   
+   IBM® MQ provides two equivalent sets of jobs. Those with the
+   CSQ45 prefix are for compatibility with earlier versions of IBM
+   MQ and for use with Db2 version 11 and earlier. If you are
+   setting up a new data-sharing group with Db2 V12 or later, the
+   jobs with CSQ4X prefix must be used. These jobs exploit more
+   recent Db2 capabilities for dynamic sizing and Universal Table
+   Spaces.
+   
+   1. Customize and execute sample JCL CSQ45CSG (or CSQ4XCSG) to
+   create the storage group that is to be used for the IBM MQ
+   database, table spaces, and tables.
+   2. Customize and execute sample JCL CSQ45CDB (or CSQ4XCDB) to
+   create the database to be used by all queue managers that are
+   connecting to this Db2 data-sharing group.
+   3. Customize and execute sample JCL CSQ45CTS (or CSQ4XCTS) to
+   create the table spaces that contain the queue manager and
+   channel initiator tables used for queue-sharing groups (to be
+   created in step 1 ).
+   4. Customize and execute sample JCL CSQ45CTB (or CSQ4XCTB) to
+   create the 12 Db2 tables and associated indexes. Do not change
+   any of the row names or attributes.
+   
+   
+   In the event of a failure during Db2 setup, the following jobs
+   can be customized and executed:
+   CSQ45DTB to drop the tables and indexes.
+   CSQ45DTS (or CSQ4XDTS) to drop the table spaces.
+   CSQ45DDB (or CSQ4XDDB) to drop the database.
+   CSQ45DSG (or CSQ4XDSG) to drop the storage group.
+   
+   IBM MQ
+    Planning
+     Planning your IBM MQ environment on z/OS
+      Planning your Db2 environment
+   
+   https://www.ibm.com/support/knowledgecenter/SSFKSJ_8.0.0/com.ibm
+   .mq.pla.doc/q006030_.htm [https://www.ibm.com/support/knowledgecenter/SSFKSJ_8.0.0/com.ibm.mq.pla.doc/q006030_.htm]
+   
+   IBM MQ provides sample jobs for defining the Db2 tablespaces,
+   tables, and indexes. Two sets of sample jobs are provided:
+       One for compatibility with earlier versions of IBM MQ
+       (CSQ45CDB,CSQ45CSG,CSQ45CTB & CSQ45CTS)
+       One for use with Db2 V12 and later, which exploits
+       Universal Table Spaces (UTS) (CSQ4XCDB,CSQ4XCSG,
+       CSQ4XCTB & CSQ4XCTS)
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PI95423
+   
+   
+ * REPORTED COMPONENT NAME
+   IBM MQ Z/OS V8
+   
+   
+ * REPORTED COMPONENT ID
+   5655W9700
+   
+   
+ * REPORTED RELEASE
+   000
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt / Xsystem
+   
+   
+ * SUBMITTED DATE
+   2018-03-20
+   
+   
+ * CLOSED DATE
+   2018-03-29
+   
+   
+ * LAST MODIFIED DATE
+   2018-05-01
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+    PI88274 [http://www-01.ibm.com/support/docview.wss?uid=swg1PI88274]
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+    UI54835
+   
+   
+
+MODULES/MACROS
+ *  CSQ4XCDB CSQ4XCSG CSQ4XCTB CSQ4XCTS CSQ4XDDB CSQ4XDSG CSQ4XDTS
+   
+   
+    
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   IBM MQ Z/OS V8
+   
+   
+ * FIXED COMPONENT ID
+   5655W9700
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R000 PSY UI54835 [HTTPS://WWW14.SOFTWARE.IBM.COM/WEBAPP/SET2/ORDERMEDIA/SHOPCART?PTFS=UI54835]
+   UP18/04/24 P F804
+   
+   
+
+FIX IS AVAILABLE
+ * SELECT THE PTF APPROPRIATE FOR YOUR COMPONENT LEVEL. YOU WILL BE REQUIRED TO SIGN IN. DISTRIBUTION ON PHYSICAL MEDIA IS NOT AVAILABLE IN ALL COUNTRIES.
+
+ SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS DOCUMENTATION ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Clarifications are needed in the manuals for the sequence of
+   security exit calls in a channel instance sharing conversations.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   USERS AFFECTED:
+   Users with security exits defined in client channels that will
+   use sharing conversations.
+   
+   Platforms affected:
+   All Distributed (iSeries, all Unix and Windows)
+   ****************************************************************
+   PROBLEM SUMMARY:
+   When a client channel instance is shared by more than one
+   conversation, the pattern of calls to the security exit is
+   restricted on the second and subsequent conversations.
+   
+   These restrictions should be documented in the WebSphere MQ
+   product manuals.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The following description will be added to the
+   Intercommunication manual on the page that describes Channel
+   security exit programs.
+   
+   When a client channel instance is shared by more than one
+   conversation, the pattern of calls to the security exit is
+   restricted on the second and subsequent conversations.
+   
+   For the first conversation, the pattern is the same as if the
+   channel were not sharing conversations.  For the second and
+   subsequent conversations, the security exit is never called with
+   MQXR_INIT, MQXR_INIT_SEC, or MQXR_SEC_MSG.  It is called with
+   MQXR_SEC_PARMS.
+   
+   In a channel that is sharing conversations, MQXR_TERM is called
+   only for the last conversation running.
+   
+   Each conversation has the opportunity in the MQXR_SEC_PARMS
+   invocation of the exit to alter the MQCD; on the
+   server-connection end of the channel this can be useful to vary,
+   for example, the MCAUserIdentifier or LongMCAUserIdPtr values
+   before the connection is made to the queue manager.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IZ33379
+   
+   
+ * REPORTED COMPONENT NAME
+   WMQ AIX V7
+   
+   
+ * REPORTED COMPONENT ID
+   5724H7221
+   
+   
+ * REPORTED RELEASE
+   700
+   
+   
+ * STATUS
+   CLOSED DOC
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2008-09-25
+   
+   
+ * CLOSED DATE
+   2008-10-31
+   
+   
+ * LAST MODIFIED DATE
+   2008-10-31
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+
+APPLICABLE COMPONENT LEVELS
+
+  FIXES ARE AVAILABLE
+Fix packs for DataPower Gateway version 7.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24038524]
+Fix packs for DataPower Gateway version 7.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24041543]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Unexpected appliance restart may occur during MQ traffic with MQ
+   Sharing Conversation.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  Affected is use of MQ Sharing Conversation.
+   
+   Customers who use MQ Sharing Conversation get high CPU.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  Fix is available in 7.1.0.7
+   
+   For a list of the latest fix packs available, please see:
+   http://www-01.ibm.com/support/docview.wss?uid=swg21237631 [http://www-01.ibm.com/support/docview.wss?uid=swg21237631]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IT10498
+   
+   
+ * REPORTED COMPONENT NAME
+   DATAPOWER
+   
+   
+ * REPORTED COMPONENT ID
+   DP1234567
+   
+   
+ * REPORTED RELEASE
+   710
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2015-08-10
+   
+   
+ * CLOSED DATE
+   2015-10-19
+   
+   
+ * LAST MODIFIED DATE
+   2015-11-06
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   DATAPOWER
+   
+   
+ * FIXED COMPONENT ID
+   DP1234567
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R710 PSY
+   UP

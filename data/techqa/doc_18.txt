@@ -1,0 +1,243 @@
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ When creating a new Filing report or rolling forward an existing one, the Reference Dates available in the CDM User Interface are newer than the required value. 
+
+SYMPTOM
+When creating a new Filing report or rolling forward an existing one, the Reference Dates available in the CDM User Interface are newer than the required value.
+
+
+CAUSE
+Reference Dates in version 10.2.4 are based on the current CDM server date.
+
+ENVIRONMENT
+IBM Cognos Disclosure Management 10.2.4 IF16
+
+DIAGNOSING THE PROBLEM
+
+
+
+
+
+1. Create a new Filing report or roll forward an existing one.
+2. In the wizard, check if the required Reference Date is displayed.
+
+
+RESOLVING THE PROBLEM
+This issue is solved in CDM version 10.2.5 by the addition of a "Custom" option field. Any Reference Date can be inputted by the user, as required. 
+
+If upgrading to 10.2.5 is not possible at this time, please contact CDM support for further assistance.
+
+ DOWNLOADABLE FILES
+
+ABSTRACT
+ This page describes how to download IBM Cognos Disclosure Management. 
+
+DOWNLOAD DESCRIPTION
+IBM Cognos Disclosure Management is a unified financial governance solution that focuses on improving financial processes and controls, particularly in the final stages before disclosure. 
+
+
+
+
+Downloading and assembling the product
+
+Download all of the parts that you need, both required and optional.
+
+
+ 1. Access the IBM Passport Advantage® website [http://www.ibm.com/software/passportadvantage] (www.ibm.com/software/passportadvantage). [http://%20www.google.com/]
+    Tip: If you get an error, try using a different web browser to access Passport Advantage. 
+ 2. Sign in and navigate to the software downloads page. 
+ 3. Find the eAssembly or eAssemblies for your product.
+    The eAssembly part numbers to search for are listed in this document. An eAssembly groups individual product parts (eImages) together. 
+ 4. Download all parts in an eAssembly by selecting the check box beside the name of the eAssembly or download individual parts of an eAssembly by expanding the eAssembly and selecting the check box for a part.
+    When the download finishes, a Download Complete message displays. The location of the downloaded files displays in the message window. 
+ 5. Unpack each of the parts into a single, temporary directory on your system. 
+ 6. Follow the instructions in the IBM Cognos Disclosure Management Version 10.2.5 Installation Guide to install the product. 
+
+
+If you need help with downloading a product, contact eCustomer Care. There are links to eCustomer Care on the IBM Passport Advantage website. 
+
+
+Click or double-click the arrow preceding the product name to see the product parts to install.
+
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management 10.2.5 Microsoft Windows Multilingual eAssembly
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management 10.2.5 Microsoft Windows Multilingual eAssembly [/support/docview.wss?uid=swg24041034&amp;aid=1] CRY1GML Parts and Platforms Details eImage IBM Cognos Disclosure Management 10.2.5 Microsoft Windows Multilingual Required CN7MBML 
+   
+   
+   
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management with Data Aggregation 10.2.5 Microsoft Windows Multilingual eAssembly
+   
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management with Data Aggregation 10.2.5 Microsoft Windows Multilingual eAssembly [/support/docview.wss?uid=swg24041034&amp;aid=1] CRY1HML Parts and Platforms Details eImage IBM Cognos Disclosure Management with Data Aggregation 10.2.5 Microsoft Windows Multilingual Required CN7MCML IBM Cognos TM1 32-bit 10.2.2 Microsoft Windows Multilingual Required CIYF6ML IBM Cognos TM1 64-bit 10.2.2 Microsoft Windows Multilingual Required CIYF7ML IBM Cognos TM1 Client 32-bit 10.2.2 Microsoft Windows Multilingual Required CIYF8ML IBM Cognos TM1 Client 64-bit 10.2.2 Microsoft Windows Multilingual Required CIYF9ML IBM Cognos TM1 10.2.2 AIX Multilingual Required CIYF3ML IBM Cognos TM1 10.2.2 Linux x86-64 Multilingual Required CIYF4ML IBM Cognos TM1 10.2.2 Linux on System z Multilingual Required CIYF5ML 
+   
+   
+   
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management 10.2: Cognos Financial Statement Reporting (FSR) 6.6.1 Microsoft Windows Multilingual eAssembly
+   
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management 10.2: Cognos Financial Statement Reporting (FSR) 6.6.1 Microsoft Windows Multilingual eAssembly [/support/docview.wss?uid=swg24041034&amp;aid=1] CRY1IML Parts and Platforms Details eImage IBM Cognos Financial Statement Reporting (FSR) 6.6.1 Microsoft Windows Multilingual Required CI8PYML 
+   
+   
+   
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management EDGAR Engine 10.2 eAssembly
+   
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management EDGAR Engine 10.2 eAssembly [/support/docview.wss?uid=swg24041034&amp;aid=1] CRK8DML Parts and Platforms Details eImage IBM Cognos Disclosure Management EDGAR Engine Enablement Key 10.2 Required CIL3DZZ IBM Cognos Financial Statement Reporting (FSR) EDGAR Enablement Script 6.6.1 Microsoft Windows English Required CI8PXEN 
+   
+   
+   
+   
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management XBRL User 10.2 eAssembly
+   
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management XBRL User 10.2 eAssembly [/support/docview.wss?uid=swg24041034&amp;aid=1] CRK8CML Parts and Platforms Details eImage IBM Cognos Disclosure Management XBRL Enablement Key 10.2 Required CIL3CZZ IBM Cognos Financial Statement Reporting (FSR) XBRL Enablement Script 6.6.1 Microsoft Windows English Required CI8PWEN
+
+ DOWNLOADABLE FILES
+
+ABSTRACT
+ This page describes how to download IBM® Cognos® Disclosure Management. 
+
+DOWNLOAD DESCRIPTION
+IBM Cognos Disclosure Management is a unified financial governance solution that focuses on improving financial processes and controls, particularly in the final stages before disclosure. 
+
+
+To download a product, go to the IBM Passport Advantage® Web Site [http://www.ibm.com/software/howtobuy/passportadvantage/paocustomer/sdma/SDMA?PO=DOWNLOAD_FIND_BY_PART_NUMBER] and then:
+
+
+ 1.  Do one of the following:
+     If you are a returning customer, sign in.
+     If you are a new customer, register. 
+ 2.  Under Find it fast, click Download software. 
+ 3.  If the Software download & media access window appears, click I agree. 
+ 4.  In the Find downloads & media window, select the download you want and click Continue. 
+ 5.  Under Select criteria, select a language and one or more platforms. 
+ 6.  Under Download options, select the options you want, and click Continue. 
+ 7.  Under Review “Current version” downloads, expand Current version and under Description, select the download you want, expand it and select the items you want. 
+ 8.  If applicable, under Select optional downloads, expand and select the items you want. 
+ 9.  Under Review downloading specifics, update the Download method or the Download location, if you want, and then click I agree, and click Download now. 
+ 10. In the Initial Setup window, change the Default download location, if you want. 
+ 11. If you are prompted, click OK to create the directory where you want the downloaded items to be stored. 
+ 12. Click OK to begin the download.
+
+When the download has finished, Download complete appears in the Download Director window. The required and optional parts for each product are listed and described in detail. There is an option to download each licensed eAssembly. Each eAssembly contains all of the required and optional downloads needed for a particular product and platform combination. 
+
+ 
+
+Downloading and assembling the product  * 
+
+1. Download all of the parts that you need, both required and optional.
+2. Unpack each of the parts into a single temporary directory on your system. 
+3. Follow the instructions in the Quick Start Guide to install the product. [/support/docview.wss?uid=swg24033377&amp;aid=1] [/support/docview.wss?uid=swg24033377&amp;aid=1] The following tables list all parts available for IBM Cognos Disclosure Management 10.2.0.0.
+
+The following parts are applicable to IBM Cognos Disclosure Management 10.2.0 Microsoft Windows Multilingual: Parts and Platforms Details eImage IBM Cognos Disclosure Management 10.2.0 Microsoft Windows Multilingual Required CIC75ML 
+The following parts are applicable to IBM Cognos Disclosure Management Advanced 10.2.0 Microsoft Windows Multilingual: 
+
+Parts and Platforms Details eImage IBM Cognos Disclosure Management Quick Start Guide 10.2.0 Multilingual Required CIC74ML IBM Cognos Disclosure Management 10.2.0 Microsoft Windows Multilingual Required CIC75ML IBM Cognos TM1 32-bit 10.1.0 Microsoft Windows Multilingual Required CI5TAML IBM Cognos TM1 64-bit 10.1.0 Microsoft Windows Multilingual Required CI5TBML IBM Cognos TM1 Client 10.1.0 Microsoft Windows Multilingual Required CI5TCML IBM Cognos TM1 64-bit 10.1.0 AIX Multilingual Required CI5T7ML IBM Cognos TM1 64-bit 10.1.0 Linux x86 Multilingual Required CI5T8ML 
+The following parts are applicable to IBM Cognos Financial Statement Reporting (FSR) EDGAR Engine for IBM Cognos Disclosure Management 10.2.0 Microsoft Windows Multilingual: 
+
+Parts and Platforms Details eImage IBM Cognos Financial Statement Reporting (FSR) 6.6.1 for IBM Cognos Disclosure Management 10.2.0 Microsoft Windows Multilingual Required CIC76ML IBM Cognos Financial Statement Reporting (FSR) EDGAR Enablement Script 6.6.1 Microsoft Windows English Required CI8PXEN 
+The following parts are applicable to IBM Cognos Financial Statement Reporting (FSR) XBRL User for IBM Cognos Disclosure Management 10.2.0 Microsoft Windows English: 
+
+Parts and Platforms Details eImage IBM Cognos Financial Statement Reporting (FSR) 6.6.1 for IBM Cognos Disclosure Management 10.2.0 Microsoft Windows Multilingual Required CIC76ML IBM Cognos Financial Statement Reporting (FSR) XBRL Enablement Script 6.6.1 Microsoft Windows English Required CI8PWEN
+
+ DOWNLOADABLE FILES
+
+ABSTRACT
+ This page describes how to download IBM Cognos Disclosure Management. 
+
+DOWNLOAD DESCRIPTION
+IBM Cognos Disclosure Management is a unified financial governance solution that focuses on improving financial processes and controls, particularly in the final stages before disclosure. 
+
+
+
+
+Downloading and assembling the product
+
+Download all of the parts that you need, both required and optional.
+
+
+ 1. Access the IBM Passport Advantage® website [http://www.ibm.com/software/passportadvantage] (www.ibm.com/software/passportadvantage). [http://%20www.google.com/]
+    Tip: If you get an error, try using a different web browser to access Passport Advantage. 
+ 2. Sign in and navigate to the software downloads page. 
+ 3. Find the eAssembly or eAssemblies for your product.
+    The eAssembly part numbers to search for are listed in this document. An eAssembly groups individual product parts (eImages) together. 
+ 4. Download all parts in an eAssembly by selecting the check box beside the name of the eAssembly or download individual parts of an eAssembly by expanding the eAssembly and selecting the check box for a part.
+    When the download finishes, a Download Complete message displays. The location of the downloaded files displays in the message window. 
+ 5. Unpack each of the parts into a single, temporary directory on your system. 
+ 6. Follow the instructions in the IBM Cognos Disclosure Management Version 10.2.3 Installation Guide to install the product. 
+
+
+If you need help with downloading a product, contact eCustomer Care. There are links to eCustomer Care on the IBM Passport Advantage website. 
+
+Click or double-click the arrow preceding the product name to see the product parts to install.
+
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management 10.2.3 Microsoft Windows Multilingual eAssembly
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management 10.2.3 Microsoft Windows Multilingual eAssembly [/support/docview.wss?uid=swg24037296&amp;aid=1] CRRH0ML Parts and Platforms Details eImage IBM Cognos Disclosure Management Quick Start Guide 10.2.3 Multilingual Optional CIYL4ML IBM Cognos Disclosure Management 10.2.3 Microsoft Windows Multilingual Required CIYL5ML IBM Cognos Disclosure Management Samples 10.2.3 Microsoft Windows Multilingual Required CIYL3ML IBM Cognos Financial Statement Reporting (FSR) 6.6.1 Microsoft Windows Multilingual Required CIPY8ML 
+   
+   
+   
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management with Data Aggregation 10.2.3 Microsoft Windows Multilingual eAssembly
+   
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management with Data Aggregation 10.2.3 Microsoft Windows Multilingual eAssembly [/support/docview.wss?uid=swg24037296&amp;aid=1] CRRH1ML Parts and Platforms Details eImage IBM Cognos Disclosure Management Quick Start Guide 10.2.3 Multilingual Optional CIYL4ML IBM Cognos Disclosure Management with Data Aggregation 10.2.3 Microsoft Windows Multilingual Required CIYL6ML IBM Cognos Disclosure Management Samples 10.2.3 Microsoft Windows Multilingual Required CIYL3ML IBM Cognos Financial Statement Reporting (FSR) 6.6.1 Microsoft Windows Multilingual Required CIPY8ML IBM Cognos TM1 32-bit 10.2.2 Microsoft Windows Multilingual Required CIYF6ML IBM Cognos TM1 64-bit 10.2.2 Microsoft Windows Multilingual Required CIYF7ML IBM Cognos TM1 Client 32-bit 10.2.2 Microsoft Windows Multilingual Required CIYF8ML IBM Cognos TM1 Client 64-bit 10.2.2 Microsoft Windows Multilingual Required CIYF9ML IBM Cognos TM1 10.2.2 AIX Multilingual Required CIYF3ML IBM Cognos TM1 10.2.2 Linux x86-64 Multilingual Required CIYF4ML IBM Cognos TM1 10.2.2 Linux on System z Multilingual Required CIYF5ML 
+   
+   
+   
+   
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management XBRL User 10.2 eAssembly
+   
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management XBRL User 10.2 eAssembly [/support/docview.wss?uid=swg24037296&amp;aid=1] CRK8CML Parts and Platforms Details eImage IBM Cognos Disclosure Management XBRL Enablement Key 10.2 Required CIL3CZZ IBM Cognos Financial Statement Reporting (FSR) XBRL Enablement Script 6.6.1 Microsoft Windows English Required CI8PWEN 
+   
+   
+   
+   
+ *  - [http://www.ibm.com/i/c.gif] IBM Cognos Disclosure Management EDGAR Engine 10.2 eAssembly
+   
+   
+   Parts and Platforms Details eAssembly IBM Cognos Disclosure Management EDGAR Engine 10.2 eAssembly [/support/docview.wss?uid=swg24037296&amp;aid=1] CRK8DML Parts and Platforms Details eImage IBM Cognos Disclosure Management EDGAR Engine Enablement Key 10.2 Required CIL3DZZ IBM Cognos Financial Statement Reporting (FSR) EDGAR Enablement Script 6.6.1 Microsoft Windows English Required CI8PXEN
+
+ SECURITY BULLETIN
+
+SUMMARY
+ A specific usage scenario of IBM Cognos Disclosure Management could allow an Excel Macro execution on the client machine. 
+
+VULNERABILITY DETAILS
+CVEID: CVE-2016-6077 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-6077]
+DESCRIPTION: IBM Cognos Disclosure Management could allow a remote attacker to insert a specially crafted Macro inside an exported CSV file.
+CVSS Base Score: 5.3
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/117536 [https://exchange.xforce.ibmcloud.com/vulnerabilities/117536] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L)
+
+AFFECTED PRODUCTS AND VERSIONS
+Cognos Disclosure Management 10.2.0 - 10.2.6
+
+REMEDIATION/FIXES
+Cognos Disclosure Management 10.2.5 Interim Fix 7 [http://www-01.ibm.com/support/docview.wss?uid=swg24042831]
+Cognos Disclosure Management 10.2.6 Interim Fix 5 [http://www-01.ibm.com/support/docview.wss?uid=swg24042881]
+
+Users of Cognos Disclosure Management 10.2.4 and previous are advised to contact Customer Support.
+
+WORKAROUNDS AND MITIGATIONS
+None
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+REFERENCES
+Complete CVSS v3 Guide [http://www.first.org/cvss/user-guide] 
+On-line Calculator v3 [http://www.first.org/cvss/calculator/3.0] RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/psirt] ACKNOWLEDGEMENT
+Vulnerability reported to IBM by Ary Dobrovolskiy, Penetration Tester & Cyber Security Consultant, Citadel Consulting. 
+
+CHANGE HISTORY
+ Original Publish Date: October 20, 2016 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY.

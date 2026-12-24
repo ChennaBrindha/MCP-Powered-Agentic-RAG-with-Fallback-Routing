@@ -1,0 +1,196 @@
+visibroker; Visibroker; ORB; CORBA; corba; java orb; Java ORB; Orbix; debugging; dumpnameservice; nsdump; dumpns TECHNOTE (FAQ)
+
+QUESTION
+ IBM Java ORB : What happened to Visibroker? 
+
+CAUSE
+Visibroker was replaced by the IBM Java ORB in 2012
+
+ANSWER
+ 
+
+The Visibroker CORBA software is being phased out of the integrations product line. New probes will use the ORB provided with the IBM JRE included within the base installation of Netcool/OMNIbus. Ensure the probes readme or description files are read before installation to ensure that the necessary dependencies are installed first. 
+
+ 
+
+The dumpnameservice.sh utility uses Visibroker [not Visibroker8] and Visibroker needs to be installed to use it. 
+
+Its replacement is dumpns, as provided with the latest CORBA framework package [probe-corba-framework 3_0 or above]. The command is located in the $NCHOME/omnibus/probes/java/corba directory and takes the host port as arguments. 
+
+You can also use the standard jacorb.jar to dump the name service contents using this syntax:
+java -cp /tmp/jacorb.jar org.jacorb.naming.ContextLister -url corbaloc:iiop:<naming-server-ip>:<naming-server-port>/NameService
+
+Listing output:
+TMF_MTNM.Class/
+TejasNetworks.Vendor/
+TejasNetworks\/NORTH-CDG.EmsInstance/
+3\.5.Version/
+TejasNetworks\/NORTH-CDG.EmsSessionFactory_I
+
+Example probe property:
+NamingContextPath: "TMF_MTNM.Class/TejasNetworks.Vendor/TejasNetworks\\/NORTH-CDG.EmsInstance/3\\.5.Version/TejasNetworks\\/NORTH-CDG.EmsSessionFactory_I"
+
+Note : jacorb.jar is available from the JACORB JAR download link. 
+
+ 
+
+Debugging the Java ORB: 
+
+The latest CORBA framework allows probes to use the ORB debugging properties: 
+
+e.g.
+ORBDebug : 'true'
+ORBDebugFile : '/tmp/orb_debug.log'
+
+Use the -dumpprops option on the probe to see if these properties are available or not.
+
+
+To manually debug the IBM Java ORB the probe specific environment file needs to be modified as described below: 
+
+
+Edit or create the $OMNIHOME/probes/java/nco_p_<probe>.env file and add the following line to enable IBM ORB trace logging.
+
+NCO_JPROBE_JAVA_FLAGS="-Dcom.ibm.CORBA.Debug=true -Dcom.ibm.CORBA.CommTrace=true -Dcom.ibm.CORBA.Debug.Output=$OMNIHOME/log/ibm_orb_trace.log $NCO_JPROBE_JAVA_FLAGS"
+
+Notes: 
+The ORB debugging should not be enabled unless required and not left running in a production environment unless requested by IBM Tivoli Netcool support.
+
+If the property ORB debugging is available in the probe, the manual java option method does not work.
+
+If the probe reports encoding issues when used with the IBM Java ORB set the probe properties as shown below before contacting support;
+ORBWCharDefault : "UTF16"
+ORBCharEncoding : "ISO8859_1"
+
+
+RELATED INFORMATION
+#JACORB JAR download [http://www.jacorb.org/download.html]
+
+nco_p_mttrapd; snmp; rules file; probe; snmpsend; snmptrap; test; testing; snmpv3 TECHNOTE (FAQ)
+
+QUESTION
+ MTTrapd probe : How can you troubleshoot configuration issues? 
+
+ANSWER
+The MTTrapd (SNMP) probe is a Generic probe used to process SNMP traps.
+It is a multi-threaded probe and supports both UDP and TCP traps/informs.
+
+The attached Support's guide to the SNMP probe provides details on how best to configure the probe, troubleshoot issues and how to use third party products to test the probes behaviour.
+
+The latest probe version is:
+Release ID: 20.0.2
+Or higher.
+
+RELATED INFORMATION
+ Where to locate the latest MTTrapd probe release 20.0.2 [https://developer.ibm.com/answers/questions/414820/where-do-you-download-the-mttrapd-probe-release-20/]
+
+
+SNMP_MTTRAPDProbe_SupportsGuide_22.pdf [/support/docview.wss?uid=swg21607690&aid=2]SNMP_MTTRAPDProbe_SupportsGuide_22.pdf [/support/docview.wss?uid=swg21607690&aid=1]
+
+support's; supports guide; example; examples; worked examples; integrations; netcool; omnibus TECHNOTE (FAQ)
+
+QUESTION
+ Support Guides : Which Support Guides are available? 
+
+CAUSE
+Users find it useful to have a list of all available guides
+
+ANSWER
+A list of the available Support Guides is given in the links below. 
+
+The Support Guides documentation is mostly a collection of technical documentation that supplements the main user reference guides for specific integrations. 
+
+Within these guides there are worked examples for at least one UNIX platform, and recommended configurations. 
+
+The rest of the documentation provides examples of specific tasks, such as event replication and the controlled re-synchronisation of events. 
+
+NOTE: You can use the search text "Support's Guide [product]" to see if anything is available if you find you need to get to the link outside of this FAQ. 
+
+For example, "Support's Guide" will list all of the guides when entered into the Netcool/OMNIbus search portal.
+
+RELATED INFORMATION
+ Support's Guide to the JDBC Gateway [http://www-01.ibm.com/support/docview.wss?uid=swg21608681]
+Support's Guide to the ODBC Gateway [http://www-01.ibm.com/support/docview.wss?uid=swg21607700]
+Support's Guide to the Oracle Gateway [http://www-01.ibm.com/support/docview.wss?uid=swg21588025]
+Support's Guide to Historical Reporting gateways [http://www-01.ibm.com/support/docview.wss?uid=swg21637022]
+Support's Guide to the SNMP Gateway [http://www-01.ibm.com/support/docview.wss?uid=swg21622160]
+Support's Guide to the Message Bus Integration [http://www-01.ibm.com/support/docview.wss?uid=swg21622274]
+Support's Guide to production triggers [http://www-01.ibm.com/support/docview.wss?uid=swg21615136]
+Support's Guide to sub-second triggers [http://www-01.ibm.com/support/docview.wss?uid=swg21591539]
+Support's Guide to Probe Event Replication [http://www-01.ibm.com/support/docview.wss?uid=swg21607694]
+Support's Guide to the SNMP [MTTrapd] probe [http://www-01.ibm.com/support/docview.wss?uid=swg21607690]
+Support's Guide to the Nortel IEMS Probe [http://www-01.ibm.com/support/docview.wss?uid=swg21607701]
+Support's Guide to the Multi-Headed NT Log File Probe [http://www-01.ibm.com/support/docview.wss?uid=swg21607710]
+Support's guide to the ODBC Probe [http://www-01.ibm.com/support/docview.wss?uid=swg21607732]
+Support's guide to the Tivoli EIF Probe [http://www-01.ibm.com/support/docview.wss?uid=swg21622152]
+Support's guide to the SCOM 2007 R1 Probe on Windows [http://www-01.ibm.com/support/docview.wss?uid=swg21618671]
+Support's Guide to the Alcatel 5620 SAM Probe [http://www-01.ibm.com/support/docview.wss?uid=swg21614211]
+Support's Guide to IBM CORBA probes [http://www-01.ibm.com/support/docview.wss?uid=swg21614208]
+Support's Guide to Sub-second Events in a Multitier Env [http://www-01.ibm.com/support/docview.wss?uid=swg21967283]
+Support's Guide to the EIF MUX [http://www-01.ibm.com/support/docview.wss?uid=swg21957943]
+Support's Guide to the Ping Probe [http://www-01.ibm.com/support/docview.wss?uid=swg21682130]
+Support's Guide to Q3 Probes [http://www-01.ibm.com/support/docview.wss?uid=swg21697361]
+Support's guide to Netcool/OMNIbus performance tuning [http://www-01.ibm.com/support/docview.wss?uid=swg21978376]
+Support's Guide to the Tivoli EIF Gateway [http://www-01.ibm.com/support/docview.wss?uid=swg21994650]
+Netcool Support's Guide to Object Server Backup and Rec [http://www-01.ibm.com/support/docview.wss?uid=swg22002788]
+Support's Guide to rules file processing [http://www-01.ibm.com/support/docview.wss?uid=swg21903536]
+Support's Guide to the SOCKET Probe and Gateway [http://www-01.ibm.com/support/docview.wss?uid=swg21971139]
+Support's Guide to the Syslog probe [http://www-01.ibm.com/support/docview.wss?uid=swg21987143]
+
+nco_p_scom_2007; SCOM; MOM; SSL; SCOM R1 Probe TECHNOTE (FAQ)
+
+QUESTION
+ SCOM 2007 probe : Where is the probe documentation? 
+
+CAUSE
+ 
+
+The SCOM 2007 Probe was replaced with the SCOM 2007 R2 probe 
+ANSWER
+
+
+
+The SCOM 2007 probe for UNIX has been withdrawn, as has the Windows version. The Windows version was replaced with the SCOM 2007 R2 probe. The two version's of the SCOM 2007 probes are configured differently. 
+
+
+It is recommend that the SCOM 2007 probe is upgraded to the SCOM 2007 R2 probe.
+Please review the probes documentation and plan the upgrade.
+
+nco_p_scom2007_r2 
+
+ * Microsoft SCOM 2007 R2 
+ * Microsoft SCOM 2007 Service Pack 1 
+ * Microsoft SCOM 2007
+
+
+For completeness, and to provide limited documentation, Support's guide to the SCOM 2007 R1 probe is provided. 
+
+Note: There is a probe specifically for SCOM 2012: 
+nco_p_scom2012  * Microsoft SCOM 2012
+
+
+Additionally : The Microsoft Operations Manager Probe was withdrawn in August 2014, with software support ending on 30th June 2015.
+
+RELATED INFORMATION
+ SCOM R2 GA Link [http://www-01.ibm.com/support/docview.wss?uid=swg21569004]
+
+
+SCOM2007R1WindowsONLYTechDoc.pdf [/support/docview.wss?uid=swg21618671&aid=2]SCOM2007R1WindowsONLYTechDoc.pdf [/support/docview.wss?uid=swg21618671&aid=1]
+
+corba; visibroker; ibm corba; orb; ior; ior file; nonnative; probes; probe; corba-framework; dumpns; CORBA TECHNOTE (FAQ)
+
+QUESTION
+ IBM CORBA probe : What happened to the visibroker patches? 
+
+CAUSE
+Visibroker was replaced by the IBM CORBA integration
+
+ANSWER
+ 
+
+The Visibroker software is a third party product, and was replaced in 2012 by the IBM CORBA software. 
+
+ 
+
+Please review Support's Guide to IBM CORBA probes [attached] to understand the integration, alongside the probe's specific documentation.
+
+GENERIC_CORBA_SupportsGuide_20.pdf [/support/docview.wss?uid=swg21614208&aid=2]GENERIC_CORBA_SupportsGuide_20.pdf [/support/docview.wss?uid=swg21614208&aid=1]

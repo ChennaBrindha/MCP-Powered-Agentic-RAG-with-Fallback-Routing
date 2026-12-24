@@ -1,0 +1,311 @@
+ TECHNOTE (FAQ)
+
+QUESTION
+ What fixes are included in 5.2.0.0-ISS-XGS-All-Models-Hotfix-FP0007? 
+
+ANSWER
+Abstract:
+Network Security Protection (XGS)
+Fixpack version: FP0007
+Applicable versions: 5.2
+
+Problems resolved:
+- Delivers security fixes to date. Please visit
+http://www-947.ibm.com/support/entry/portal/support [http://www-947.ibm.com/support/entry/portal/support] to view security
+bulletins for this product. 
+- 62145: Update time zones to support Eternal Winter Time. 
+- 64019: An invalid "TCP Reset Interface" setting in the adapters policy causes
+All future policy changes to reset links on all connected protection interfaces. 
+
+Previous Fixes:
+
+- Fix an issue with LACP Down.
+- Fix issue with snapshot upload not working for some browser configurations.
+- Fix adapter configuration for ips event filter rules.
+- Fix issue for not able to add ICMP into restriction tab for Non-Web Object
+in NAP rules.
+- Fix issue for not able to save customized schedule security setting policy
+in SP for Windows OS Language that does not support the 12-hour notation
+(AM/PM) conversion.
+e.g Japanese
+NOTE: Patch in SiteProtector-XGS-Schedule-Security-Settings-Fix folder
+- Fixes an issue where XGS fails to post events to SP.
+- Fixes an Exception on License and Updates Overview page that doesn't
+load page when all protection interfaces disabled.
+- Corrects aplsd crash
+- Add DCA lookup logging
+- Corrects pktcapd restart race condition, which prevents NAP rule from being
+changed.
+- Fix kernel panic
+- Quarantine rules are not added in response to non-sequitur events (Network
+sweeps, scans, and flood events) that have quarantine responses that are enabled.
+- Quarantine rules are added in response to events that are detected in
+Monitoring mode (IDS mode), even though quarantine responses are not
+Applicable in Monitoring mode.
+- Improvements to hardware bypass to prevent a crash on exit under certain
+conditions.
+- PAM XPU 34.070 (July 2014) breaks in Domain Certificate Object matching
+Network Access and SSL Inspection rules.
+- Update to hardware bypass to allow for continued operation of the bypass
+modules if an internal error occurs.
+- Fixes the command line interface to display DHCP acquired management IP
+addresses.
+- Fixes Inbound SSL decryption failures that are related to error message "No Error
+Set."
+- Fixes an internal error that can occur while processing TLS/SSL traffic.
+- Optimizations to decrease packet latency.
+- Fixes an internal error that can occur when processing TLS or SSL traffic.
+- Fixes an intermittent issue that displays Top 10 Applications as Unknown
+when the application is known.
+- Replaces application database recovery files that were not migrated when
+Updating from 5.1.2 to 5.2.
+- Fixes the status of the Application Control license.
+- Fix to preserve the IP Reputation license when the Application License is
+removed
+
+Modules impacted:
+- Pktcapd, SSL, Kernel, LACP, MSL, LMI, SiteProtector
+
+Notes:
+If the Event Id GLGSY0038W appears in your System Events Event Log, then
+The operating system is experiencing a temporary failure. However, the
+Appliance is still protecting your network. Contact IBM Support for
+assistance.
+
+
+
+
+
+
+
+[/support/docview.wss?uid=swg21696054&aid=1] [https://ibm.biz/BdHdZx] [/support/docview.wss?uid=swg21696054&aid=2] [http://ibm.biz/InfraSecForumTechnote] [/support/docview.wss?uid=swg21696054&aid=3] [http://ibm.biz/SecSuptUTube] [/support/docview.wss?uid=swg21696054&aid=4] [http://ibm.biz/InfraSecFixes] [/support/docview.wss?uid=swg21696054&aid=5] [http://ibm.biz/FlexLicLogin] [/support/docview.wss?uid=swg21696054&aid=6] [http://ibm.biz/MyNotification] [/support/docview.wss?uid=swg21696054&aid=7] [http://ibm.biz/ContactSecSupport]
+
+Health Dashboard; Event viewer; gauge; web gui TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ The event list in the Event Viewer is not updated when clicking on gauges in the Netcool Health Dashboard when using Internet Explorer 9 or 10. When using IE11 or Firefox the problem is not seen. 
+
+SYMPTOM
+Step to reproduce: 
+
+1. Log into DASH and open the Health Dashboard
+2. Ensure that the event list shown is the Event Viewer, not the AEL
+3. Ensure that the active view is the Self Monitoring view
+5. Click on a selection of gauges.
+
+Expected result: The event list is updated to show the events which match the related filter (if any such events exist).
+
+Actual result: No update from the Event Viewer. The same events are showing.
+
+
+CAUSE
+This third party API:
+
+var xmlDoc = new ActiveXObject( "Microsoft.XMLDOM" );
+
+in /ibm/console/webtop/scripts/ajax.js causes an exception with some IE9/IE10 browsers.
+Stepping over the above line throws the following exception:
+eventTransformer: Exception caught while attempting to read payload. Error was:Automation server can't create object
+
+The issue is caused by configuration changes on some Windows machines and is not a defect in OMNIbus Web GUI.
+
+
+RESOLVING THE PROBLEM
+Go to: 
+
+" IE9/10 > Internet Options > Security > Custom Level" and set
+1. "Run ActiveX controls and plug-ins" to Enable
+2. "Script ActiveX controls marked safe for scripting" to Enable
+
+mobile device; event list; event viewer; omnibus webgui TECHNOTE (FAQ)
+
+QUESTION
+ Is it possible to display an event list directly on a mobile device, without drilling down from an Event Dashboard or Gauge? 
+
+ANSWER
+Yes, it is. The URL can be entered in this format to display an event list in the Event Viewer on a mobile device:
+[https]://<host>:<port>/ibm/console/webtop/m/eventviewer?filtername=Escalated&filtertype=global
+
+Note: it is not possible to use a transient filter in the URL under these circumstances. The filter specified must be pre-defined via the Filter Builder.
+
+DASHL2; DASHL2CONF; column width; WebGUI; table widget TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ In the Dashboard Application Service Hub (DASH) 3.1.0.3, the WebGUI 8.1 Table Widget does not save the column width after updating on wire event . 
+
+SYMPTOM
+When changing the width of one column in the Table widget e.g. Alert Group, close the page and open it again. The column Alert Group keeps the size. 
+
+After adding a wire to the page from List > NodeClickedOn to Table widget and clicking on one line in List widget, you will see that columns in Table widget are reorganizing. The column Alert Group has switched to its old width.
+
+
+ENVIRONMENT
+WAS v8.5.0.1 
+DASH v3.1.0.3 
+WebGUI 8.1.0.0 
+
+
+DIAGNOSING THE PROBLEM
+See this document for recreation steps:WebGUI_8.1_List_Widget_does_not_save_column_width_after_receiving_wire_event.docx [/support/docview.wss?uid=swg21959612&aid=2]WebGUI_8.1_List_Widget_does_not_save_column_width_after_receiving_wire_event.docx [/support/docview.wss?uid=swg21959612&aid=1]
+
+
+
+RESOLVING THE PROBLEM
+Upgrade to JazzSM 1.1.2 Refresh Pack from Fix Central:
+
+Download link 
+http://www.ibm.com/support/fixcentral/swg/quickorder?parent=ibm%2FTivoli&product=ibm/Tivoli/Jazz+for+Service+Management&release=All&platform=All&function=fixId&fixids=1.1.2.0-TIV-JazzSM-multi&includeSupersedes=0&source=fc [http://www.ibm.com/support/fixcentral/swg/quickorder?parent=ibm%2FTivoli&product=ibm/Tivoli/Jazz+for+Service+Management&release=All&platform=All&function=fixId&fixids=1.1.2.0-TIV-JazzSM-multi&includeSupersedes=0&source=fc] 
+
+
+Readme instructions: 
+http://www-01.ibm.com/support/docview.wss?uid=swg24039724 [http://www-01.ibm.com/support/docview.wss?uid=swg24039724]
+
+  FIXES ARE AVAILABLE
+Version 8.0.1 Fix Pack 2 for the IBM Business Process Manager products [http://www-01.ibm.com/support/docview.wss?uid=swg24035701]
+Version 8.5.0 Fix Pack 1 for the IBM Business Process Manager products [http://www-01.ibm.com/support/docview.wss?uid=swg24035702]
+Version 8.5 Refresh Pack 5 for the IBM Business Process Manager products [http://www-01.ibm.com/support/docview.wss?uid=swg24037683]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  If user is using a Non-English locale (e.g. ja_JP) for their
+   browsers, in Process Portal the Dashboards do not display the
+   Pie-Chart and Task lists.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+ *  set locale of the user to English, access dashboard, and then
+   change it back to real locale, like Japanese, the problem will
+   be workarounded
+   
+   
+    
+   
+   
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:  Users of BPM Express, BPM Standard, and     *
+   *                  BPM Advanced on 8.0.1.0.                    *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: Issues with resolving an unsupported    *
+   *                      language-country browser locale into    *
+   *                      a Portal-supported locale.              *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   My Performance and My Team Performance Pie
+   Charts and Task List do not load until
+   user changes their Language preference in
+   the User Profile.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  Added a configurable flag that will resolve the user's browser
+   locale to a Portal-supported locale, and properly set the
+   language as their User Preference. If the user's browser locale
+   is not a Portal-supported locale, then the user's locale will
+   default to English.
+   
+   Fix is available on FixCentral.
+   
+   Install/Dependency information is available in the readme.txt on
+   FixCentral. When the user goes to the download files page in
+   FixCentral, the readme will be available with the fix package as
+   a separate download.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   JR46703
+   
+   
+ * REPORTED COMPONENT NAME
+   BPM ADVANCED
+   
+   
+ * REPORTED COMPONENT ID
+   5725C9400
+   
+   
+ * REPORTED RELEASE
+   801
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-05-21
+   
+   
+ * CLOSED DATE
+   2014-04-11
+   
+   
+ * LAST MODIFIED DATE
+   2014-04-11
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   BPM ADVANCED
+   
+   
+ * FIXED COMPONENT ID
+   5725C9400
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R800 PSY
+   UP

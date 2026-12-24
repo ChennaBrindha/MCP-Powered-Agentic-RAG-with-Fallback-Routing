@@ -1,0 +1,987 @@
+  FIXES ARE AVAILABLE
+Recommended Updates for WebSphere Portal and Web Content Management V6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24024380]
+6.0.1.7 Download: WebSphere Portal and Web Content Manager V6.0.1, fix pack 7 [http://www-01.ibm.com/support/docview.wss?uid=swg24025748]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Root cause is an IllegalArgumentException from theme code in
+   the
+   UrlGenerationTag:
+   com.ibm.wps.engine.tags.UrlGenerationTag doStartTag EJPEJ0002E:
+   An error occurred while executing CreateUrlCommand.
+   
+   com.ibm.wps.command.CommandException: EJPEJ0013E: Execution of
+   CreateUrlCommand failed.
+   at
+   com.ibm.wps.util.CreateUrlCommand.execute(CreateUrlCommand.java:
+   
+   310)
+   at
+   com.ibm.wps.engine.tags.UrlGenerationTag.doStartTag(UrlGeneratio
+   
+   Tag.java:245)
+   at com.ibm._jsp._Default._jspService(_Default.java:1382)
+   Caused by: java.lang.IllegalArgumentException: ObjectID is of
+   wrong ResourceType!
+   
+   This causes a locking issue so that subsequent threads that are
+   performing data modification (e.g. page layout changes) are
+   hung. This is indicated by WAS warning in log file:
+   WSVR0605W: Thread "WebContainer : 4" (00000050) has been active
+   for 664095 milliseconds and may be hung.  There is/are 1
+   thread(s) in total in the server that may be hung.
+   WSVR0605W: Thread "WebContainer : 7" (0000005c) has been active
+   for 619985 milliseconds and may be hung.  There is/are 2
+   thread(s) in total in the server that may be hung.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+ *  NA
+   
+   
+    
+   
+   
+
+PROBLEM SUMMARY
+ *  Root cause is an IllegalArgumentException from theme code in the
+   UrlGenerationTag:
+   com.ibm.wps.engine.tags.UrlGenerationTag doStartTag EJPEJ0002E:
+   An error occurred while executing CreateUrlCommand.
+   Caused by: java.lang.IllegalArgumentException: ObjectID is of
+   wrong ResourceType!
+   
+   This causes a locking issue so that subsequent threads that are
+   performing data modification (e.g. page layout changes) are
+   hung.
+   This is indicated by WAS warning in log file:
+   WSVR0605W: Thread "WebContainer : 7" (0000005c) has been active
+   for 619985 milliseconds and may be hung.  There is/are 2
+   thread(s) in total in the server that may be hung.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  This APAR corrects the exception handling in model
+   synchronization code.
+   
+   Manual Steps:
+      None
+   
+   Failing Module(s):
+      Engine: Tags & Commands
+   
+   Affected Users:
+      All users
+   
+   Version Information:
+       Portal Version(s): 6.0.1.3
+        Pre-Requisite(s): PK72523 [http://www-01.ibm.com/support/docview.wss?uid=swg1PK72523] PK72210 [http://www-01.ibm.com/support/docview.wss?uid=swg1PK72210]
+         Co-Requisite(s): ---
+   
+       Portal Version(s): 6.0.1.5
+        Pre-Requisite(s):
+         Co-Requisite(s): ---
+   
+   Platform Specific:
+      This fix applies to all platforms.
+   
+   A fix is available from Fix Central:
+   
+   http://www.ibm.com/eserver/support/fixes/fixcentral/swgquickorde
+   r?apar=PK97946&productid=WebSphere%20Portal&brandid=5 [http://www.ibm.com/eserver/support/fixes/fixcentral/swgquickorder?apar=PK97946&productid=WebSphere%20Portal&brandid=5]
+   
+   You may need to type or paste the complete address into your Web
+   browser.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PK97946
+   
+   
+ * REPORTED COMPONENT NAME
+   WEBSPHERE PORTA
+   
+   
+ * REPORTED COMPONENT ID
+   5724E7600
+   
+   
+ * REPORTED RELEASE
+   60G
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2009-10-06
+   
+   
+ * CLOSED DATE
+   2009-11-03
+   
+   
+ * LAST MODIFIED DATE
+   2009-11-09
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WEBSPHERE PORTA
+   
+   
+ * FIXED COMPONENT ID
+   5724E7600
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R60G PSY
+   UP
+   
+   
+ * R60J PSY
+   UP
+
+  FIXES ARE AVAILABLE
+8.5.5.3: WebSphere Application Server V8.5.5 Fix Pack 3 [http://www-01.ibm.com/support/docview.wss?uid=swg24038133]
+7.0.0.35: WebSphere Application Server V7.0 Fix Pack 35 [http://www-01.ibm.com/support/docview.wss?uid=swg24038310]
+8.5.5.4: WebSphere Application Server V8.5.5 Fix Pack 4 [http://www-01.ibm.com/support/docview.wss?uid=swg24038539]
+8.0.0.10: WebSphere Application Server V8.0 Fix Pack 10 [http://www-01.ibm.com/support/docview.wss?uid=swg24039242]
+7.0.0.37: WebSphere Application Server V7.0 Fix Pack 37 [http://www-01.ibm.com/support/docview.wss?uid=swg24039338]
+8.5.5.5: WebSphere Application Server V8.5.5 Fix Pack 5 [http://www-01.ibm.com/support/docview.wss?uid=swg24039425]
+8.5.5.6: WebSphere Application Server V8.5.5 Fix Pack 6 [http://www-01.ibm.com/support/docview.wss?uid=swg24040035]
+8.0.0.11: WebSphere Application Server V8.0 Fix Pack 11 [http://www-01.ibm.com/support/docview.wss?uid=swg24040425]
+8.5.5.7: WebSphere Application Server V8.5.5 Fix Pack 7 [http://www-01.ibm.com/support/docview.wss?uid=swg24040533]
+7.0.0.39: WebSphere Application Server V7.0 Fix Pack 39 [http://www-01.ibm.com/support/docview.wss?uid=swg24041013]
+8.5.5.8: WebSphere Application Server V8.5.5 Fix Pack 8 [http://www-01.ibm.com/support/docview.wss?uid=swg24041178]
+8.0.0.12: WebSphere Application Server V8.0 Fix Pack 12 [http://www-01.ibm.com/support/docview.wss?uid=swg24041590]
+8.5.5.9: WebSphere Application Server V8.5.5 Fix Pack 9 [http://www-01.ibm.com/support/docview.wss?uid=swg24041819]
+7.0.0.41: WebSphere Application Server V7.0 Fix Pack 41 [http://www-01.ibm.com/support/docview.wss?uid=swg24041931]
+8.5.5.10: WebSphere Application Server V8.5.5 Fix Pack 10 [http://www-01.ibm.com/support/docview.wss?uid=swg24042150]
+8.5.5.11: WebSphere Application Server V8.5.5 Fix Pack 11 [http://www-01.ibm.com/support/docview.wss?uid=swg24043005]
+8.0.0.13: WebSphere Application Server V8.0 Fix Pack 13 [http://www-01.ibm.com/support/docview.wss?uid=swg24042746]
+7.0.0.43: WebSphere Application Server V7.0 Fix Pack 43 [http://www-01.ibm.com/support/docview.wss?uid=swg24043400]
+8.5.5.12: WebSphere Application Server V8.5.5 Fix Pack 12 [http://www-01.ibm.com/support/docview.wss?uid=swg24043844]
+8.0.0.14: WebSphere Application Server V8.0 Fix Pack 14 [http://www-01.ibm.com/support/docview.wss?uid=swg24044096]
+8.5.5.13: WebSphere Application Server V8.5.5 Fix Pack 13 [http://www-01.ibm.com/support/docview.wss?uid=swg24044479]
+7.0.0.45: WebSphere Application Server V7.0 Fix Pack 45 [http://www-01.ibm.com/support/docview.wss?uid=swg24044551]
+8.0.0.15: WebSphere Application Server V8.0 Fix Pack 15 [http://www-01.ibm.com/support/docview.wss?uid=swg24044734]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  A deadlock may occur when stopping an application
+   that contains a resource adapter module, which causes two
+   threads to hang and the application to fail to stop.
+   .
+   The SystemOut.log will show the following hung thread detection
+   messages:
+   .
+   WSVR0605W: Thread "HAManager.thread.pool : 1" (00000017) has
+   been active for 628025 milliseconds and may be hung.  There
+   is/are 1 thread(s) in total in the server that may be hung.
+   at
+   com.ibm.ejs.j2c.ConnectionFactoryBuilderImpl.getObjectInstance(C
+   onnectionFactoryBuilderImpl.java:436)
+   at
+   javax.naming.spi.NamingManager.getObjectInstanceByFactoryInRefer
+   ence(NamingManager.java:501)
+   at
+   javax.naming.spi.NamingManager.getObjectInstance(NamingManager.j
+   ava:365)
+   at
+   com.ibm.ws.naming.util.Helpers.processSerializedObjectForLookupE
+   xt(Helpers.java:927)
+   ...
+   
+   WSVR0605W: Thread "Default : 4" (0000003e) has been active for
+   627799 milliseconds and may be hung.  There is/are 2 thread(s)
+   in total in the server that may be hung.
+   at
+   com.ibm.ejs.j2c.RALifeCycleManagerImpl.shutdown(RALifeCycleManag
+   erImpl.java:1483)
+   at
+   com.ibm.ejs.j2c.RALifeCycleManagerImpl.stop(RALifeCycleManagerIm
+   pl.java:782)
+   at
+   com.ibm.ws.runtime.component.ApplicationMgrImpl.stop(Application
+   MgrImpl.java:1151)
+   ...
+   
+   A Javacore will show that a deadlock has occurred:
+   .
+   ***WARNING*** Deadlock detected in  [HAManager.thread.pool : 1]
+   [Default : 2]
+   
+   HAManager.thread.pool : 1
+   State
+   Deadlock/Blocked
+   Monitor
+   Owns Monitor Lock on
+   com/ibm/ejs/j2c/RAWrapperImpl@0x000000074E493120/0x000000074E493
+   12C
+   Waiting for Monitor Lock on
+   java/lang/Object@0x00000007443ADCF8/0x00000007443ADD04
+   Java Stack
+   at
+   com/ibm/ejs/j2c/ConnectionFactoryBuilderServerImpl.createCFD_Com
+   mon(ConnectionFactoryBuilderServerImpl.java:330)
+   at
+   com/ibm/ejs/j2c/ConnectionFactoryBuilderServerImpl.processObject
+   Instance(ConnectionFactoryBuilderServerImpl.java:1027)
+   at
+   com/ibm/ejs/j2c/ConnectionFactoryBuilderImpl.getObjectInstance(C
+   onnectionFactoryBuilderImpl.java:664)
+   at
+   javax/naming/spi/NamingManager.getObjectInstanceByFactoryInRefer
+   ence(NamingManager.java:501)
+   ...
+   
+   Default : 2
+   State
+   Deadlock/Blocked
+   Monitor
+   Owns Monitor Lock on
+   java/lang/Object@0x00000007443ADCF8/0x00000007443ADD04
+   Waiting for Monitor Lock on
+   com/ibm/ejs/j2c/RAWrapperImpl@0x000000074E493120/0x000000074E493
+   12C
+   Java Stack
+   at
+   com/ibm/ejs/j2c/RALifeCycleManagerImpl.shutdown(RALifeCycleManag
+   erImpl.java:1483)
+   at
+   com/ibm/ejs/j2c/RALifeCycleManagerImpl.stop(RALifeCycleManagerIm
+   pl.java:782)
+   at
+   com/ibm/ws/runtime/component/ApplicationMgrImpl.stop(Application
+   MgrImpl.java:1151)
+   ...
+   
+   This is a timing/synchronization issue that can occur when
+   running WebSphere Application Server with a fix pack level
+   that includes apar PM93319 [http://www-01.ibm.com/support/docview.wss?uid=swg1PM93319].
+   
+   
+    
+   
+   
+
+LOCAL FIX
+ *  n/a
+   
+   
+    
+   
+   
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:  All users of IBM WebSphere Application      *
+   *                  Server with applications that include a     *
+   *                  resource adapter.                           *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: Threads hang due to a deadlock when     *
+   *                      stopping an application that includes   *
+   *                      a resource adapter.                     *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   A deadlock can occur between the application stop thread and
+   the j2c resource adapter work thread doing a lookup due to
+   synchronization and issues which can prevent stopping the
+   application.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The WebSphere Application Server J2C code has been corrected
+   to properly synchronize the locking objects.
+   The fix for this APAR is currently targeted for inclusion in
+   fix packs 7.0.0.35, 8.0.0.10 and 8.5.5.3.  Please refer to the
+   Recommended Updates page for delivery information:
+   http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980 [http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PI13428
+   
+   
+ * REPORTED COMPONENT NAME
+   WEBS APP SERV N
+   
+   
+ * REPORTED COMPONENT ID
+   5724H8800
+   
+   
+ * REPORTED RELEASE
+   700
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2014-03-10
+   
+   
+ * CLOSED DATE
+   2014-07-15
+   
+   
+ * LAST MODIFIED DATE
+   2014-07-15
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WEBS APP SERV N
+   
+   
+ * FIXED COMPONENT ID
+   5724H8800
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R700 PSY
+   UP
+   
+   
+ * R800 PSY
+   UP
+   
+   
+ * R850 PSY
+   UP
+
+  FIXES ARE AVAILABLE
+6.1.0.37: Java SDK 1.5 SR12 FP3 Cumulative Fix for WebSphere [http://www-01.ibm.com/support/docview.wss?uid=swg24029525]
+7.0.0.17: Java SDK 1.6 SR9 FP1 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24029894]
+6.1.0.47: WebSphere Application Server V6.1 Fix Pack 47 [http://www-01.ibm.com/support/docview.wss?uid=swg24035508]
+7.0.0.27: Java SDK 1.6 SR13 FP2 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24035324]
+6.1.0.39: Java SDK 1.5 SR12 FP4 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24030426]
+6.1.0.41: Java SDK 1.5 SR12 FP5 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24031035]
+6.1.0.43: Java SDK 1.5 SR13 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24031963]
+6.1.0.45: Java SDK 1.5 SR14 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24033270]
+6.1.0.47: Java SDK 1.5 SR16 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24035649]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  This APAR contains a fix to optimize how the workload
+   management (WLM) component will compress and decompress data
+   being sent betweenprocesses. This is designed to reduce
+   compression overhead in large WebSphere Process Server or
+   service integration bus (SIBus) topologies, specifically with
+   a large number of destinations (more effective at 2,000 or more
+   destinations). It addresses scenarios in which many clusters
+   have been defined and one or more non-messaging engine (ME)
+   clusters are restarted while the messaging engine cluster is
+   running. A customer experiencing this may see the following:
+   
+   ThreadMonitor W   WSVR0605W: Thread
+   "server.startup : 0" (00000038) has been active for 686179
+   milliseconds and may be hung.  There is/are 1 thread(s) in total
+   in the server that may be hung.
+   at java.lang.Object.wait(Native Method)
+   at java.lang.Object.wait(Object.java:199)
+   at
+   com.ibm.ws.sib.jfapchannel.impl.ExchangeReceiveListener.waitToCo
+   mplete(ExchangeReceiveListener.java:235)
+   
+   In addition this fixes a rare condition which could result in
+   compressed data being lost.  This would only occur if a series
+   of bytes to be compressed could not actually be compressed
+   (every byte was unique). This would then cause a potential loss
+   of data due to how WLM handled the uncompressed bytes.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:  IBM WebSphere Process Server users or users *
+   *                  of IBM WebSphere Application Server with    *
+   *                  service integration bus (SIBus)             *
+   *                  configurations.                             *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: Workload management (WLM) Compressor    *
+   *                      Fix and Enhancements                    *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   In scenarios in which many clusters have been defined
+   and one or more non-ME clusters are restarted while the
+   messaging engine cluster is running, a customer experiencing
+   this may see the following:
+   
+   ThreadMonitor W   WSVR0605W: Thread
+   "server.startup : 0" (00000038) has been active for 686179
+   milliseconds and may be hung.  There is/are 1 thread(s) in total
+   in the server that may be hung.
+   at java.lang.Object.wait(Native Method)
+   at java.lang.Object.wait(Object.java:199)
+   at
+   com.ibm.ws.sib.jfapchannel.impl.ExchangeReceiveListener.waitToCo
+   mplete(ExchangeReceiveListener.java:235)
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  This APAR contains a fix to optimize how the WLM component
+   will compress and decompress data being sent between
+   processes. This is designed to reduce compression overhead in
+   large WPS/SIB topologies, specifically with a large number of
+   destinations (more effective at 2,000 or more destinations).
+   
+   In addition this fixes a rare condition which could result in
+   compressed data being lost.  This would only occur if a series
+   of bytes to be compressed could not actually be compressed
+   (every byte was unique). This would then cause a potential loss
+   of data due to how WLM handled the uncompressed bytes.
+   
+   Although it is not recommended, the compression optimizations
+   can be removed and the code reverted back to the prior code if
+   problems are seen by setting a cell level custom property:
+   
+   In the administrative console, go to the Custom properties
+   page for the cell.
+   
+   System administration > Cell >  cell_name, and then, under
+   Additional Properties, click Custom Properties
+   
+   Create a new custom property with a name of:
+   
+   IBM_CLUSTER_USE_LEGACY_COMPRESSOR
+   
+   and a value of true.  Save, Synchronize the nodes and restart
+   all of the processes in the cell to pick up this change.
+   
+   The fix for this APAR is currently targeted for inclusion in
+   fix packs 6.1.0.37 and 7.0.0.17.  Please refer to the
+   Recommended Updates page for delivery information:
+   http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980 [http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PM27960
+   
+   
+ * REPORTED COMPONENT NAME
+   WEBS APP SERV N
+   
+   
+ * REPORTED COMPONENT ID
+   5724H8800
+   
+   
+ * REPORTED RELEASE
+   61I
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2010-12-01
+   
+   
+ * CLOSED DATE
+   2011-03-02
+   
+   
+ * LAST MODIFIED DATE
+   2011-03-02
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WEBS APP SERV N
+   
+   
+ * FIXED COMPONENT ID
+   5724H8800
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R61A PSY
+   UP
+   
+   
+ * R61H PSY
+   UP
+   
+   
+ * R61I PSY
+   UP
+   
+   
+ * R61P PSY
+   UP
+   
+   
+ * R61S PSY
+   UP
+   
+   
+ * R61W PSY
+   UP
+   
+   
+ * R61Z PSY
+   UP
+   
+   
+ * R700 PSY
+   UP
+
+WSVR0605W; WorkManager; es-workmanager; hanging threads; thread pool; v61rnotes; v612rnotes; v62rnotes; v70rnotes TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ WebSphere Process Server (WPS) is unable to process event-sequenced messages due to es-workmanager hung threads. WSVR0605W warnings are thrown in the log files and traces. 
+
+SYMPTOM
+Message processing, that is related to event-sequenced operations, stops. After handling several messages, further messages wait in the Service Component Architecture (SCA) bus queues and event-sequenced es-workmanager hung-thread WSVR0605W warnings are seen in the log files and traces. The entire process of event-sequenced messages in the system is effectively blocked. 
+
+The following code is an example of an es-workmanager hung-thread warning:
+
+[01/01/11 12:00:37:844 CEST] 0000000d ThreadMonitor W WSVR0605W: Thread "WorkManager.es-workmanager : 9" (0000012e) has been active for 602495 milliseconds and may be hung. There is/are 5 thread(s) in total in the server that may be hung.
+at java.lang.Object.wait(Native Method)
+at java.lang.Object.wait(Object.java:231)
+at com.ibm.ws.util.BoundedBuffer.waitPut_(BoundedBuffer.java:229)
+at com.ibm.ws.util.BoundedBuffer.put(BoundedBuffer.java:339)
+at com.ibm.ws.util.ThreadPool.execute(ThreadPool.java:1189)
+at com.ibm.ws.util.ThreadPool.execute(ThreadPool.java:1040)
+at com.ibm.ws.asynchbeans.WorkItemImpl$PoolExecuteProxy.run(WorkItemImpl.java:197)
+at com.ibm.ws.asynchbeans.WorkItemImpl.executeOnPool(WorkItemImpl.java:211)
+at com.ibm.ws.asynchbeans.WorkManagerImpl.queueWorkItemForDispatch(WorkManagerImpl.java:425)
+at com.ibm.ws.asynchbeans.WorkManagerImpl.startWork(WorkManagerImpl.java:381)
+at com.ibm.ws.asynchbeans.WorkManagerImpl.startWork(WorkManagerImpl.java:510)
+at com.ibm.ws.asynchbeans.WorkManagerImpl.startWork(WorkManagerImpl.java:525)
+at com.ibm.wbiserver.sequencing.service.BaseEsService.submitWork(BaseEsService.java:417)
+...
+
+
+
+CAUSE
+Event sequencing uses a WebSphere Application Server (WAS) thread pool. This event-sequencing thread pool is named "es-workmanager," by default, and it is configured during the profile creation process. The startWork method behavior is that the method is blocked until the work is placed in the thread pool and then returned. The work is later run asynchronously. If there are not enough threads available in the es-workmanager thread pool, the startWork call to the work manager is blocked indefinitely and the WSVR0605W es-workmanager hung-thread warnings are thrown. With each warning, the number of blocked threads increases.
+
+
+
+RESOLVING THE PROBLEM
+To resolve the problem, you must tune the thread pool size for the es-workmanager thread pool. By default, the es-workmanager thread pool is created with a minimum of 2 threads and a maximum of 20 threads. Also, the Growable option is set to true, which means that the number of threads can go beyond the maximum, if needed. When the defaults are used, this issue should not happen because the thread pool can grow, if necessary. However, in certain situations, it might be necessary to limit and tune the maximum thread pool size. In these situations, individual performance tuning is necessary to prevent blocked threads. You can tune es-workmanager thread-pool properties in a pre-production test environment to avoid performance problems on a production server. 
+
+
+You can access the configuration for work managers in the administrative console under Resources > Asynchronous beans > Work managers > es-workmanager. The task of configuring work managers is also described in the Configuring work managers [http://publib.boulder.ibm.com/infocenter/wasinfo/v7r0/index.jsp?topic=/com.ibm.websphere.nd.doc/info/ae/asyncbns/tasks/tasb_workmanager.html] topic within the information center:
+
+RELATED INFORMATION
+#WebSphere Process Server V7.0 Information Center [http://publib.boulder.ibm.com/infocenter/dmndhelp/v7r0mx/index.jsp?topic=/com.ibm.websphere.wps.doc/welcome_wps.html]
+
+
+ 
+
+PRODUCT ALIAS/SYNONYM
+ WPS
+
+  FIXES ARE AVAILABLE
+8.0.0.3: WebSphere Application Server V8.0 Fix Pack 3 [http://www-01.ibm.com/support/docview.wss?uid=swg24032315]
+7.0.0.23: WebSphere Application Server V7.0 Fix Pack 23 [http://www-01.ibm.com/support/docview.wss?uid=swg24032493]
+8.0.0.4: WebSphere Application Server V8.0 Fix Pack 4 [http://www-01.ibm.com/support/docview.wss?uid=swg24033190]
+7.0.0.25: WebSphere Application Server V7.0 Fix Pack 25 [http://www-01.ibm.com/support/docview.wss?uid=swg24033267]
+8.0.0.5: WebSphere Application Server V8.0 Fix Pack 5 [http://www-01.ibm.com/support/docview.wss?uid=swg24033754]
+7.0.0.27: WebSphere Application Server V7.0 Fix Pack 27 [http://www-01.ibm.com/support/docview.wss?uid=swg24033882]
+8.0.0.6: WebSphere Application Server V8.0 Fix Pack 6 [http://www-01.ibm.com/support/docview.wss?uid=swg24034673]
+7.0.0.29: WebSphere Application Server V7.0 Fix Pack 29 [http://www-01.ibm.com/support/docview.wss?uid=swg24034966]
+8.0.0.7: WebSphere Application Server V8.0 Fix Pack 7 [http://www-01.ibm.com/support/docview.wss?uid=swg24035457]
+8.0.0.8: WebSphere Application Server V8.0 Fix Pack 8 [http://www-01.ibm.com/support/docview.wss?uid=swg24036729]
+7.0.0.31: WebSphere Application Server V7.0 Fix Pack 31 [http://www-01.ibm.com/support/docview.wss?uid=swg24036768]
+7.0.0.27: Java SDK 1.6 SR13 FP2 Cumulative Fix for WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg24035324]
+7.0.0.33: WebSphere Application Server V7.0 Fix Pack 33 [http://www-01.ibm.com/support/docview.wss?uid=swg24037573]
+8.0.0.9: WebSphere Application Server V8.0 Fix Pack 9 [http://www-01.ibm.com/support/docview.wss?uid=swg24037574]
+7.0.0.35: WebSphere Application Server V7.0 Fix Pack 35 [http://www-01.ibm.com/support/docview.wss?uid=swg24038310]
+8.0.0.10: WebSphere Application Server V8.0 Fix Pack 10 [http://www-01.ibm.com/support/docview.wss?uid=swg24039242]
+7.0.0.37: WebSphere Application Server V7.0 Fix Pack 37 [http://www-01.ibm.com/support/docview.wss?uid=swg24039338]
+8.0.0.11: WebSphere Application Server V8.0 Fix Pack 11 [http://www-01.ibm.com/support/docview.wss?uid=swg24040425]
+7.0.0.39: WebSphere Application Server V7.0 Fix Pack 39 [http://www-01.ibm.com/support/docview.wss?uid=swg24041013]
+8.0.0.12: WebSphere Application Server V8.0 Fix Pack 12 [http://www-01.ibm.com/support/docview.wss?uid=swg24041590]
+7.0.0.41: WebSphere Application Server V7.0 Fix Pack 41 [http://www-01.ibm.com/support/docview.wss?uid=swg24041931]
+8.0.0.13: WebSphere Application Server V8.0 Fix Pack 13 [http://www-01.ibm.com/support/docview.wss?uid=swg24042746]
+7.0.0.43: WebSphere Application Server V7.0 Fix Pack 43 [http://www-01.ibm.com/support/docview.wss?uid=swg24043400]
+8.0.0.14: WebSphere Application Server V8.0 Fix Pack 14 [http://www-01.ibm.com/support/docview.wss?uid=swg24044096]
+7.0.0.45: WebSphere Application Server V7.0 Fix Pack 45 [http://www-01.ibm.com/support/docview.wss?uid=swg24044551]
+8.0.0.15: WebSphere Application Server V8.0 Fix Pack 15 [http://www-01.ibm.com/support/docview.wss?uid=swg24044734]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  An application server JVM can hang if a thread logging an FFDC
+   hangs.
+   
+   The problem can be detected by observing the WSVR0605W hung
+   thread notifications in the SystemOut.log.
+   
+   One thread will be running the FFDCFilter.processException()
+   which can be invoked from any WebSphere Application Server
+   component.  The thread will get stuck doing its work.
+   In the following example, the thread which invoked
+   FFDCFilter.processException() is stuck waiting on a response to
+   the OracleConnectionWrapper.getMetaData() method call:
+   
+   [05/24/12 12:06:35:286 EST] 00000016 ThreadMonitor W
+   WSVR0605W: Thread "ORB.thread.pool : 32" (000000d6) has
+   been active for 304721 milliseconds and may be hung.  There
+   is/are 16 thread(s) in total in the server that may be hung.
+    at
+   oracle.jdbc.OracleConnectionWrapper.getMetaData(OracleConnection
+   Wrapper.java:150)
+    at
+   com.ibm.ws.rsadapter.spi.WSRdbManagedConnectionImpl.introspectSe
+   lf(WSRdbManagedConnectionImpl.java:1480)
+    at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    at
+   sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessor
+   Impl.java:60)
+    at
+   sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethod
+   AccessorImpl.java:37)
+    at java.lang.reflect.Method.invoke(Method.java:611)
+    at
+   com.ibm.ws.ffdc.impl.Formatters$IntrospectSelfFormatter$1.run(Fo
+   rmatters.java:99)
+    at
+   com.ibm.ws.ffdc.impl.Formatters$IntrospectSelfFormatter$1.run(Fo
+   rmatters.java:96)
+   
+   ...
+   
+    at
+   com.ibm.ffdc.util.provider.IncidentEntry.log(IncidentEntry.java:
+   96)
+    at com.ibm.ffdc.util.provider.Ffdc.log(Ffdc.java:90)
+    at
+   com.ibm.ws.ffdc.FFDCFilter.processException(FFDCFilter.java:114)
+    at
+   com.ibm.ejs.j2c.FreePool.createOrWaitForConnection(FreePool.java
+   :1671)
+    at com.ibm.ejs.j2c.PoolManager.reserve(PoolManager.java:2496)
+   
+   
+   Looking later in the SystemOut.log, there will be more hung
+   thread notifications which show that the
+   FFDCFilter.processException() method is stuck waiting on an
+   Ffdc.<init> call to complete.  The stack trace of such a thread
+   will look like this:
+   
+   [05/24/12 12:42:35:914 EST] 00000003 ThreadMonitor W
+   WSVR0605W: Thread "ORB.thread.pool : 29" (000007f4) has been
+   active for 224151 milliseconds and may be hung.  There is/are 23
+   thread(s) in total in the server that may be hung.
+    at com.ibm.ffdc.util.provider.Ffdc.<init>(Ffdc.java:64)
+    at
+   com.ibm.ffdc.util.provider.FfdcProvider.getFfdc(FfdcProvider.jav
+   a:289)
+    at com.ibm.ffdc.impl.Ffdc.getFfdc(Ffdc.java:188)
+    at
+   com.ibm.ws.ffdc.FFDCFilter.processException(FFDCFilter.java:112)
+    at
+   com.ibm.ws.rsadapter.jdbc.WSJdbcPreparedStatement.pmiExecuteUpda
+   te(WSJdbcPreparedStatement.java:1179)
+    at
+   com.ibm.ws.rsadapter.jdbc.WSJdbcPreparedStatement.executeUpdate(
+   WSJdbcPreparedStatement.java:816)
+   
+   
+   It is possible that the first FFDC thread which got hung (in
+   this example, "ORB.thread.pool : 32") will eventually complete.
+   If it does complete, the threads will start moving and the hang
+   will clear up.  However, if it never completes, then it is the
+   same as if a true thread deadlock had occurred.
+   
+   
+   This same type of analysis can be performed using a
+   javacore/thread dump, however, javacores are not always
+   available.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:  All users of IBM WebSphere Application      *
+   *                  Server V7.0 and V8.0                        *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: Syncrhonization between FFDC            *
+   *                      incidents can cause a server hang       *
+   *                      when an unrecoverable problem           *
+   *                      occurs in a given incident.             *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   Syncrhonization between FFDC incidents can cause a server hang
+   when an unrecoverable problem occurs in a given incident.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  FFDC has been modified to ensure that incidents can continue
+   to be logged from other components when a given component's
+   incident-handling hangs a thread.  The impact to this is that
+   the FFDC summary log may indicate that the incident file of a
+   bad thread was created, while the thread may not have returned
+   so the incident file will not exist.  Therefore, a missing
+   incident entry that might have appeared in a summary file is
+   an indication that the component logging to FFDC did not
+   return control.
+   
+   The fix for this APAR is currently targeted for inclusion in
+   fix packs 7.0.0.23 and 8.0.0.3.  Please refer to the
+   Recommended Updates page for delivery information:
+   http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980 [http://www.ibm.com/support/docview.wss?rs=180&uid=swg27004980]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PM45011
+   
+   
+ * REPORTED COMPONENT NAME
+   WEBS APP SERV N
+   
+   
+ * REPORTED COMPONENT ID
+   5724H8800
+   
+   
+ * REPORTED RELEASE
+   700
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2011-08-03
+   
+   
+ * CLOSED DATE
+   2011-12-15
+   
+   
+ * LAST MODIFIED DATE
+   2012-06-01
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WEBS APP SERV N
+   
+   
+ * FIXED COMPONENT ID
+   5724H8800
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R700 PSY
+   UP
+   
+   
+ * R800 PSY
+   UP

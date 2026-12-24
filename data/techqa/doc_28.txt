@@ -1,0 +1,484 @@
+71INS-ISM; 71INS-APPSUP; 71ISM-PLAN; 71ISM-INS; 71ISM-CONF TECHNOTE (FAQ)
+
+QUESTION
+ What are the steps needed or recommendations available, in order to upgrade an ISM agent from v7.3 to v7.4, while SDA is already configured ? 
+
+CAUSE
+not enough details in docs
+
+ANSWER
+A) use/check configuration of the SDA (Self-Describing Agents) mechanism on the TEMS/TEPS, so the ISM new application support is deployed automatically on TEMS, TEPS.
+You can refer to : 
+
+ISM agent and SDA
+http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/common/sda.html?cp=SS5MD2_7.4.0.1%2F6-1-4-0&lang=en [http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/common/sda.html?cp=SS5MD2_7.4.0.1%2F6-1-4-0&lang=en]
+
+
+ITM 6.3 self-describing monitoring agents
+http://www-01.ibm.com/support/knowledgecenter/SSTFXA_6.3.0/com.ibm.itm.doc_6.3/adminuse/agentadmin_sda_intro.htm?lang=en [http://www-01.ibm.com/support/knowledgecenter/SSTFXA_6.3.0/com.ibm.itm.doc_6.3/adminuse/agentadmin_sda_intro.htm?lang=en] 
+
+ 
+
+B) if you are planning to install new fresh ISM 7.4 agent as well as upgrading old ISM 7.3 agent, install new ISM 7.4 fresh agent first. 
+
+You can refer to : 
+
+ISM 7.4 agent installation
+http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/ism/dita/ag/topic/ISM_install_chapter.html?lang=en [http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/ism/dita/ag/topic/ISM_install_chapter.html?lang=en] 
+
+
+C) upgrade your existing ISM 7.3 agent to v7.4
+you can refer to : 
+
+ISM agent upgrade
+http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/ism/dita/ag/task/ISM_in_upgrade.html?lang=en [http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/ism/dita/ag/task/ISM_in_upgrade.html?lang=en]
+
+
+
+
+Remarks :
+
+- if you are planning to use recent OS version for your new ISM agent, like for example Windows 2012 R2, you need to install and use ISM 7.4.0.1 (not ISM 7.4.0.0); 
+
+see prerequisites web site report for ISM :
+http://www-969.ibm.com/software/reports/compatibility/clarity-reports/report/html/softwareReqsForProductByComponent?deliverableId=1364203661236&duComponent=Miscellaneous_3F551130952E11E290021D5C0925FE1B [http://www-969.ibm.com/software/reports/compatibility/clarity-reports/report/html/softwareReqsForProductByComponent?deliverableId=1364203661236&duComponent=Miscellaneous_3F551130952E11E290021D5C0925FE1B]
+
+
+- Don't forget to install ISM 7401 application support on all your TEP client systems as well. Application support is not automatically applied to the Tivoli Enterprise Portal clients.
+you can refer to : 
+
+http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/ism/dita/ag/topic/ISM_install_elements.html?lang=en [http://www-01.ibm.com/support/knowledgecenter/SS5MD2_7.4.0.1/com.ibm.itcamt.doc/ism/dita/ag/topic/ISM_install_elements.html?lang=en] 
+
+
+- An Application support event - new indicator is displayed on these clients to tell the user that they need to recycle their client to apply new or modified application support.
+
+- If you are using the Tivoli Enterprise Portal desktop client, you must use the monitoring agent's installation images to install the Tivoli Enterprise Portal application support on each of the desktop clients.
+
+- If you are using the Tivoli Enterprise Portal browser client or Java™ WebStart client and you have the required user permissions to view the updated application, after the indicator is displayed, you can choose to close and restart these clients to see the new updates.
+
+- Clear the java cache on your TEP client systems before accessing the TEP GUI after your upgrade is complete.
+(possibly useful technote for this :
+http://www-01.ibm.com/support/docview.wss?uid=swg21631843 [http://www-01.ibm.com/support/docview.wss?uid=swg21631843]
+
+- Generally speaking after the ISM application support has been deployed on all TEMS (hub and remote) and TEPS, it's safer to restart all these components (TEMS/TEPS), but not mandatory with SDA.
+
+- SDA function is only supported on ITM IBM Tivoli Monitoring V6.2.3 and later. So make sure that your ITM (TEMS/TEPS) environment is already at right level, or upgrade it.
+
+- ISM 74 prereqs ITM 6.23. fp3 at minimum, or ITM 6.30 fp1, see the 'prerequisites' tab of this web page :
+http://www-969.ibm.com/software/reports/compatibility/clarity-reports/report/html/softwareReqsForProductByComponent?deliverableId=1364203661236&duComponent=Miscellaneous_3F551130952E11E290021D5C0925FE1B [http://www-969.ibm.com/software/reports/compatibility/clarity-reports/report/html/softwareReqsForProductByComponent?deliverableId=1364203661236&duComponent=Miscellaneous_3F551130952E11E290021D5C0925FE1B]
+
+
+- If you have a ISM agent 7.3 co-resident on TEMS or TEPS system, and upgrade it to ISM v7.4, the installation process will attempt to stop automatically the co-resident ITM components like TEMS or TEPS, prior to running the upgrade; so you should be aware of that stop that is needed; so you can plan such upgrade at a time that is convenient for you, in order not to impact your environment and administrators or the monitoring solution currently in use.
+
+
+- We did identify however a possible issue AFTER the ISM 7.3 to 7.4 upgrade was done, if DNS monitor was in use : 
+
+when redeploying the existing DNS profile to the new ISM agent, specifically one of the profiles was causing instant "out of sync" errors. For some reason it was identified that the DNS host field was using actual hostname values, and not IPs. 
+
+This clearly was allowed in the older ISM versions (pre 7.3.0.1), however ISM 7.4's data validation would only allow IPs in that field. Once change of those host values to the IP addresses was done, this resolved the issue with the profile and allowed it to be deployed against the systems without causing them to go out of sync. 
+
+The check for the DNS server being an IP address was not in some early ISM v7.3 code, so if using ISM version pre v7.3.0.1, the DNS server could set as a hostname.
+
+
+
+PRODUCT ALIAS/SYNONYM
+ itcam itcam4tx itcam4trans itcamfortrans itcamfortx internet services monitoring
+
+tep client; java web start; Unable to load resource; java.net.ConnectException; Connection refused: connect; 15200; windows 7; jnlp; jre TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ After upgrading to Windows 7, TEP client (Java WebStart method) no longer starts. 
+
+SYMPTOM
+The execution fails with the following errors :
+
+com.sun.deploy.net.FailedDownloadException: Unable to load resource: 
+
+ http://host.xxx.dev.yyy:15200/commons-discovery-0.2.jar.jnlp 
+
+
+at com.sun.deploy.net.DownloadEngine.actionDownload(Unknown Source)
+at com.sun.deploy.net.DownloadEngine.getCacheEntry(Unknown Source)
+at com.sun.deploy.net.DownloadEngine.getCacheEntry(Unknown Source)
+..
+..
+..
+Wrapped Exception
+
+java.net.ConnectException: Connection refused: connect
+at java.net.PlainSocketImpl.socketConnect(Native Method)
+at java.net.PlainSocketImpl.doConnect(Unknown Source)
+at java.net.PlainSocketImpl.connectToAddress(Unknown Source)
+at java.net.PlainSocketImpl.connect(Unknown Source)
+
+
+
+CAUSE
+Possible explanations for this failure are :
+
+1) IHS not running on TEPS system
+2) Firewall preventing communication with port 15200
+3) Corrupted or invalid local files on workstation machine where TEP client is launched
+
+Nothing explicitly related with Windows 7, unless specific firewall rules have been applied with the new
+operating system
+
+
+RESOLVING THE PROBLEM
+1) Check if port 15200 is in LISTENING on the TEPS server.If not, likely the IHS is not running and you need to investigate about failures on TEPS side, considering that IHS should be started and stopped automatically with TEPS service.
+
+2) If port 15200 is available and in LISTENING on TEPS, verify if any firewall (locally to the workstation that is trying to launch TEP or the network boundary firewall) is preventing communication with that specific port. You may need to change firewall rules to allow access on port 15200.
+
+If the first two options are fine, communication works normally so it is possible that the problem is with the application or JNLP file locally stored on the Windows workstation.
+
+3) On the workstation where TEP client runs, from Windows Control Panel, open the Java Control Panel and clear the Java cache.Then download TEP application again using the following URL from a web browser: 
+
+ http://TEPS_host_name:1920///cnp/kdh/lib/tep.jnlp 
+
+In this way you will get rid of any inconsistency of the TEP client application previously downloaded.
+
+
+
+ 
+
+PRODUCT ALIAS/SYNONYM
+ IBM Tivoli Monitoring V6.2.3 Tivoli Enterprise Portal Client
+
+  A FIX IS AVAILABLE
+IBM Tivoli Monitoring 6.3.0 Fix Pack 5 (6.3.0-TIV-ITM-FP0005) [http://www-01.ibm.com/support/docview.wss?uid=swg24039236]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Tivoli portal client changes need to be made to recognize Java
+   8 is installed can be set as the default java used.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  Add support for the Tivoli Portal client to run with Java
+   version 8.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  Added necessary code to the Tivoli Portal clients startup files
+   including java script to support Java version 8.
+   
+   Known Issues:
+   Problem Summary 1:
+   Using Java 8 64-bit with Internet Explorer version 11 fails with
+   the message:
+   
+   This content cannot be displayed in a frame
+   To help protect the security of information you enter into this
+   website, the publisher of this content does not allow it to be
+   displayed in a frame.
+   What you can try:
+   Open this content in a new windows
+   
+   Workaround:
+   Internet Explorer verison 11 does not support running 64-bit
+   plugins.   Use Java 8 32-bit with Internet Explorer version 11
+   or use the WebStart client.
+   
+   
+   Problem Summary 2:
+   Java 8 fails with Firefox; the client does not fully initialize
+   giving a blank screen.
+   
+   Workaround:
+   Use Internet Explorer or the WebStart client.
+   This defect will be fixed in Oracle Java 8 u60, targeted for
+   August 2015.
+   
+   
+   
+   Note: Recent Java updates have caused connection problems when
+   logging into the portal server via the Tivoli Enterprise Portal
+   browser and WebStart clients. Refer to technote #1672459 for
+   important information regarding the latest Java Support
+   requirements:
+   
+   http://www.ibm.com/support/docview.wss?uid=swg21672459 [http://www.ibm.com/support/docview.wss?uid=swg21672459]
+   
+   
+   
+   The fix for this APAR is contained in the following maintenance
+   packages:
+   
+     | fix pack | 6.3.0-TIV-ITM-FP0005
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IV67716
+   
+   
+ * REPORTED COMPONENT NAME
+   TEP
+   
+   
+ * REPORTED COMPONENT ID
+   5724C04EP
+   
+   
+ * REPORTED RELEASE
+   630
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2014-12-10
+   
+   
+ * CLOSED DATE
+   2015-02-09
+   
+   
+ * LAST MODIFIED DATE
+   2015-06-29
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   TEP
+   
+   
+ * FIXED COMPONENT ID
+   5724C04EP
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R630 PSY
+   UP
+
+Java Security U51 DOWNLOADABLE FILES
+
+ABSTRACT
+ 4.2.0-TIV-KIP-FP0009 This is a cumulative fix pack for Tivoli OMEGAMON XE for IMS on z/OS V420 
+
+DOWNLOAD DESCRIPTION
+Tivoli OMEGAMON XE for IMS on z/OS V420 fix pack 9 consists of the following files: 
+
+
+
+Fix pack file name Description 4.2.0-TIV-KIP-FP0009.README Contains the README for Tivoli OMEGAMON XE for IMS on z/OS V420 Fixpack 9. 4.2.0-TIV-KIP-FP0009.tar.gz Contains the Fix Pack 9 updates to Tivoli OMEGAMON XE for IMS on z/OS V420 application support for TEMS, TEPS, or TEP deployed on the AIX, Linux, HP-UX, and Solaris platforms. 4.2.0-TIV-KIP-FP0009.zip Contains the Fix Pack 9 updates to Tivoli OMEGAMON XE for IMS on z/OS V420 application support for TEMS, TEPS, or TEP deployed on Windows platforms. PREREQUISITES
+This fixpack requires IBM Tivoli Monitoring Version 6.2.1 (at a minimum level) which was a prerequisite for OMEGAMON XE for IMS V420.
+
+If 4.2.0-TIV-KIP-FP0008 was not installed, ensure z/OS PTF UA68726 has also been installed with this Fix Pack. The need for the updated language pack 4.2.0-TIV-KIP-LP0002 with FP0008 should also be verified.
+
+INSTALLATION INSTRUCTIONS
+Please consult the readme file 4.2.0-TIV-KIP-FP0009_readme.txt (download below via Fix Central) for detailed installation instructions. 
+
+[http://publib.boulder.ibm.com/infocenter/tivihelp/v42r1/index.jsp?topic=%2Fcom.ibm.itm.doc_6.2.2fp1%2Flangpack.htm] [http://www-01.ibm.com/support/docview.wss?uid=swg21290883]Refer to the "Recommended Maintenance" Technote #1290883 to locate the full list of IBM Tivoli OMEGAMON product maintenance deliverables which contain the renewed Java certificate: http://www-01.ibm.com/support/docview.wss?uid=swg21290883 [http://www-01.ibm.com/support/docview.wss?uid=swg21290883]
+
+DOWNLOAD PACKAGE
+4.2.0-TIV-KIP-FP0009.README
+4.2.0-TIV-KIP-FP0009.zip
+4.2.0-TIV-KIP-FP0009.tar.gz
+
+
+HOW CRITICAL IS THIS FIX?
+Recommended
+
+
+
+PROBLEMS SOLVED
+Supports security update U51 in Java V7 
+
+
+
+KNOWN SIDE EFFECTS
+None Known
+
+
+
+
+
+Download RELEASE DATE LANGUAGE SIZE(Bytes) Download Options 
+What is Fix Central(FC)? [http://www.ibm.com/systems/support/fixes/en/fixcentral/help/faq_sw.html] 
+What is DD? [http://www6.software.ibm.com/dldirector/doc/DDfaq_en.html] 4.2.0-TIV-KIP-FP0009 on Fix Central 6 Jun 2014 English 11905443 FC [http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~Tivoli&product=ibm/Tivoli/Tivoli+OMEGAMON+XE+for+IMS+on+zOS&release=4.2.0&platform=All&function=all] [ ] DD 
+PRODUCT ALIAS/SYNONYM
+ I5420 I5 XE 
+
+ [/support/docview.wss?uid=swg24037685&aid=1]Problems (APARS) fixed [/support/docview.wss?uid=swg24037685&aid=2]Problems (APARS) fixed
+OA45300
+
+ SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Environment:
+   Occurs only when using the browser  to access TEPS.
+   
+   Problem Description:
+     Each time you logon to TEPS jar file is downloaded though you
+   have
+     caching enabled.
+   
+   This is not an issue with 6.2
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  An additional 6m of byte code was being dowmloaded to the tep
+   client even though all of the necessary jar files were already
+   in the local java plugin cache.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The fix for this APAR is included in the following maintenance
+   vehicle:
+   
+      | interim fix | 6.1.0.7-TIV-ITM-IF0001
+   
+   Note: Search the IBM technical support web site for maintenance
+   package availability.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IZ17689
+   
+   
+ * REPORTED COMPONENT NAME
+   TEP
+   
+   
+ * REPORTED COMPONENT ID
+   5724C04EP
+   
+   
+ * REPORTED RELEASE
+   610
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2008-03-13
+   
+   
+ * CLOSED DATE
+   2008-06-27
+   
+   
+ * LAST MODIFIED DATE
+   2008-06-27
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   TEP
+   
+   
+ * FIXED COMPONENT ID
+   5724C04EP
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R610 PSY
+   UP

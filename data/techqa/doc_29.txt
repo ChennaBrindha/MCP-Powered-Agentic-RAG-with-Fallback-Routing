@@ -1,0 +1,501 @@
+CAMADALL Tomcat Apache download install start up monitor tema TECHNOTE (FAQ)
+
+THIS DOCUMENT APPLIES ONLY TO THE FOLLOWING LANGUAGE VERSION(S):
+ US English 
+
+QUESTION
+ Downloading and installing the Tomcat Apache server in preparation for ITCAM monitoring. 
+
+ANSWER
+So you want to download, install and monitor the Apache Tomcat server on your Windows system but don't quite know where to start? 
+
+Well, start here...
+
+A. How to download the Apache Tomcat Server:
+v5.5 is here: https://archive.apache.org/dist/tomcat/tomcat-5/v5.5.26/bin/ [https://archive.apache.org/dist/tomcat/tomcat-5/v5.5.26/bin/]
+v6.0, v7.0, v8.0 is here: http://tomcat.apache.org/whichversion.html [http://tomcat.apache.org/whichversion.html]- 
+- click on the version on the left and download the zip file to your C:\temp directory
+(Note: We don't support the actual Apache Tomcat server itself. For help with that, consult one of the many online forums.)
+
+B. How to install the Apache Tomcat Server:
+Installing is super easy, there's no GUI to run, there's no silent install, nothing.. Simply extract the zip file to your C:\Program Files(x86)\ dir. (Or any dir you want.) See my example here.. extracted to C:\Program Files(x86) directory. You will find a sub-directory under this directory called apache-tomcat-5.5.26 (or whatever version you install.)
+
+[/support/docview.wss?uid=swg21682163&aid=1] [/support/docview.wss?uid=swg21682163&aid=1]
+
+C. How to stop / start up the Apache Tomcat Server:
+In this example, am using Apache Tomcat v7.0.55. 
+Set the JRE_HOME and check your java version. Then run the startup.bat script which will start the Tomcat Server.
+[/support/docview.wss?uid=swg21682163&aid=2] [/support/docview.wss?uid=swg21682163&aid=2]
+(To stop the Apache Tomcat Server, simply run the shutdown.bat script from the same bin dir.)
+
+D. How to login to the Apache Tomcat server admin console:
+Bring up your browser, and simply point to your server on port 8080 (default) like this:
+http://<hostname_or_IP>:8080
+
+E. How to monitor Apache Tomcat server:
+- download and install the latest version of ITCAM for J2EE v7.1.1.x
+- configured the ITCAM agent and DC
+- restart your Server, login to your TEPS and observe data
+
+ 
+
+PRODUCT ALIAS/SYNONYM
+ ITCAM for J2EE
+
+ SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  DC/TEMA: ITCAM for J2EE v6.1.0.4
+   OS Information: Win  XP
+                App Server: Weblogic Portal 10
+   
+    Steps to reproduce :
+    Step 1: instal & configure FP4 DC, TEMA
+    Step 2: start the server and TEMA
+        check the  BEA Weblogic App Server-portalServer workspace,
+   the Process CPU utilizationis null in  Application Servers
+   Summary table.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   ***********************
+   * USERS AFFECTED: Customers using ITCAM for J2EE v6.1.0.4
+   WebLogic DC/TEMA
+   ****************************************************************
+   **********************
+   
+   ERROR DESCRIPTION:
+    DC/TEMA: ITCAM for J2EE v6.1.0.4
+                OS Information: Win  XP
+                App Server: Weblogic Portal 10
+   
+    Steps to reproduce :
+    Step 1: instal & configure FP4 DC, TEMA
+    Step 2: start the server and TEMA
+        check the  BEA Weblogic App Server-portalServer workspace,
+   the Process CPU utilizationis null in  Application Servers
+   Summary table.
+   
+   ****************************************************************
+   ***********************
+   * RECOMMENDATION: apply ITCAM for J2EE V6.2, TEMA Fix Pack 5
+   when
+   * available
+   ****************************************************************
+   ***********************
+   
+   When using ITCAM for J2EE v6.1.0.4 WebLogic DC/TEMA to monitor a
+   Weblogic Portal 10 server, in the  BEA Weblogic App
+   Server-portalServer workspace, the Process CPU utilization is
+   null in  Application Servers Summary table.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The fix for this APAR is contained in the following maintenance
+   packages:
+   | fix pack | 6.2.0-TIV-ITCAM_J2EE_TEMA-FP005
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PM17754
+   
+   
+ * REPORTED COMPONENT NAME
+   ITCAM WAS DIS T
+   
+   
+ * REPORTED COMPONENT ID
+   5724L62TM
+   
+   
+ * REPORTED RELEASE
+   610
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2010-07-01
+   
+   
+ * CLOSED DATE
+   2010-07-15
+   
+   
+ * LAST MODIFIED DATE
+   2010-07-15
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   ITCAM WAS DIS T
+   
+   
+ * FIXED COMPONENT ID
+   5724L62TM
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R610 PSY
+   UP
+   
+   
+ * R620 PSY
+   UP
+
+ SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  DC/TEMA: ITCAM for J2EE v6.1.0.4
+   OS Information: Win  XP
+                App Server: Weblogic Portal 10
+   
+    Steps to reproduce :
+    Step 1: instal & configure FP4 DC, TEMA
+    Step 2: start the server and TEMA
+     Step 3: check the BEA WebLogic App Server - portalServer work
+   space. In the Application Server Summary table, the CPU Usage is
+   more than 100%
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   ***********************
+   * USERS AFFECTED: Customers using ITCAM for J2EE v6.1.0.4
+   Weblogic DC/TEMA
+   ****************************************************************
+   **********************
+   
+   ERROR DESCRIPTION:
+    DC/TEMA: ITCAM for J2EE v6.1.0.4
+                OS Information: Win  XP
+                App Server: Weblogic Portal 10
+   
+    Steps to reproduce :
+    Step 1: instal & configure FP4 DC, TEMA
+    Step 2: start the server and TEMA
+     Step 3: check the BEA WebLogic App Server - portalServer work
+   space. In the Application Server Summary table, the CPU Usage is
+   more than 100%
+   
+   ****************************************************************
+   ***********************
+   * RECOMMENDATION: apply ITCAM for J2EE V6.2, TEMA Fix Pack 5
+   when
+   * available
+   ****************************************************************
+   ***********************
+   
+   When using ITCAM for J2EE v6.1.0.4 DC/TEMA to monitor a Weblogic
+   Portal 10 server, in the Application Server Summary table, the
+   CPU Usage is more than 100%.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The fix for this APAR is contained in the following maintenance
+   packages:
+   | fix pack | 6.2.0-TIV-ITCAM_J2EE_TEMA-FP005
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PM17799
+   
+   
+ * REPORTED COMPONENT NAME
+   ITCAM WAS DIS T
+   
+   
+ * REPORTED COMPONENT ID
+   5724L62TM
+   
+   
+ * REPORTED RELEASE
+   610
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2010-07-04
+   
+   
+ * CLOSED DATE
+   2010-07-15
+   
+   
+ * LAST MODIFIED DATE
+   2010-07-15
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   ITCAM WAS DIS T
+   
+   
+ * FIXED COMPONENT ID
+   5724L62TM
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R610 PSY
+   UP
+   
+   
+ * R620 PSY
+   UP
+
+Data Collector; NetWeaver; configuration; permissions; group; access TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ When multiple instances of SAP NetWeaver are installed on a single operating system instance, configuration of the Data Collector for one or several NetWeaver instances fails. 
+
+CAUSE
+You need to set permissions for the Data Collector installation directory.
+
+DIAGNOSING THE PROBLEM
+The following messages might be present in the configuration log file: 
+
+User that runs NetWeaver application server can not access the ITCAM DC home directory, or the user is not the member of the user group of ITCAM DC.
+
+
+RESOLVING THE PROBLEM
+The admin users for every SAP NetWeaver instance must belong to the same group (for example, sapsys). 
+
+When installing the Data Collector, run the installation program as a user belonging to the same group. Alternatively, change the group of the Data Collector installation tree (DC_home) to this group, for example: 
+
+chgrp -R sapsys /opt/IBM/itcam/J2EE/DC 
+
+For all files and directories in the tree, the group must have at least the same permissions as the owner. To achieve this in the simplest way, grant the group read, write, and execute permissions for all files in the tree, for example: 
+
+chown -R g+rwx /opt/IBM/itcam/J2EE/DC 
+
+Also, make sure that the group has read and write permissions for the Tivoli logging directory (by default, /var/ibm/tivoli/common), 
+
+To configure each SAP NetWeaver instance that you need to monitor, run the Data Collector configuration tool using the admin user for the instance.
+
+ 
+
+
+Cross reference information Segment Product Component Platform Version Edition Systems and Asset Management Tivoli Composite Application Manager for J2EE ITCAM J2EE NETWEAVER Solaris, AIX, HP-UX, Linux 6.1
+
+CAMJ2ALL CAMJ2CD MustGather log ITCAMfJ2EE J2EE "ITCAM for J2EE" Gather "Log Gathering" "Collecting Data" Collect Collecting Data Agent TECHNOTE (FAQ)
+
+THIS DOCUMENT APPLIES ONLY TO THE FOLLOWING LANGUAGE VERSION(S):
+ UK English 
+
+QUESTION
+ How do I collect the J2EE DC and TEMA logs? 
+
+ANSWER
+
+1. Please Collect "yj" and/or "ht" version from TEMS, TEPS, TEMA, and send the output. 
+
+Command on Windows : <ITM_HOME>\bin\kincinfo -i 
+on UNIX/Linux : <ITM_HOME>/bin/cinfo -i 
+2. Collect MS, DC, TEMA data using following instruction and send the ouptut. 
+
+
+*** Collecting J2EE 7.1.1 Data 
+Note : Since the J2EE agent is composed by two parts, Data Collector and TEMA, you can separately collect data from them by invoking the two following scripts as " root": 
+
+=====> Data Collector (DC) Location Windows: <ITM_HOME>\TMAITM6\j2eedc\7.1.1.0.0\itcamdc\bin\cyn_collector.cmd
+Unix : <ITM_HOME>/<architecture>/yj/j2eedc/7.1.1.0.0/itcamdc/bin/cyn_collector.sh
+
+* example: 
+- Windows platform :
+C:\IBM\ITM\TMAITM6\j2eedc\7.1.1.0.0\itcamdc\bin\cyn_collector.cmd
+- Linux 64 bit platform : 
+opt/IBM/ITM/lx8266/yj/j2eedc/7.1.1.0.0/itcamdc/bin/cyn_collector.sh Usage/
+Output Windows : %TEMP%\CYN\*.zip 
+Unix : <ITM_HOME>/tmp/CYN/<hostname>-CYNenv.jar
+=====> TEMA Location Windows : <ITM_HOME>\TMAITM6\kyjcollect.cmd
+Unix : <ITM_HOME>/<architecture>/yj/bin/kyjcollect.sh
+
+* example: 
+- Windows platform : C:\IBM\ITM\TMAITM6\kyjcollect.cmd
+- Linux 64 bit platform : opt/IBM/ITM/lx8266/yj/bin/kyjcollect.sh Usage/
+Output Windows : %TEMP%\kyj\*.jar
+Unix : $HOME/tmp/kyj/kyjcollect-$HOSTNAME.tar.gz 
+
+* example:
+- Linux : /root/tmp/kyj/kyjcollect-<hostname>.tar.gz
+- AIX, Solaris, HPUX : /tmp/kyj/kyjcollect-<hostname>.tar.gz 
+
+*** Collecting J2EE 6.1 FP4 or higher version using script 
+=============> Managing Server (MS) Location on Window/Unix/Linux : <MS_HOME>/bin/MS_Gather_Data.sh
+
+Note: On Windows, the user must run the script in a Korn Shell environment. Usage/
+Output on Windows/Unix/Linux :
+<MS_HOME>/bin/MS_Gather_Data.sh [pmr][was_home][appServer]
+
+Note: [was_home] = directory where the MS Visualization Engine is installed 
+=============> Data Collector (DC) Location on Windows : <DC_HOME>\itcamdc\bin\cyn_collector_j2.cmd
+on Unix/Linux : <DC_HOME>/itcamdc/bin/cyn_collector_J2.sh Output on Windows : <DC_HOME>\collect.jar
+on Unix/Linux : <DC_HOME>/collect.tar.gz =============> TEMA Location on Windows : <ITM_HOME>\TMAITM6\kyjcollect.cmd 
+on Unix/Linux : <ITM_HOME>/<arch>/yj/bin/kyjcollect.sh 
+where <arch>= location that indicates the platforms
+(ex: sol283 for Solaris, aix513 for AIX, and hp11 for HP-UX).
+Usage on Windows : <ITM_HOME>\TMAITM6\kyjcollect.cmd 
+on Unix/Linux : <ITM_HOME>/<arch>/yj/bin/kyjcollect.sh Output on Windows : %TEMP%\kyj\*.jar
+on Unix/Linux : $HOME/tmp/kyj/kyjcollect-<hostname>.tar.gz 
+
+
+Back to top 
+
+*** MANUAL J2EE 6.1 Data Collection *** 
+Managing Server (MS) Data - manual 
+* Window and Unix Location <MS_HOME>/logs/am_stderr.log
+<MS_HOME>/logs/am_stdout.log
+<TIVOLI_LOGS>/msg-<component>.log
+<TIVOLI_LOGS>/trace-<component>.log
+<TIVOLI_LOGS>/audit-ms.log 
+
+Data Collector (DC) Data - manual 
+* Windows and Unix 
+
+For the version lower than ITCAM for J2EE 6.1 FixPack 4 Here are the logs required for each application server. The logs are from the following directory: <TIVOLI_LOGS>/nodename.instancename 
+
+Application Server Logs to Collect WebLogic, WASCE, J2SE msg-dc.log, trace-dc.log, msg-dc-native.log, trace-dc-native.log NetWeaver msg-dc-sap.log, trace-dc-sap.log, msg-dc-native.log, trace-dc-native.log Tomcat msg-dc-Standard.log, trace-dc-Standard.log, msg-dc-native.log, trace-dc-native.log Oracle msg-dc.log, trace-dc.log, trace-dc-bcm.log, msg-dc-native.log, trace-dc-native.log JBoss msg-dc-Unified.log, trace-dc-Unified.log, trace-dc-bcm.log, msg-dc-native.log, trace-dc-native.log 
+
+For the version ITCAM for J2EE 6.1 FixPack 4 or higher Here are the logs required for each application server. The logs are from the following directory: <TIVOLI_LOGS>/nodename.instancename 
+
+Application Server Logs to Collect WebLogic msg-dc-ParentLast.log, trace-dc-ParentLast.log, msg-dc-native.log, trace-dc-native.log, msg-dc-bcm.log, trace-dc-bcm.log WASCE, J2SE msg-dc.log, trace-dc.log, msg-dc-native.log, trace-dc-native.log, msg-dc-bcm.log, trace-dc-bcm.log NetWeaver msg-dc-sap.log, trace-dc-sap.log, msg-dc-native.log, trace-dc-native.log ,msg-dc-bcm.log, trace-dc-bcm.log Tomcat msg-dc-tomcat.log, trace-dc-tomcat.log, msg-dc-native.log, trace-dc-native.log, msg-dc-bcm.log, trace-dc-bcm.log Oracle msg-dc.log, trace-dc.log, trace-dc-bcm.log, msg-dc-native.log, trace-dc-native.log, msg-dc-bcm.log, trace-dc-bcm.log JBoss msg-dc-jboss.log, trace-dc-jboss.log, msg-dc-native.log, trace-dc-native.log, msg-dc-bcm.log, trace-dc-bcm.log 
+
+Agent (TEMA) Data - manual 
+* Windows Location <ITM_HOME>/logs/kyj-tema-trace.log, 
+<ITM_HOME>/logs/kyj-tema-msg.log,
+<ITM_HOME>/logs/KYJ.Primary.*.*JVM.log 
+* Unix Location <ITM_HOME>/<PLATFORM>/logs/kyj-tema-trace.log, 
+<ITM_HOME>/<PLATFORM>/logs/kyj-tema-msg.log,
+<ITM_HOME>/logs/KYJ.Primary.*.*JVM.log 
+
+Back to top 
+
+*******J2EE Installation Error Logs (for all version) ******* 
+Managing Server (MS) Data - install error log 
+
+Managing Server Installation Error Logs (for all version) 
+Components Logs to Collect Managing Server specific logs * Windows : C:\Program Files\ibm\tivoli\common\CYN\logs 
+* Unix : /var/ibm/tivoli/common/CYN/logs Embedded DB2 logs * Windows : <user's My Documents directory>\DB2LOG
+* Unix : /tmp/db2setup.* Embedded WebSphere Application Server ** Windows and Unix :
+<MS_HOME>/temp
+<J2EEAPP_HOME>/logs Embedded WebSphere Application Server Refresh Pack ** Windows and Unix :
+<J2EEAPP_HOME>/logs/update 
+
+
+Data Collector (DC) Data - install error log 
+* Window and Unix Location <TIVOLI_LOGS>/trace-install.log
+<TIVOLI_LOGS>/launchContainer/
+<TIVOLI_LOGS>/platformUtils/
+If you use NetWeaver, <TIVOLI_LOGS>/config.log 
+Back to top  
+
+PRODUCT ALIAS/SYNONYM
+ ITCAM for J2EE

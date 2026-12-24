@@ -1,0 +1,355 @@
+ SUBSCRIBE TO THIS APAR
+By subscribing, you receive periodic emails alerting you to the status of the APAR, along with a link to the fix after it becomes available. You can track this item individually or track all items by product.
+
+Notify me when this APAR changes.
+
+Notify me when an APAR for this component changes.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  After migratrating working reports to V 10.2.2 images with
+   relative URL addressing will not be displayed in HTML reports
+   
+   
+    
+   
+   
+
+LOCAL FIX
+ *  change the way the images are addressed wihtin the report
+   
+   
+    
+   
+   
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:                                              *
+   * All Users                                                    *
+   ****************************************************************
+   * PROBLEM DESCRIPTION:                                         *
+   * See error description.                                       *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   * Upgrade to IBM Cognos Business Intelligence 10.2.2 Fix Pack  *
+   * 4                                                            *
+   ****************************************************************
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  Code Fix
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+ *  A fix for this APAR is targeted for IBM COGNOS 10.2.2 BI Fix
+   Pack 4
+   
+   The Fix Pack Release Schedule can be found at
+   http://www.ibm.com/software/analytics/support/fixes/pbi_schedule
+   .html [http://www.ibm.com/software/analytics/support/fixes/pbi_schedule.html]
+   
+   
+    
+   
+   
+
+APAR INFORMATION
+ * APAR NUMBER
+   PI35387
+   
+   
+ * REPORTED COMPONENT NAME
+   COG REPORT STUD
+   
+   
+ * REPORTED COMPONENT ID
+   5724W12RS
+   
+   
+ * REPORTED RELEASE
+   A22
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt / Xsystem
+   
+   
+ * SUBMITTED DATE
+   2015-02-19
+   
+   
+ * CLOSED DATE
+   2015-12-17
+   
+   
+ * LAST MODIFIED DATE
+   2015-12-17
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+    PI41576 [http://www-01.ibm.com/support/docview.wss?uid=swg1PI41576]
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   COG REPORT STUD
+   
+   
+ * FIXED COMPONENT ID
+   5724W12RS
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * RA22 PSN
+   UP
+
+ TECHNOTE (FAQ)
+
+QUESTION
+ Does IBM Cognos Analysis for Microsoft Excel, Planning Analytics for Microsoft Excel, or TM1 Perspectives support Microsoft Office 365? 
+
+CAUSE
+You can check the supported environments for all versions of Cognos Analysis for Microsoft Excel, Planning Analytics for Microsoft Excel, or Perspectives on the IBM website:
+https://www.ibm.com/software/reports/compatibility/clarity/index.html [https://www.ibm.com/software/reports/compatibility/clarity/index.html]
+
+However, MS Office 365 is not a 'traditional' single product. Instead, it is a subscription plan which allows users to download/run the very latest version of Office. In other words, customers who own Office 365 licenses will probably be upgrading their Excel versions (over time) as new MS Excel versions are released.
+=> This makes it impossible to give a simple 'yes/no' answer to the question to whether Cognos Analysis for Microsoft Excel or Planning Analytics for Microsoft Excel supports MS Office 365.
+
+
+ANSWER
+Microsoft Office 365 is supported so long as all of the following are true: 
+
+ * The version of Office installed (for example Office 2016) as part of Office 365, is supported by that version of Cognos Analysis for Microsoft Excel or Planning Analytics for Microsoft Excel. For example:  * Cognos Analysis for Microsoft Excel 10.2.2 FP6 is the first release in that line that supports Excel 2016. All earlier versions of CAFE 10.2.2 (FP5 and earlier) support a maximum of Office 2013. 
+    * Planning Analytics for Microsoft Excel has supported Excel 2016 since its release.
+   
+   
+ * Using desktop-installed (downloaded) Office 365 (not the cloud version of Office 365), which has been installed via the traditional installation method or if you have installed via click to run.
+
+
+======================================== 
+
+For the avoidance of doubt, Office 365 is not supported when running directly in the Cloud (instead of running on the desktop/laptop directly). 
+
+======================================== 
+
+ 
+Q1 - What are the different methods to install Microsoft Office 365?
+Microsoft Office 365 can be installed in two different ways:
+
+(1) Traditional method 
+
+ * This is sometimes called the 'MSI' or 'Windows Installer' method 
+ * It is also sometimes known as the 'Volume License' method 
+ * The application is installed (and runs) natively/directly on the users client device
+
+
+(2) Click-to-run  * The user "streams" the portion of Office that they need (downloading extra portions as and when they need it). The software is running in an isolated 'Sandbox' environment ('virtual bubble') on the computer.
+
+
+Q2 - What is 'Click to Run' ? 
+Click-to-Run is a streaming and virtualization technology that is designed to significantly reduce the time that is required to download and use Office client products. Streaming allows users to begin to use a Click-to-Run product before the complete product is downloaded. 
+
+Click-to-Run for Office 365 products are based on core virtualization and streaming Microsoft Application Virtualization ( App-V) technologies. Click-to-Run resources run in an isolated virtual environment on the local operating system. 
+
+Q3 - How can I check if my installation is 'traditional' or 'click to run'? 
+ * Method #1 (recommended)
+
+1. Launch Excel (or Outlook or Word). 
+2. Click "File - Account" (or Office Account). 
+[/support/docview.wss?uid=swg22015168&aid=1] [/support/docview.wss?uid=swg22015168&aid=1] 
+- If you see an " Update Options" item, you have a Click-to-Run installation 
+- If you don't see the "Update Options" item, you have an MSI-based install. 
+
+ * Method #2 (alternative)
+
+See where EXCEL.EXE is installed/run from: 
+
+(1) Traditional (MSI): 
+By default, EXCEL.EXE is located in the following locations:  * Office 2013 (32-bit): C:\Program Files (x86)\Microsoft Office\Office15\ 
+ * Office 2016 (32-bit): C:\Program Files (x86)\Microsoft Office\root\Office16\
+
+
+(2) Click to Run: 
+By default, EXCEL.EXE is located in the following locations:  * Office 2013 (32-bit): C:\Program Files (x86)\Microsoft Office 15\ClientX64\Root\Office15\ 
+ * Office 2016 (32-bit): C:\Program Files (x86)\Microsoft Office 16\ClientX64\Root\Office16\
+
+
+Q4 - What should I do if I have already installed MS Office 365 as 'click to run', and it is unsupported in my version of Cognos Analysis for Microsoft Excel or Planning Analytics for Microsoft Excel ? 
+Either: 
+(a) Remove the Click-To-Run installed Office. Then install MS Office via the traditional (MSI) method instead 
+or (b) Upgrade to a later version of Cognos Analysis for Microsoft Excel or Planning Analytics for Microsoft Excel which supports click to run (see above for caveats).
+
+ TECHNOTE(トラブルシューティング)
+
+問題(概要)
+ レポートに画像を表示するようにしているが、HTML形式では表示されるのにExcel/PDF形式では表示されない。 
+
+原因
+画像のURLで指定されたパスは、ファイルの物理的な場所を参照します。 
+
+画像ファイルがWebサーバーにしか存在しない場合、ディスパッチャはWebサーバーのディレクトリ上で画像ファイルを探そうとしますが、アクセスが出来ない等でファイルが見つからない場合、画像がExcel/PDF形式のレポートに表示されません。
+
+
+
+解決方法
+画像のURLは以下のパターンで物理的な場所にマッピングされます。 
+
+使用するURLのパターンに応じて、ファイルをディスパッチャが稼働しているサーバーのフォルダーにも配置します。
+
+
+ * 相対パスが使用されている場合  *  ../samples/images/pic.jpg （".."で始まる場合）
+   
+   
+   ディスパッチャは以下のフォルダーを参照します。
+   
+   <c10 install>/webcontent/samples/images/pic.jpg
+
+ *  ./samples/images/pic.jpg ("."で始まる場合) 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+
+ * 絶対パスが使用されている場合
+
+/pictures/company_logo.gif、C:\\images\company_logo.gif、\\NAS\ci\company_logo.gif等 
+
+指定した絶対パスが使用されます。 関連情報
+ Images Don't Render in PDF/Excel [http://www.ibm.com/support/docview.wss?uid=swg21622751]
+Resolution of images in Cognos 8 and ReportNet [http://www.ibm.com/developerworks/data/library/cognos/page57.html]
+Images in IBM Cognos BI Reports and Analyses [http://www.ibm.com/developerworks/library/ba-pp-infrastructure-cognos_specific_page665/]
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Unable to view images in reports in PDF/Excel output when using Report Studio/Workspace. 
+However images are visible in HTML format when reports are run actively. 
+
+SYMPTOM
+Unable to view images in reports in PDF/Excel output when using Report Studio/Workspace. 
+However images are visible in HTML format when reports are run actively.
+
+The PDF/Excel outputs will have a placeholder image. This will be in the form of an empty black box (PDF) or will be a missing pictures icon (Excel).
+
+
+CAUSE
+There are a few common causes for this issue: 
+
+ 1. The permissions of the folder which contains the image, have not been configured correctly 
+ 2. The image is not within the directory which is specified 
+ 3. The directory where the image is meant to be stored, does not exist in the specified location
+
+DIAGNOSING THE PROBLEM
+To find out the root cause of this problem, you will need to use tools that monitor and record all actions attempted against the Operating System Registry. 
+
+In THIS scenario the tool used was Process Monitor and the Web Server was IIS 7.5. 
+
+ 
+
+ 1.  Download Process Monitor tool (Make sure you run it from the same machine Cognos is installed on) 
+ 2.  Open up the report in Cognos Workspace 
+ 3.  Load up Process Monitor 
+ 4.  You will notice the current processes immediately being captured and displaying in the window. Press the Capture / Ctrl+E Icon (Magnifying Glass) to stop the capture of events. 
+ 5.  Press the Clear / Ctrl+X icon (Eraser) to remove all the recorded entries. 
+ 6.  Press the capture icon in process monitor 
+ 7.  Export the report to Excel 2007/PDF 
+ 8.  Save the file anywhere 
+ 9.  Press the Capture icon again in process monitor to stop the capturing of events. 
+ 10. Press the Find Icon / Ctrl+F and type "[Image Name]" to make sure the filter image event was captured. 
+ 11. You should be able to see the reason why the image could not be saved under the 'Result' column.
+
+
+RESOLVING THE PROBLEM
+If the image is found but cannot be accessed due to permission configuration issue: 
+
+ 
+
+ 1. Open up IIS 7.5 
+ 2. Click on the root folder of your Cognos installation (E.g. C1021GA) in the navigation pane on the left side 
+ 3. When the root folder is selected, double-click 'Authentication' 
+ 4. Ensure that anonymous access is enabled 
+ 5. Repeat steps 3 and 4 for the image folder and it's parent folder. 
+ 6. If the user is concerned about security, they may want to restrict the child-folders (E.g. cgi-bin) and change the authentication settings accordingly 
+ 7. Run the report in export as Excel 2007 and PDF
+
+
+If the image/ directory is not located: 
+
+Place the image/directory in the specified location  
+
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Analytics Cognos Business Intelligence Cognos Workspace Windows 10.2.1, 10.2
+
+secure socket layer IR440015 TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ In a multi-tier environment with SSL enabled on the webserver, images are not being displayed when report run as PDF. Images are being shown as just a blank box in PDF. Running the report in HTML displays the images. 
+
+CAUSE
+Incomplete or missing Chain of Trust for SSL within the IBM Cognos Keystore
+
+RESOLVING THE PROBLEM
+There are two options available: 
+
+ 1. Place the images on the application tier in the Cognos installation directory in the same path they exist on the gateway server. This way the Application Tier can access the image on disk, removing the need to connect to HTTPS
+    
+    Example: <cognos install>/webcontent/samples/images/pic.jpg 
+ 2.  
+ 3. Import the SSL certificate Chain of Trust on the Application Tier.
+
+
+Steps to import the SSL Chain of Trust: 
+ 1. Obtain the CA certificate and any Intermediate certificates which is in the chain of the trust that has signed the Web site certificate.
+    
+ 2. Import the certificate(s) in the IBM Cognos CA keystore by typing the following command (from a command window in the <install dir>/bin directory) where ca.cer is the name of the certificate file:
+
+ * ThirdPartyCertificateTool.bat -T -i -r ca.cer -k ../configuration/signkeypair/jCAKeystore -p <keystore_password> 
+
+
+The default password for the KeyStore is NoPassWordSet. For example: 
+ * ThirdPartyCertificateTool.bat -T -i -r ca.cer -k ../configuration/signkeypair/jCAKeystore -p NoPassWordSet 
+
+
+Note: Ensure that the correct gateway URL with "https" at the beginning has been saved in Cognos Configuration for all dispatchers.

@@ -1,0 +1,346 @@
+RAD; RSA; Application Developer; Software Architect; debug; debugging; RSA; RAD; debugger; WebSphere Application Server; WAS; terminate; disconnect; 88254 004 000; Java Virtual Machine; behaviour; 1295329 TECHNOTE (FAQ)
+
+QUESTION
+ Why does the "Terminate" action provided by WebSphere Application Server debugger not allow you to terminate WebSphere Application Server v6.x when started in debug mode? 
+
+ANSWER
+There has been a behavior change in terms of debugging WebSphere Application Server v5.x and v6.x: 
+
+When debugging WebSphere Application Server v5.x you can select any suspended thread, and invoke the "Terminate" action to terminate the server JVM. 
+
+However, when debugging WebSphere Application Server 6.x the "Terminate" action will only terminate or disconnect the WebSphere Application Server debugger. It will not terminate the WebSphere Application Server 6.x JVM process.
+
+
+
+
+
+
+
+
+Cross Reference information Segment Product Component Platform Version Edition Software Development Rational Software Architect Debugging Applications Linux, Windows 6.0, 6.0.0.1, 6.0.1, 6.0.1.1, 6.0.1.2, 7.0, 7.0.0.1, 7.0.0.2, 7.0.0.3, 7.0.0.4, 7.0.0.5 Edition Independent
+
+RBD; RTC; crashs TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Attempts to use IBM Rational Business Developer connected to an IBM Rational Team Concert server, result in error "Java was started but ... ". 
+
+SYMPTOM
+You connected a Rational Team Concert server to Rational Business Developer and you perform actions on the server. Then the Eclipse workbench, java.exe, stops with the following error message. 
+
+Java was started but returned exit code=8096 
+
+
+[/support/docview.wss?uid=swg21502684&aid=1] [/support/docview.wss?uid=swg21502684&aid=1]
+
+Examples of actions you can do are: creating a work item and creating a user.
+
+CAUSE
+One known cause is due to the video driver and when two different versions of drivers are installed on the machine (i.e 6.14.10.5284 and 6.14.10.5303) 
+
+
+Note: Other causes are also possible but have not been reported.
+
+
+ENVIRONMENT
+This problem has been seen with ThinkPad laptops
+
+
+
+DIAGNOSING THE PROBLEM
+Look at the java core. The following entries support the hypothesis of the faulty video drivers. 
+
+ 
+
+ 1. The last call before the problem relates to the Microsoft gdiplus.dll graphics library. 
+    
+ 2. The correct values passes correctly to the Standard Widget Toolkit (SWT) before the error occurs.
+
+
+RESOLVING THE PROBLEM
+Update the video driver to the newest version 
+
+Link: Intel Download Center [http://downloadcenter.intel.com/]
+
+
+RELATED INFORMATION
+#JVM terminated. Exit code=8096 [https://www.ibm.com/support/docview.wss?uid=swg21303648]
+Internet Explorer v9 or higher is required if the produ [http://www-01.ibm.com/support/docview.wss?uid=swg21502701]
+
+exit; code; 8096; crash; crashes; RTC; RSA; java virtual machine; Work item 166607 TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ This technote explains why opening workitem using IBM Rational Team Concert integrated with Rational Software Architect crashes with the error "JVM terminated. Exit code=8096" . It also provides instructions to resolve the issue. 
+
+SYMPTOM
+Rational Team Concert crashes with the following JVM terminated error message: 
+
+JVM terminated. Exit code=8096 
+
+[/support/docview.wss?uid=swg21501371&amp;aid=1]
+
+CAUSE
+There are many possible factors that could contribute to the crash the JVM exit code=8096 error message. 
+
+One of possible causes might be a bug in the Intel Graphic Card driver for Windows XP Service Pack 3
+
+
+ENVIRONMENT
+Rational Team Concert version 3.0 and 3.0.1 integrated with Rational Software Architect 
+
+ * Intel(R) Q45/Q43 Express Chipset 
+ * Windows XP Service Pack 3
+
+RESOLVING THE PROBLEM
+Upgrade your graphic card driver to the latest one. If upgrading the driver does not fix the issue, contact Rational support..
+
+
+
+
+
+
+
+Cross reference information Segment Product Component Platform Version Edition Software Development Rational Software Architect Not Applicable Windows 8.0, 8.0.1, 8.0.2, 8.0.3
+
+eclipse; crash; 8096; access violation TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Attempts to link an IBM Rational Clear Quest (CQ) record to an IBM Rational Team Concert (RTC) work item using RTC Eclipse Client results in the error "Java was started but returned exit code=8096". 
+
+SYMPTOM
+Steps to reproduce:
+
+
+
+ 1. Try to link a CQ record to an RTC work item through the RTC Eclipse client.
+    
+    
+ 2. Bring up the CQ dialog window.
+    
+    
+ 3. Observe that Eclipse halts with the error.
+
+
+CAUSE
+You use 64-bit Eclipse. 64-bit Eclipse cannot fulfil this task.
+
+ENVIRONMENT
+Windows 7, RTC 4.0.x
+
+
+
+
+DIAGNOSING THE PROBLEM
+You can see a text in the javacore file that is similar to:
+
+
+Windows_ExceptionCode: C0000005 (access violation)
+Module: C:\Windows\System32\mshtml.dll
+
+Current thread:
+"main" J9VMThread:0x0000000002868500, j9thread_t:0x00000000007397B0,
+java/lang/Thread:0x000007FFBE6F1B60, state:R, prio=6
+(java/lang/Thread getId:0x1, isDaemon:false)
+(native thread ID:0xDC0, native priority:0x6, native policy:UNKNOWN)
+Java callstack:
+at org/eclipse/swt/internal/win32/OS.DispatchMessageW(Native Method)
+
+
+
+
+
+
+RESOLVING THE PROBLEM
+WORKAROUND: 
+
+Use a 32-bit Eclipse instance.
+
+  FIXES ARE AVAILABLE
+Rational Software Architect 9.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034297]
+Rational Software Architect for WebSphere Software 9.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034298]
+Rational Software Architect RealTime Edition 9.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034299]
+Rational Software Architect 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24035434]
+Rational Software Architect for WebSphere Software 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24035436]
+Rational Software Architect Fix Pack 1 (8.5.5.1) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24036832]
+Rational Software Architect for WebSphere Software Fix Pack 1 (8.5.5.1) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24036833]
+Rational Software Architect Fix Pack 2 (8.5.5.2) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24038307]
+Rational Software Architect for WebSphere Software Fix Pack 2 (8.5.5.2) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24038308]
+Rational Software Architect Fix Pack 3 (8.5.5.3) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24039397]
+Rational Software Architect for WebSphere Software Fix Pack 3 (8.5.5.3) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24039398]
+Rational Software Architect Fix Pack 4 (8.5.5.4) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24041240]
+Rational Software Architect for WebSphere Software Fix Pack 4 (8.5.5.4) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24041241]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Environment:
+   - Microsoft Windows
+       - Product: RSA 8.5
+   
+   Reproducible: Y
+   
+   Description of problem:
+   
+   The fix of PM73705 [http://www-01.ibm.com/support/docview.wss?uid=swg1PM73705] that was introduced in RSA 8.5.1 has adverse
+   consequence for UML to Java Transformation.
+   After this defect fix, every space is represented by ?nbsp;
+   This is fine for the documentation itself, but the   ?nbsp;  is
+   then emitted in the Javadocs by the UML to Java transformation.
+   
+   Steps to reproduce
+   
+   With Rich text option enabled by default, if you add this text
+   as documentation of a new UML Class:
+   
+   This is one line
+   
+   This is another line
+   
+   and yet another one.
+   
+   
+   
+   (where you pressed ENTER between lines) and then run a UML to
+   Java transformation, it gets transformed to:
+   /**
+   
+    * ?!-- begin-UML-doc --?
+   
+    *
+   
+   ?p?This?nbsp;is?nbsp;one?nbsp;line?/p??p?This?nbsp;is?nbsp;anoth
+   er?nbsp;
+   line?/p??p?and?nbsp;yet?nbsp;another?nbsp;one.?/p?
+   
+    * ?!-- end-UML-doc --?
+   
+    * @author 098561
+   
+    * @generated 'UML to Java
+   
+   (com.ibm.xtools.transform.uml2.java5.internal.UML2JavaTransform)
+   '
+   
+    */
+   
+   public class Class1 {
+   
+   }
+   
+   Workaround
+   
+   No known workaround.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED:                                              *
+   ****************************************************************
+   * PROBLEM DESCRIPTION:                                         *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   UML to Java transformation replaced all spaces in UML
+   documentation with ?nbsp in the generated Java code.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  UML to Java transformation no longer replace all spaces in
+   UML documentation with ?nbsp in the generated Java code.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   PM88777
+   
+   
+ * REPORTED COMPONENT NAME
+   RATL SW ARCHITE
+   
+   
+ * REPORTED COMPONENT ID
+   5725A3000
+   
+   
+ * REPORTED RELEASE
+   851
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-05-10
+   
+   
+ * CLOSED DATE
+   2013-06-17
+   
+   
+ * LAST MODIFIED DATE
+   2013-06-17
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   RATL SW ARCHITE
+   
+   
+ * FIXED COMPONENT ID
+   5725A3000
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R851 PSN
+   UP

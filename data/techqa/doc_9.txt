@@ -1,0 +1,476 @@
+datapower; routing; route; default; static; gateway; default gateway; static route TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ The default route and static routes on the DataPower appliance have different functionality and behavior. 
+
+RESOLVING THE PROBLEM
+A static route forces the DataPower appliance to use a specific interface and a specific set of network hops to access a given set of destinations. The "default route" is created by setting the Default Gateway of an interface on a DataPower appliance. 
+
+A default route will be used if a known route does not exist for a given destination address. If multiple default routes are configured, the appliance will randomly pick which interface to use for outbound traffic if a more specific route cannot be found. 
+
+If you want your network traffic to follow a specific route, set a static route and NOT rely on the default gateway. As a general rule, the management interface should not have the default gateway set, as you generally want to restrict the connections that can be made through that interface. 
+
+A general recommendation is to set specific static routes and only ONE default gateway that will catch all traffic not being directed by the static routes. 
+
+Consider the following example after running this command from the CLI: 
+
+
+xs40# show route
+
+
+
+destination interface gateway metric 0.0.0.0/0 eth0 167.91.8.1 0 0.0.0.0/0 eth1 167.91.7.1 0 0.0.0.0/0 mgt0 10.238.77.1 0 10.238.77.0/24 mgt0 [/support/docview.wss?uid=swg21249208&amp;aid=1] 0 167.81.18.0/23 eth0 [/support/docview.wss?uid=swg21249208&amp;aid=1] 0 167.81.18.0/23 eth1 [/support/docview.wss?uid=swg21249208&amp;aid=1] 0 
+
+The output above shows that three default gateways were configured on eth0, eth1, and mgt0 which causes three "default" route to be generated (0.0.0.0/0). If the destination address of your service is 166.84.23.4, the device will randomly choose any one of the default routes as no specific route is configured. If, for example, the gateway picked is 10.238.77.1 and the gateway does not know how to route to the needed backend server ip address, this will cause unexpected connection failures. In the case of such failure, a reboot of the device will lead to a different route to be randomly picked, thus temporarily resolving until the next failure. 
+
+Firmware 3.7.2 and later 
+
+Instructions for setting the default gateway and for setting a static route can be found in the "Managing the appliance" section of the Administrators Guide. The command line commands are ip default-gateway and ip route respectively, and more information is available in the CLI Reference Guide. 
+
+Firmware earlier than 3.7.2 
+
+Instructions for setting the default gateway and static routes can be found in the "Ethernet Interface" appendix of the WebGUI Guide. The command line commands are ip default-gateway and ip route respectively, and more information is available in the CLI Reference Guide. 
+
+To access product documentation, see these instructions. [http://www.ibm.com/support/docview.wss?rs=2362&uid=swg21377654]
+
+ 
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Integration WebSphere DataPower Integration Appliance XI50 Not Applicable Firmware 3.8.2, 3.8.1, 3.8, 3.7.3 Business Integration WebSphere DataPower B2B Appliance XB60 Not Applicable Firmware 3.7.3 Business Integration WebSphere DataPower Low Latency Appliance XM70 Not Applicable Firmware 3.7.3 Business Integration WebSphere DataPower XML Security Gateway XS40 Not Applicable Firmware 3.8.2, 3.8.1, 3.8, 3.7.3 Business Integration WebSphere DataPower XML Accelerator XA35 Not Applicable Firmware 3.8.2, 3.8.1, 3.8, 3.7.3
+
+ TECHNOTE (FAQ)
+
+QUESTION
+ How do I add the Data Integration Module to an IBM WebSphere DataPower Service Gateway XG45 appliance?
+
+The following document provides assistance on upgrading a DataPower Service Gateway XG45 appliance to add the Data Integration Module. 
+
+ANSWER
+To add the Data Integration Module: 
+
+ * The appliance must be a DataPower Service Gateway XG45 running firmware 4.0.2.0 or later. 
+ * You purchased the Data Integration Module and received a letter that contains the Controlled Access Key to download the firmware image.
+
+
+Part 1: Accessing the Web site that contains the firmware image. 
+Using your IBM account and Controlled Access Key, access the Web site to download the firmware image that contains the Data Integration Module. 
+ 1. Identify the serial number for your appliance  * From the WebGUI, click Status -> System -> Version Information. 
+     * From the command line, issue the show version command.
+    
+    
+ 2. Follow the instructions in the Authorized Feature Download letter to access the WebSphere DataPower Registered Downloads portal [http://www.ibm.com/services/forms/preLogin.do?lang=en_US&source=swg-datapowerapps]. 
+ 3. Sign in using your IBM user ID and password. Register, if you do not have an ID. 
+ 4. Enter the Controlled Access Key in the letter to access the web page containing the firmware images. Ensure that the first 7-characters of the Controlled Access Key in the letter matches the serial number for the appliance that you obtained in step 1.
+
+
+You are now ready to continue to Part 2 to download the firmware image. 
+
+Part 2: Downloading the firmware image. 
+ 1. Download the image. 
+ 2. Do not transfer the image to the appliance at this time. You will install the image in Part 4: Installing the firmware image. 
+
+
+Part 3: Preparing for the firmware upgrade. 
+Review the installation instructions and prepare your appliance for the firmware upgrade. 
+ 1. Read the upgrade documentation in the version-specific DataPower information center. Instructions for accessing the correct information center is in the [http://www-01.ibm.com/support/docview.wss?rs=2362&uid=swg21377654]IBM WebSphere DataPower Product Documentation Portal [http://www-01.ibm.com/support/docview.wss?rs=2362&uid=swg21377654] technical flash. The steps in this flash provide additional information to use with the upgrade documentation in the information center. 
+ 2. Save the current configuration.  * From the WebGUI, click Save Config. 
+     * From the command line, issue the write memory command. 
+    
+    
+ 3. Create a backup of the entire system, and store the configuration in a safe location off of the appliance. 
+ 4. Confirm that you have a working admin account and a back up privileged account that can change the password for the admin account, if needed. 
+ 5. Make sure that the passwords for both accounts were recently changed.
+
+
+Part 4: Installing the license image. 
+Install the license image. Each license image uses the serial number of the appliance as the key. 
+ 1. Remove appliance from production. 
+ 2. Following the instructions upgrade documentation in the information center:  * Remove extraneous files 
+     * Reboot the appliance to release temporary storage 
+     * Transfer the firmware image to the appliance 
+     * Install the firmware image
+    
+    
+ 3. Verify that the appliance has the Data Integration Module.  * From the WebGUI, click Status -> System -> Device Features. The list includes:  * Binary processing support 
+        * PKCS #7 and S/MIME support 
+        * SQL-ODBC support 
+        * Database Connectivity Option support 
+       
+       
+     * From the command line, issue the show features command. The list includes:  * DataGlue 
+        * PKCS7-SMIME 
+        * SQL-ODBC 
+        * DCO
+       
+       
+    
+    
+
+
+Part 5: Installing the firmware image. 
+Install the firmware image. XG45 firmware images selectively install only the features licensed for the appliance. In order to make the Data Integration Module features available, the firmware must be upgrade after installing the license image. 
+ 1. Download the firmware image for your appliance model and licenses from FixCentral 
+ 2. Upgrade the appliance firmware following the upgrade documentation in the information center 
+ 3. Repeat part 4 step 3 and ensure all of the licenses are both enabled and available.
+
+
+If the installation is successful and the list does not include the features for the Data Integration Module, the most likely reason is that the firmware image was for a different appliance. Each firmware image to add the Data Integration Module uses the serial number of the appliance as the key. If you install a downloaded image to a different appliance, you will notice that the firmware is upgraded to that firmware level and that the features for the Data Integration Module are not available. 
+
+If you accessed the download site using the Controlled Access Key and installed the downloaded image to the appliance with the matching serial number and the feature list does not include the features for the Data Integration Module, contact IBM Support [http://www-01.ibm.com/support/docview.wss?uid=swg21236322]. 
+
+Contacting IBM Support 
+When reporting the problem to IBM Support, the representative will need your Controlled Access Key in addition to the standard information to include. Go to Contacting IBM WebSphere DataPower Appliances Support [http://www-01.ibm.com/support/docview.wss?uid=swg21236322].
+
+ TECHNOTE (FAQ)
+
+QUESTION
+ How do I export and import private keys between the same or different Hardware Security Module (HSM) enabled IBM WebSphere DataPower SOA Appliance? 
+
+ANSWER
+HSM-enabled DataPower appliances support the export of private keys using the crypto-export command. For key export to work, various conditions must be met: 
+
+ * HSMs must be initialized and in the same key sharing domain on exporting and importing machines 
+ * The private key in question must be marked exportable at keygen time (see keygen's exportable option) 
+ * HSMs on exporting and importing machines must share internal key-wrapping keys (see hsm-clone-kwk command). A key-wrapping key is a key that encrypts another key.
+
+
+Each HSM has a special key inside of it, the key-wrapping key, that is used to encrypt exported private keys (and to decrypt imported private keys). If the goal is to restore exported keys to the same appliance, then you don't need to worry about hsm-clone-kwk, red keys, or the hsm-domain parameter. That is because the key-wrapping key at import time will already match the key-wrapping key at export time (since the HSM device is the same). If the goal is to move exported keys from one appliance to another one, then all of the steps in this section must be followed :- 
+
+First, the two HSMs in question must be both be initialized and in the same key sharing domain. This means that they must both be initialized in the same mode (both in Security Level 2 or both in Security Level 3). In Security Level 2 mode, they must have used the same hsm-domain parameter during hsm-reinit (this parameter has a default value that is the same on all appliances). In Security Level 3 mode, they must have used the same red PED key during hsm-reinit (and the second initialization must not have overwritten the key value from the first initialization). 
+
+Second, the key to be exported must be exportable. The exportability of keys is immutable. It is determined at keygen time, and it is controlled by that command's exportable parameter. If a key was created outside of the appliance (not using keygen), then it is always considered exportable. 
+
+Finally, before the crypto-export crypto-import sequence, the key-wrapping keys must be synchronized using the hsm-clone-kwk command. This command must be run four times: once on the source HSM appliance (with the key-wrapping key you are copying), once on the destination HSM appliance, once again on the source HSM appliance, and once again on the destination HSM appliance. Each time the command is run, it will need the output file from the previous step (as the input to the current step) which must be moved manually (usually with the copy command). 
+
+Once all of this has been done, then private keys may move from system to system with crypto-export and crypto-import. 
+
+Note that the non-HSM appliance can export keys immediately at keygen time, but never at a later time. 
+
+For additional information refer to the online Info Center [http://publib.boulder.ibm.com/infocenter/wsdatap/v3r8m2/index.jsp?topic=%2Fxi50%2Fwelcome.htm] and search for "PIN entry device".
+
+Note: You will need to sign into the documentation portal with your IBM Registration ID and password.
+
+  FIXES ARE AVAILABLE
+Fix packs for DataPower XML Security Gateway version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034955]
+Fix packs for DataPower B2B Appliance version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034956]
+Fix packs for DataPower Integration Appliance version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034957]
+Fix packs for DataPower Low Latency Appliance version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034958]
+Fix packs for DataPower Service Gateway version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034959]
+Fix packs for DataPower Service Gateway version 6.0.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24036407]
+Fix packs for DataPower B2B Appliance version 6.0.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24036409]
+Fix packs for DataPower Integration Appliance version 6.0.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24036410]
+Fix packs for DataPower Service Gateway version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037486]
+Fix packs for DataPower B2B Appliance version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037487]
+Fix packs for DataPower Integration Appliance version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037488]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Problem description:
+   When attempting to create a checkpoint, the operation might take
+   too long and time out.  The WebGUI shows "Permission denied"
+   error.  In the error log:
+   
+   20140610T174011Z [mgmt][error] : tid(1550207): Save Checkpoint -
+    Error creating
+   'Checkpoint-test-1'.
+   20140610T174011Z [cli][error] : tid(32307809): Failed saving
+   checkpoint -
+   Please show logs for details..
+   20140610T174011Z [cli][error] : tid(32307809): === Line 2: save
+   chkpoint
+   "Checkpint-test-1"
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  User might experience an error when creating a checkpoint in a
+   domain when the export takes longer than the allowed time.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  Fix is available in 5.0.0.17, 6.0.0.9, 6.0.1.5 and 7.0.0.2.
+   
+   For a list of the latest fix packs available, please see:
+   http://www-01.ibm.com/support/docview.wss?uid=swg21237631 [http://www-01.ibm.com/support/docview.wss?uid=swg21237631]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IT02925
+   
+   
+ * REPORTED COMPONENT NAME
+   DATAPOWER
+   
+   
+ * REPORTED COMPONENT ID
+   DP1234567
+   
+   
+ * REPORTED RELEASE
+   500
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2014-07-04
+   
+   
+ * CLOSED DATE
+   2014-09-19
+   
+   
+ * LAST MODIFIED DATE
+   2014-09-26
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   DATAPOWER
+   
+   
+ * FIXED COMPONENT ID
+   DP1234567
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R500 PSY
+   UP
+   
+   
+ * R600 PSY
+   UP
+   
+   
+ * R601 PSY
+   UP
+   
+   
+ * R700 PSY
+   UP
+
+ SUBSCRIBE TO THIS APAR
+By subscribing, you receive periodic emails alerting you to the status of the APAR, along with a link to the fix after it becomes available. You can track this item individually or track all items by product.
+
+Notify me when this APAR changes.
+
+Notify me when an APAR for this component changes.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  When a Gateway node is removed from an IBM API Management
+   environment, there are some scenarios where the configuration
+   of the Gateway node might not be successfully cleaned. If the
+   administrator tries to add the same Gateway node back in to
+   the environment, the following error is displayed.
+   
+   error message key:
+   error message text: "An error ocurred while adding the gateway
+   appliance ''${0}'' to the loadbalancer group used for internal
+   traffic. The error was: ${1}: ${2}"
+   
+   
+    
+   
+   
+
+LOCAL FIX
+ *  This issue can be resolved by manually removing the load
+   balancer configuration from the Gateway node (DataPower
+   appliance). To manually remove the load balancer, run the
+   following CLI or GUI commands:  (where your
+   DataPower appliance is configured to use the network interface
+   "eth0", and the load balancer group is "123")  By
+   using the CLI:  * ssh <datapower hostname> *
+   enter your login credentials * co * int eth0 * no
+   standby 123 * exit * write mem  By using the
+   DataPower user interface:  Open the Network and
+   Interface folders in the navigation tree. * Click "Ethernet
+   Interface". * Click the relevant interface row in the
+   table. * Select the "Standby Control" tab. * Click X
+   on the relevant table row to delete the load balancing
+   group. * Click "Apply". * Click "Save Config" in the
+   page header.  Also, to prevent any port conflicts,
+   remove all IBM API Management domains from the Gateway node
+   (DataPower appliance) too. The IBM API Management related
+   domains have the format of "APIMgmt_<10 alphanumeric
+   characters>". Otherwise, adding the Gateway node appears to
+   complete successfully but when APIs that are created by using
+   the recreated Management node are accessed, you see 404 errors.
+   
+   
+    
+   
+   
+
+PROBLEM SUMMARY
+ *  When a Gateway node is removed from an IBM API Management
+   environment, there are some scenarios where the configuration of
+   the Gateway node might not be successfully cleaned. If the
+   administrator tries to add the same Gateway node back in to
+   the environment, an error is displayed.
+   
+   In particular, this occurs if the Management node(s) of the
+   environment is deleted and recreated without first removing
+   the Gateway node (the Gateway node was never actually removed
+   from the environment).
+   
+   The external symptom of this problem is the error message that
+   is displayed when adding the gateway node.
+   
+   error message key: FAILURE_ADDING_APICALL_LOADBALANCER
+   error message text: "An error ocurred while adding the gateway
+   appliance ''${0}'' to the loadbalancer group used for internal
+   traffic. The error was: ${1}: ${2}"
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The IBM API Management code has been updated to resolve this
+   error.
+   
+   The update has been addressed in IBM API Management V2.0
+   cumulative ifix 002 and will be officially included in IBM API
+   Management fixpack V2.0.0.1
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   LI77490
+   
+   
+ * REPORTED COMPONENT NAME
+   IBM API MANAGEM
+   
+   
+ * REPORTED COMPONENT ID
+   5725L3000
+   
+   
+ * REPORTED RELEASE
+   200
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-07-09
+   
+   
+ * CLOSED DATE
+   2013-07-11
+   
+   
+ * LAST MODIFIED DATE
+   2013-07-11
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   IBM API MANAGEM
+   
+   
+ * FIXED COMPONENT ID
+   5725L3000
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R200 PSY
+   UP

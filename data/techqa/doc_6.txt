@@ -1,0 +1,261 @@
+SQL integration; ORA-01000; statement cache; bind variable; SQL TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ You can use IBM Business Process Manager SQL integration service to interact with the database. In a high workload, you might find that the prepared statement cache hit ratio is very low for the data source that is used by the SQL integration service. After increasing the statement cache size in the data source, an Oracle ORA-01000 error happens. 
+
+SYMPTOM
+You might see the following exception in SystemOut.log: 
+
+java.sql.SQLException: ORA-01000: maximum open cursors exceeded
+at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:439)
+at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:395)
+at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:802)
+at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:436)
+at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:186)
+at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:521)
+at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:205)
+at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java:1008)
+at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1307)
+at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3449)
+at oracle.jdbc.driver.OraclePreparedStatement.execute(OraclePreparedStatement.java:3550)
+at oracle.jdbc.driver.OraclePreparedStatementWrapper.execute(OraclePreparedStatementWrapper.java:1374)
+at com.ibm.ws.rsadapter.jdbc.WSJdbcPreparedStatement.pmiExecute(WSJdbcPreparedStatement.java:958)
+at com.ibm.ws.rsadapter.jdbc.WSJdbcPreparedStatement.execute(WSJdbcPreparedStatement.java:625)
+at teamworks.sql.SQLClient.executePreparedStatement(SQLClient.java:443)
+at teamworks.sql.SQLClient.execute(SQLClient.java:216)
+at teamworks.SQLConnector$5.execute(SQLConnector.java:232)
+at teamworks.SQLConnector$5.execute(SQLConnector.java:228)
+at teamworks.sql.SQLExecutor.doExecute(SQLExecutor.java:134)
+at teamworks.sql.SQLExecutor.execute(SQLExecutor.java:79)
+at teamworks.SQLConnector.execute(SQLConnector.java:227)
+
+
+CAUSE
+The Oracle ORA-01000 error occurs because the statement cache size property for the data source is set to a value higher than the maximum number of open cursors in the Oracle database. But, in this case, it is not good to simply increase the maximum number of open cursors in the Oracle database. 
+
+The root cause is that bind variable is not used in your SQL integration service. The SQL string that is passed to the SQL integration service contains literal values. Because most of the SQL statements for one SQL integration service have different literal values, a matching statement cannot be found in statement cache (shared pool). The cache hit ratio is very low and the execution plan is generated for each SQL statement every time.
+
+
+RESOLVING THE PROBLEM
+To resolve this issue, use a bind variable in your SQL integration service. 
+
+For information on how to use the bind variable in the IBM Business Process Manager SQL integration service, see the following developerWorks article: Using the SQL integration service with WebSphere Lombardi Edition V7.2 and WebSphere Application Server V7 [http://www.ibm.com/developerworks/websphere/tutorials/1110_phi/]. 
+
+
+
+To learn more about the Oracle ORA-01000 error and its corresponding solution, see the "ORA-01000: maximum open cursors exceeded" connecting to an Oracle database from WebSphere Application Server [http://www.ibm.com/support/docview.wss?uid=swg21218727] document.
+
+ 
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Integration IBM Business Process Manager Standard Databases AIX, Linux, Linux zSeries, Solaris, Windows 8.5, 8.0.1, 8.0, 7.5.1, 7.5 Business Integration IBM Business Process Manager Express Databases Linux, Windows 8.5, 8.0.1, 8.0, 7.5.1, 7.5 
+PRODUCT ALIAS/SYNONYM
+ BPM
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ The following new features that were introduced in IBM® InfoSphere® Master Data Management Server for Product Information Management versions 9.0 and 9.1 do not work after migrating from previous releases.
+
+1. Enabling event logging using history manager
+2. IBM MDMPIM Estimate old versions report
+3. IBM MDMPIM Delete old version report 
+
+SYMPTOM
+The errors about missing tables (SQL0204N or ORA-00942) will be logged in the default.log file when using the history manager feature or running old version reports from the Report console. This file is located in the $TOP/logs/<Application Server> directory.
+
+
+DIAGNOSING THE PROBLEM
+The following DB2 or Oracle error will be logged depending on your back-end database: 
+
+SQL0204N <table name> is an undefined name 
+
+ORA-00942: table or view does not exist 
+
+
+The following tables will be reported as missing: 
+
+ 
+
+ 1. taud_smp_simple_object 
+ 2. taud_ssm_simple_simple_map 
+ 3. taud_shi_simple_hierarchy
+
+The error messages in various files in the $TOP/logs directory will be similar to the error messages given below:
+
+[sch_worker_0] ERROR WPCIBMMDMPIMEstimateOldVersionsScript13189499965190 JOB_ID:28602- CWPCM0002E:Generic error / Exception: Exception:Could not execute query
+Could not execute query
+at com.ibm.ccd.common.interpreter.operation.generated.GenExecuteQueryOperation.execute(Unknown Source)
+at WPCIBMMDMPIMEstimateOldVersionsScript13189499965190.ScriptFunction__estimateOldVersions(WPCIBMMDMPIMEstimateOldVersionsScript13189499965190.java:787)
+at WPCIBMMDMPIMEstimateOldVersionsScript13189499965190.run(WPCIBMMDMPIMEstimateOldVersionsScript13189499965190.java:1752)
+at com.ibm.ccd.common.interpreter.engine.Script.runFunction(Unknown Source)
+at com.ibm.ccd.common.interpreter.engine.Script.execute(Unknown Source)
+at com.ibm.ccd.common.interpreter.engine.Script.run(Unknown Source)
+at com.ibm.ccd.report.common.Report.generate(Unknown Source)
+at com.ibm.ccd.report.common.ReportExe.execute(Unknown Source)
+at com.ibm.ccd.scheduler.threads.SchedulerThread.fuzaoRun(Unknown Source)
+at com.ibm.ccd.common.util.FuzaoRunnableAdapter.run(Unknown Source)
+at com.ibm.ccd.common.util.FuzaoThread.run(Unknown Source)
+Caused by: java.sql.SQLSyntaxErrorException: ORA-00942: table or view does not exist
+
+at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:440)
+at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:396)
+at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:837)
+at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:290)
+at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:191)
+at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:523)
+at oracle.jdbc.driver.T4CStatement.doOall8(T4CStatement.java:193)
+at oracle.jdbc.driver.T4CStatement.executeForDescribe(T4CStatement.java:852)
+at oracle.jdbc.driver.OracleStatement.executeMaybeDescribe(OracleStatement.java:1153)
+at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1275)
+at oracle.jdbc.driver.OracleStatement.executeQuery(OracleStatement.java:1477)
+at oracle.jdbc.driver.OracleStatementWrapper.executeQuery(OracleStatementWrapper.java:392)
+at org.apache.commons.dbcp.DelegatingStatement.executeQuery(DelegatingStatement.java:188)
+... 11 more 
+
+
+
+RESOLVING THE PROBLEM
+Follow the steps mentioned below to resolve the problem: 
+
+1. Copy or transfer by FTP one of the attached files to the $TOP directory of your MDM Server for PIM installation : 
+
+When using DB2 as the back-end database transfer the db2_create_missing_tables.sql file. 
+
+db2_create_missing_tables.sql [/support/docview.wss?uid=swg21575279&aid=2] [/support/docview.wss?uid=swg21575279&aid=1] 
+
+When using Oracle as the back-end database transfer the oracle_create_missing_tables.sql file. 
+
+oracle_create_missing_tables.sql [/support/docview.wss?uid=swg21575279&aid=4] [/support/docview.wss?uid=swg21575279&aid=3] 
+
+2. Run the runSQL.pl script using the following command from within the $TOP directory: 
+
+ 
+
+perl $PERL5LIB/runSQL.pl --sql_file=<file name> 
+
+ 
+
+Replace <file name> with db2_create_missing_tables.sql or oracle_create_missing_tables.sql depending on your back-end database. 
+
+An APAR (JR40709) has been created and will be resolved in the upcoming fix pack.
+
+STERLINGNFX TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ HTTP Server Adapter returning 404 responses and throwing exceptions when processing incoming requests. 
+
+SYMPTOM
+
+
+HTTP Server Adapter returning 404 responses and throwing exceptions when processing incoming requests.
+
+Symptom: Incoming HTTP requests my results in errors such as the following in the wf.log file: [2007-06-25 17:04:43.84] ERROR Chained Exception: [2007-06-25 17:04:43.84] ERROR SQL Error Code: 1 [2007-06-25 17:04:43.84] ERROR SQL State: 23000 java.sql.SQLException: ORA-00001: unique constraint (APPGIS.SCI_PK_26) violated at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java(Compiled Code)) at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java(Compiled Code)) at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java(Inlined Compiled Code)) at oracle.jdbc.driver.T4C8Oall.receive(T4C8Oall.java(Compiled Code)) at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java(Compiled Code)) at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java(Compiled Code)) at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java(Compiled Code)) at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java(Compiled Code)) at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement.java(Compiled Code)) at com.sterlingcommerce.woodstock.util.frame.jdbc.JDBCService.executeUpdate(JDBCService.java(Compiled Code)) at com.sterlingcommerce.woodstock.workflow.Document.saveExtensions(Document.java(Compiled Code)) at com.sterlingcommerce.woodstock.workflow.Document.saveExtensions(Document.java(Inlined Compiled Code)) at com.sterlingcommerce.woodstock.workflow.Document.persist(Document.java(Compiled Code)) at com.sterlingcommerce.woodstock.workflow.WorkFlowContext.persist(WorkFlowContext.java(Compiled Code)) at com.sterlingcommerce.woodstock.workflow.WorkFlowContext.persist(WorkFlowContext.java(Inlined Compiled Code)) at com.sterlingcommerce.woodstock.workflow.engine.WEHelper.dispatch(WEHelper.java(Compiled Code)) at com.sterlingcommerce.woodstock.workflow.engine.WorkFlowEngineRMIImpl.dispatch(WorkFlowEngineRMIImpl.java(Compiled Code)) at com.sterlingcommerce.woodstock.workflow.Dispatcher.run(Dispatcher.java(Compiled Code)) at java.lang.Thread.run(Thread.java(Compiled Code)) 
+RESOLVING THE PROBLEM
+
+
+Document persistence code was modified within the HTTP Server Adapter to correct a persistence timing issue.
+
+For Gentran Integration Suite Release 4.2: Please apply Gentran Integration Suite, Release 4.2 Build 4206 or higher.
+
+For Gentran Integration Suite Release 4.1.1: Please apply Gentran Integration Suite, Release 4.1.1 Build 1982 or higher.
+
+ 
+
+HISTORICAL NUMBER
+ NFX1161 
+
+PRODUCT ALIAS/SYNONYM
+ 
+
+Function Area
+
+
+Adapters - HTTP
+
+
+Escalation ID
+
+
+1365813
+
+
+Fix ID
+
+
+37318
+
+
+Severity
+
+
+Critical
+
+
+Type
+
+
+NormalFix
+
+
+Build
+
+
+4206
+1982
+
+deadlock TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM
+Occasionally, customer will see following exception in Metrics WAS SystemOut.log file: 
+
+PMGR6022E: Error using adapter to create or execute an Interaction.
+
+com.ibm.ws.ejbpersistence.utilpm.PersistenceManagerException: PMGR6022E: Error using adapter to create or execute an Interaction.
+
+Caused by: java.sql.SQLException: ORA-00060: deadlock detected while waiting for resource
+DSRA0010E: SQL State = 61000, Error Code = 60
+
+CNTR0019E: EJB threw an unexpected (non-declared) exception during invocation of method "create". Exception data: com.ibm.ejs.container.CreateFailureException: ; nested exception is: 
+com.ibm.ws.exception.WsEJBException: nested exception is: com.ibm.ws.ejbpersistence.utilpm.PersistenceManagerException: PMGR6022E: Error using adapter to create or execute an Interaction.
+
+And the Oracle Database detected DEADLOCK (ORA-00060 ).
+
+There is no data lose and no action needed for this case.
+
+STERLINGNFX TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ DB keeps growing when purge doesnt complete successfully and keeps running for hours/days 
+
+SYMPTOM
+
+
+GIS 4220
+
+Error Message 2009-07-29 17:42:11.35] ERROR 000000000000 GLOBAL_SCOPE Exception occured during transferring data to archive tables 
+[2009-07-29 17:42:11.35] ERROR SQL Error Code: 1 
+[2009-07-29 17:42:11.35] ERROR SQL State: 23000 
+java.sql.SQLException: ORA-00001: unique constraint (GIS.ARCH_INFO_WRK_PK) violated 
+
+at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java(Compiled Code)) 
+at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java(Compiled Code)) 
+at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java(Inlined Compiled Code)) 
+at oracle.jdbc.driver.T4C8Oall.receive(T4C8Oall.java(Compiled Code)) 
+at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java(Compil ed Code)) 
+at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java (Compiled Code)) 
+at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java(Com piled Code)) 
+at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStateme nt.java(Compiled Code)) 
+at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement .java(Compiled Code)) 
+
+
+RESOLVING THE PROBLEM
+
+
+Issue resolved by DBA's, problems was external to GIS.
+
+
+ 
+
+HISTORICAL NUMBER
+ NFX6980

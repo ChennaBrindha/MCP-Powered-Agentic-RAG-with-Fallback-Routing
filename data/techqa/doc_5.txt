@@ -1,0 +1,487 @@
+Nodes; cache; meta-data; service; WSRR; WebSphere Service Registry and Repository; router; transcoder DOWNLOADABLE FILES
+
+ABSTRACT
+ The WebSphere Message Broker V6.0 Client for WebSphere Service Registry and Repository provides a means of querying the service registry. 
+
+DOWNLOAD DESCRIPTION
+PLEASE NOTE:
+This SupportPac has been superseded by IA9Q. Please use the link in the download table to access the webpage and code.
+
+The WebSphere Service Registry and Repository (WSRR) is the repository of record for the services meta-data for the ESB. This SupportPac provides WMB standard interfaces (nodes) for accessing WSRR, provides three levels of caching, and WSRR synchronized cache update.
+
+The IA9L SupportPac (WMB Client for WSRR) has been largely superseded by a product extension SupportPac, IA9Q. The IA9Q is a Category 3 SupportPac and will be merged into the product base in the WMB 6.1 timeframe. The IA9Q SupportPac is the recommended WMB Client for WSRR, to access it click on the link below in the downloads table.
+
+The IA9L SupportPac will be updated in the near future, as most of its functionality became IA9Q. Once updated IA9L will contain only the pattern of use nodes, SRxxxxVirtualService nodes. 
+
+POSSIBLE USES
+Implementation of a services registry, as part of a Service Oriented Architecture, where WebSphere Message Broker has been selected as the Enterprise Services Bus.
+
+SKILL LEVEL REQUIRED
+Normal WebSphere Message Broker development skills.
+
+DELIVERY
+This SupportPac has been superseded by IA9Q. Please use the link in the download table to access the web page and code.
+
+NEW IN THIS RELEASE
+1. Documentation updates relating to installation.
+2. Update to scripts and readme files making it easier to install sample data.
+
+DETAILS
+Authors: IBM China Software Development Laboratory, IBM Enterprise Integration Solutions
+Category: 1
+Released: 29Sep06
+Last updated: 31Oct06
+Current Version: 1.0.1
+»Please note that the version number shown in the right-hand pane is the version of the MQ or WBI product that this SupportPac applies to. The date is the last web page refresh. 
+
+To view the complete portfolio of WebSphere MQ SupportPacs please visit the WebSphere MQ SupportPacs homepage:
+http://www-306.ibm.com/software/integration/support/supportpacs [http://www-306.ibm.com/software/integration/support/supportpacs]
+
+PREREQUISITES
+• WebSphere Service Registry and Repository Version 1.0
+• WebSphere Message Broker Version 6.0 Fix Pack 2 or later.
+
+INSTALLATION INSTRUCTIONS
+Not applicable.
+
+DOWNLOAD PACKAGE
+
+
+Download RELEASE DATE LANGUAGE SIZE(Bytes) Download Options About Category 1 SupportPacs 31/10/2006 US English 111 HTTP [http://www-1.ibm.com/support/docview.wss?rs=171&uid=swg27007195&loc=en_US&cs=utf-8&lang=en] SupportPac IA9Q 19/01/2007 US English 1540803 HTTP [http://www-1.ibm.com/support/docview.wss?rs=171&uid=swg24014652&loc=en_US&cs=utf-8&lang=en] 
+TECHNICAL SUPPORT
+ This SupportPac is supplied under the standard terms and conditions provided by the International Program License Agreement (IPLA) and thus, carry program defect service. 
+
+If you encounter what you believe to be a defect with the SupportPac you may request Program Services, by reporting the problem via the same defect reporting channel you use for the WebSphere MQ or WebSphere Business Integration product/s with which you are using the SupportPac. These products must themselves have service support.
+
+Please read the license file that accompanies it, to determine if you want to use it. No proof of Entitlement or License Information is required to use this SupportPac.
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Your WebSphere Message Broker (WMB) message flow hangs. The flow is using the built-in WebSphere Service Registry and Repository (WSRR) nodes, and you find that the flow hangs during registry lookup. WSRR, however, does not show any sign of recent activity. 
+
+SYMPTOM
+No errors are thrown, nor can any be seen in a service level trace of the execution group. A service trace will show that the node has started: 
+
+BIP3904I: Invoking the evaluate() method of node (class='SRRetrieveEntityNode', name='<node_name>'). 
+
+BIP3685I: The following details will be used to query WebSphere Service Registry and Repository (WSRR) from node 'RegistryLookup':
+
+CAUSE
+On Solaris and HP platforms, WMB uses the vendor base JDK rather than an IBM supplied JDK.
+
+
+
+RESOLVING THE PROBLEM
+You need to alter the JVM to use a different, poll-based selector provider. This can be done via the mqsichangeproperties command: 
+
+mqsichangeproperties <broker_name> -e <eg_name> -o ComIbmJVMManager -n jvmSystemProperty -v "-Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.PollSelectorProvider"
+
+
+A broker restart is required to pick up these changes. This should allow WMB to properly connect to WSRR.
+
+
+
+
+HISTORICAL NUMBER
+ 47153 442 000 
+
+PRODUCT ALIAS/SYNONYM
+ WMB MB Message Broker MQ Integrator WBIMB WBI-MB MQSI WMQI WSRR
+
+ SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  6.1.0.12 for WebSphere Message Broker V6.1 on Multiplatforms
+   provides fixes for the problems described in this APAR.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   USERS AFFECTED:
+   All users of WebSphere Message Broker Version 6.1.
+   
+   
+   Platforms affected:
+   MultiPlatform
+   
+   ****************************************************************
+   PROBLEM SUMMARY:
+   6.1.0.12 for WebSphere Message Broker V6.1 on Multiplatforms.
+   This APAR does not represent any actual code change, instead
+   is used to represent the whole fix pack.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  6.1.0.12 for WebSphere Message Broker V6.1 on Multiplatforms
+   is now available.
+   For details refer to 'WebSphere Message Broker V6.1 - Fix Pack
+   6.1.0.12'
+   http://www-01.ibm.com/support/docview.wss?uid=swg24036648 [http://www-01.ibm.com/support/docview.wss?uid=swg24036648]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IC96183
+   
+   
+ * REPORTED COMPONENT NAME
+   WMB WINDOWS V6
+   
+   
+ * REPORTED COMPONENT ID
+   5724J0500
+   
+   
+ * REPORTED RELEASE
+   610
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2013-09-24
+   
+   
+ * CLOSED DATE
+   2014-01-24
+   
+   
+ * LAST MODIFIED DATE
+   2014-01-24
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WMB WINDOWS V6
+   
+   
+ * FIXED COMPONENT ID
+   5724J0500
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R610 PSY
+   UP
+
+  A FIX IS AVAILABLE
+WebSphere Message Broker V6.1 - Fix Pack 6.1.0.7 [http://www-01.ibm.com/support/docview.wss?uid=swg24026355]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Creating a new userid and adding it to the Broker results in a
+   BIP7017W unknown user error.  Restarting the Broker will allow
+   the new userid to be recognized.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   * USERS AFFECTED: All users of WebSphere Message Broker and    *
+   *                 the UserNameServer.                          *
+   ****************************************************************
+   * PROBLEM DESCRIPTION: If a user was added to the              *
+   *                      UserNameServer, a subscription by       *
+   *                      that user would result in a BIP7017     *
+   *                      error message from the non-default      *
+   *                      execution groups.                       *
+   *                      If the execution groups are restarted,  *
+   *                      the subscription was processed without  *
+   *                      an error from the non-default execution *
+   *                      groups.                                 *
+   ****************************************************************
+   * RECOMMENDATION:                                              *
+   ****************************************************************
+   The UserNameServer will forward new and deleted users and
+   groups to the default execution group and they should be
+   passed onto the non-default execution groups.
+   The messages were not being correctly passed on which meant
+   that the non-default execution groups did not know about
+   the new user.
+   If a subscription was issued for that user, the non-default
+   execution groups would reject the subscription where as the
+   default execution group would  accept the subscription.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The default execution group was changed to pass on the
+   the changes to the users to the non-default execution
+   groups.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IZ38636
+   
+   
+ * REPORTED COMPONENT NAME
+   WMB SOL SPARC
+   
+   
+ * REPORTED COMPONENT ID
+   5724J0502
+   
+   
+ * REPORTED RELEASE
+   100
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2008-11-25
+   
+   
+ * CLOSED DATE
+   2008-12-18
+   
+   
+ * LAST MODIFIED DATE
+   2009-01-22
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WMB SOL SPARC
+   
+   
+ * FIXED COMPONENT ID
+   5724J0502
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R100 PSY
+   UP
+
+  A FIX IS AVAILABLE
+WebSphere Message Broker V6.1 - Fix Pack 6.1.0.11 [http://www-01.ibm.com/support/docview.wss?uid=swg24033879]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  6.1.0.11 for WebSphere Message Broker V6.1 on Multiplatforms.
+   This APAR does not represent any actual code change, instead
+   is used to represent the whole fix pack.
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  ****************************************************************
+   USERS AFFECTED:
+   All users of WebSphere Message Broker Version 6.1.
+   
+   ****************************************************************
+   PROBLEM SUMMARY:
+   6.1.0.11 for WebSphere Message Broker V6.1 on Multiplatforms.
+   This APAR does not represent any actual code change, instead
+   is used to represent the whole fix pack.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  6.1.0.11 for WebSphere Message Broker V6.1 on Multiplatforms
+   is now available.
+   For details refer to 'WebSphere Message Broker V6.1 - Fix Pack
+   6.1.0.11'
+   http://www-01.ibm.com/support/docview.wss?uid=swg24033879 [http://www-01.ibm.com/support/docview.wss?uid=swg24033879]
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IC87011
+   
+   
+ * REPORTED COMPONENT NAME
+   WMB WINDOWS V6
+   
+   
+ * REPORTED COMPONENT ID
+   5724J0500
+   
+   
+ * REPORTED RELEASE
+   610
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ * SUBMITTED DATE
+   2012-10-05
+   
+   
+ * CLOSED DATE
+   2012-12-18
+   
+   
+ * LAST MODIFIED DATE
+   2014-01-24
+   
+   
+
+ * APAR IS SYSROUTED FROM ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+ * APAR IS SYSROUTED TO ONE OR MORE OF THE FOLLOWING:
+   
+   
+   
+
+FIX INFORMATION
+ * FIXED COMPONENT NAME
+   WMB WINDOWS V6
+   
+   
+ * FIXED COMPONENT ID
+   5724J0500
+   
+   
+
+APPLICABLE COMPONENT LEVELS
+ * R610 PSY
+   UP

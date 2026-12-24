@@ -1,0 +1,487 @@
+WMB IIB SECURITY BULLETIN
+
+SUMMARY
+ Multiple security vulnerabilities exist in the IBM® Runtime Environment Java™ Technology Edition 6.0.16.26 (and earlier) used by WebSphere Message Broker, and the IBM® Runtime Environment Java™ Technology Edition 7.0.9.40 (and earlier) used by WebSphere Message Broker and IBM Integration Bus, and the IBM® Runtime Environment Java™ Technology Edition 7.1.3.40 (and earlier) used by IBM Integration Bus. These issues were disclosed as part of the IBM Java SDK updates in July 2016. 
+
+VULNERABILITY DETAILS
+CVEID: CVE-2016-3485 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3485]
+DESCRIPTION: An unspecified vulnerability in Oracle Java SE and Java SE Embedded related to the Networking component has no confidentiality impact, low integrity impact, and no availability impact.
+CVSS Base Score: 2.9
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/115273 [https://exchange.xforce.ibmcloud.com/vulnerabilities/115273] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (CVSS:3.0/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N) 
+
+AFFECTED PRODUCTS AND VERSIONS
+ IBM Integration Bus V10, V9 
+
+WebSphere Message Broker V8
+
+REMEDIATION/FIXES
+ 
+
+Product VRMF APAR Remediation/Fix IBM Integration Bus V10 IT16743 The APAR is available in fix pack 10.0.0.7
+https://www-304.ibm.com/support/docview.wss?uid=swg24043068 [https://www-304.ibm.com/support/docview.wss?uid=swg24043068] IBM Integration Bus V9 IT16743 The APAR is available in fix pack 9.0.0.7
+http://www-01.ibm.com/support/docview.wss?uid=swg24043227 [http://www-01.ibm.com/support/docview.wss?uid=swg24043227] WebSphere Message Broker V8 IT16743 An interim fix is available from IBM Fix Central for all platforms
+http://www.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~WebSphere&product=ibm/WebSphere/WebSphere+Message+Broker&release=All&platform=All&function=aparId&apars=IT16743 [http://www.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~WebSphere&product=ibm/WebSphere/WebSphere+Message+Broker&release=All&platform=All&function=aparId&apars=%20IT16743]
+
+If you are running with a fix pack earlier than 8.0.0.7 and do not have IT03599 applied then you must upgrade your fix pack level to 8.0.0.7 or higher, or request IT16735 via IBM support. 
+
+APAR IT16743 is targeted to be available in fix pack 8.0.0.9 
+For unsupported versions of the product IBM recommends upgrading to a fixed, supported version/release/platform of the product. 
+The planned maintenance release dates for WebSphere Message Broker and IBM Integration Bus are available at : 
+http://www.ibm.com/support/docview.wss?uid=swg27006308 [http://www.ibm.com/support/docview.wss?uid=swg27006308]
+
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+IMPORTANT NOTE
+ IBM strongly suggests that all System z customers be subscribed to the System z Security Portal to receive the latest critical System z security and integrity service. If you are not subscribed, see the instructions on the System z Security web site [http://www.ibm.com/systems/z/solutions/security_subintegrity.html]. Security and integrity APARs and associated fixes will be posted to this portal. IBM suggests reviewing the CVSS scores and applying all security or integrity fixes as soon as possible to minimize any potential risk. 
+
+REFERENCES
+Complete CVSS v3 Guide [http://www.first.org/cvss/user-guide] 
+On-line Calculator v3 [http://www.first.org/cvss/calculator/3.0] 
+IBM Java SDK Security Bulletin [http://www.ibm.com/support/docview.wss?uid=swg21986642] 
+RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/psirt] 
+
+CHANGE HISTORY
+ 30 Mar 2017 - Original version Published 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY. 
+
+RELATED INFORMATION
+# 
+
+
+
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Integration WebSphere Message Broker 8.0 
+PRODUCT ALIAS/SYNONYM
+ WMB IIB
+
+ FIX README
+
+ABSTRACT
+ Readme file for IBM Financial Transaction Manager for z/OS Version 3.0.0.7 
+Product/Component Release: 3.0.0
+PTF number: UI47207 
+
+CONTENT
+Contents: 
+
+ * Download location 
+ * Prerequisites and co-requisites 
+ * What's new in FTM 3.0.0.7 
+ * Known issues 
+ * Installation information 
+ * Installing FTM v3.0.0.7 to create a new installation 
+ * To update an existing V3.0.0 runtime installation 
+ * Uninstalling if necessary 
+ * List of fixes 
+
+
+
+
+
+Download location 
+
+Download IBM(R) Financial Transaction Manager for z/OS Version 3.0.0.7 from the following location: 
+
+IBM Shopz [https://www14.software.ibm.com/webapp/ShopzSeries/ShopzSeries.jsp?action=orderPTFs&openv=z/OS&ptf=UI40706] 
+
+
+
+
+Prerequisites and co-requisites 
+
+Before downloading FTM v3.0.0.7, perform the following steps: 
+
+- Ensure that your system meets all of the system requirements: http://www.ibm.com/software/industry/financial-transaction-manager/requirements [http://www.ibm.com/software/industry/financial-transaction-manager/requirements] 
+This action prevents technical problems that might occur after the installation and configuration of the fix. 
+
+- Review the Flashes and open Authorized Problem Analysis Reports (APARs) on the Financial Transaction Manager product support Web site: https://support.podc.sl.edst.ibm.com/support/home/product/W823356Z48952D56/IBM_Financial_Transaction_Manager [https://support.podc.sl.edst.ibm.com/support/home/product/W823356Z48952D56/IBM_Financial_Transaction_Manager] 
+Open APARs describe defects that are not yet addressed in a fix, and they might contain workarounds that will impact your use of FTM v3.0.0.7. 
+
+- Read the "Known issues" section of this readme. 
+
+- You need to have a file system with 200MB of free space to contain the fix files. 
+Ensure that you have the free space required to install the fix. 
+
+- If you already have an FTM product installed and have obtained special fixes, contact IBM(R) support to determine whether you need an updated version of the fixes before you install FTM v3.0.0.7. 
+This helps to ensure that your system is in a consistent state and that no special fixes are lost. back to Contents 
+
+
+
+What's new in FTM 3.0.0.7  * Extended Resend Support Enhancements have been made to the resend capabilities of transactions / transmissions, especially in the context of optimization settings where the logging of some objects may be avoided. 
+ * Support for Devolved Timeout Alerts Enhancements have been made to the Outbound Transactions FSM to reduce the number of objects in a timed-out alert state. 
+ * Refactoring of the Outbound Transaction FSM The Outbound Transaction FSM diagram has been split into 3 smaller diagrams in the interest of legibility. These diagrams include the Outbound Transaction, Outbound Transaction(Timeout) & Outbound Transaction(Devolved). 
+ * Generation of Subflow and ESQL templates. Support has been added to the Model Tooling component to enable the generation of ESQL and Subflow files from an FTM model. 
+ * Finer support for control of rollback on an Inbound Mapper abort. Support has been added at the interface(Channel) level to control rollback in the event of an Inbound Mapper abort. 
+ * The Purge Utility has been enhanced.
+
+
+See the "Financial Transaction Manager -> Financial Transaction Manager overview -> What's new in FTM" section of the "FTM for z/OS v3.0.0 Knowledge Center" available at 
+IBM Financial Transaction Manager for z/OS V3.0.0 documentation [https://www.ibm.com/support/knowledgecenter/SSRH32_3.0.0/SSRH32_3.0.0welcome.html] 
+back to Contents 
+
+
+
+Known issues 
+Issue 1 Summary : 
+
+Customers using IBM WebSphere Transformation Extender(WTX) version 8.4.1.2 who use native schema and choice sequence iterations are unable to access iterations of a particular sequence group. 
+
+Resolution : 
+
+The fix for this issue (APAR PI31636) is available in WTX v8.4.1.3. 
+
+Issue 2 
+
+Summary : 
+
+Customers using IBM Integration Bus (IIB) version 9.0.0.x may experience the following BIP2930E error when deploying or restarting the broker. 
+
+RecoverableException BIP2930E: A function or procedure was called but the value supplied for the ''cAppVer'' parameter was of type ''BOOLEAN'' but the function/procedure expects value of type ''CHARACTER'' Functions and procedures require an exact matching between the data type of values supplied as parameters and the data type in its definition. 
+
+Resolution : 
+
+The fix for this issue (IIB APAR IT06286) is available in IIB Maintenance Level 9.0.0.4. 
+
+Issue 3 
+
+Summary : 
+
+Customers using IBM Integration Bus (IIB) version 9.0.0.3 may experience the following BIP2503E when executing customer flows if propagating from a node after exiting a FOR loop acting on a shared variable. 
+
+RecoverableException BIP2503E: Propagate with a SHARED variable lock held by FOR statement. 
+
+Resolution : 
+
+The fix for this issue (IIB APAR IT07974) is available in IIB Maintenance Level 9.0.0.4. 
+
+Issue 4 
+
+Summary : 
+
+Customers using IBM Integration Bus (IIB) version 9.0.0.5 may experience the following issue: 
+
+If a user has a REFERENCE variable declared at the module or schema level which points at either OutputRoot, OutputLocalEnvironment or OutputExceptionList and performs a PROPAGATE without specifying DELETE NONE in a compute node then it is not defined what the REFERENCE variable will be left pointing at. After the PROPAGATE the Output trees are deleted and the REFERENCE variables should be reset to point at the root of the newly created trees.The module and schema level reference variables are not being reset and are thus left to point at the original syntax element which they were pointing at which will now have been reset leading to unexpected results. 
+
+Resolution : 
+
+The fix for this issue (IIB APAR IT14426) is available in IIB Maintenance Level 9.0.0.6. 
+
+Issue 5 
+
+Summary : 
+
+Customers using any Broker level from v7.x may experience inconsistent validation results when using FTM Channel based validation and/or IIB in ESQL parser validation. 
+
+Resolution : 
+
+IIB APAR IT14075 has been raised for this issue. 
+
+Issue 6 
+
+Summary : 
+
+FTM SWIFT SR2016 WTX maps will not work with FTM SWIFT SR2015 WTX maps at a single broker instance together at the same time. 
+
+The reason is that IBM Transformation Extender has changed the JVCWrapper code with the new Financial Payments Pack for SWIFT 9.0.1 release and it is not compatible with the earlier Pack for SWIFT releases.
+Therefore using multiple Pack for SWIFT versions at the same time in a specific instance of a program is not supported. 
+
+Issue 8 
+
+Summary : 
+
+Debulking and Bulking Sample application : 
+
+If the FTM database timezone is set to UTC and the runtime (IIB/Broker) timezone it set to a different timezone then bulking will not occur(ref:55056). 
+
+
+
+
+
+
+
+Installation information 
+
+Before proceeding with the installation process, view the online version of this readme file to check if information has changed since the 
+readme file was downloaded: http://www.ibm.com/support/docview.wss?uid=swg22002334 [http://www.ibm.com/support/docview.wss?uid=swg22002334] 
+
+Use the normal SMP/E process to install this PTF. 
+
+Installing FTM v3.0.0.7 to create a new runtime installation 
+
+Follow the instructions in the "Financial Transaction Manager -> Installing" section of the "FTM for z/OS v3.0.0 Knowledge Center" available at 
+IBM Financial Transaction Manager for z/OS V3.0.0 documentation [https://www.ibm.com/support/knowledgecenter/SSRH32_3.0.0/SSRH32_3.0.0welcome.html] back to Contents To update an existing v3.0.0.x runtime installation 
+
+Follow the instructions in the "Financial Transaction Manager -> Planning -> Migration" section of the "FTM for z/OS v3.0.0 Knowledge Center" available at 
+IBM Financial Transaction Manager for z/OS V3.0.0 documentation [https://www.ibm.com/support/knowledgecenter/SSRH32_3.0.0/SSRH32_3.0.0welcome.html] back to Contents 
+
+
+
+Uninstalling if necessary 
+
+To rollback to the previous version of FTM: 
+Use the normal SMP/E process to revert to a previous version. 
+
+Database: 
+
+Restore the backup taken during the Database migration step. 
+
+Application Migration: 
+
+Revert to the WebSphere Message Broker Toolkit workspace taken during the installation steps. 
+
+Re-deploy the application bar files. 
+
+OAC Migration: 
+
+Re-deploy the OAC ear from the previous version. 
+
+RSA Model Tooling: 
+
+Use Installation manager to re-install the previous version of the 'FTM Model Tools'. back to Contents 
+
+
+
+List of fixes 
+
+Fixes included in FTM for z/OS v3.0.0.7 
+http://www.ibm.com/support/docview.wss?uid=swg21700249 [http://www.ibm.com/support/docview.wss?uid=swg21700249] back to Contents
+
+ TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ You are developing an application solution with WebSphere Message Broker (WMB) or IBM Integration Bus (IIB) and are having problems with the Global Cache feature. 
+
+This MustGather document explains how to troubleshoot this problem by yourself, how to generate diagnostic data when the problem is happening, how to collect the available data from your system, and how to share that data with IBM support. 
+
+ENVIRONMENT
+These instructions are for WebSphere Message Broker or IBM Integration Bus on AIX, HP-UX, Linux, and Solaris systems.
+Return to the WMB / IIB MustGather index [http://www-01.ibm.com/support/docview.wss?uid=swg21209857] for other systems.
+
+RESOLVING THE PROBLEM
+
+
+
+STEP 1: SELF-GUIDED TROUBLESHOOTING
+
+ 1. Understand the problem that is occurring.  * Consider using the Test Client in trace and debug mode [http://www.ibm.com/support/knowledgecenter/SSKM8N_8.0.0/com.ibm.etools.mft.doc/af52260_.htm].
+     * A user level trace [http://www-01.ibm.com/support/docview.wss?rs=849&uid=swg21177321#1] is intended to assist users with understanding how their ESQL is processed.
+       It will also show a high level view of the message flow behavior.
+     * The product documentation contains several suggestions for Monitoring the Global Cache [http://www.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/bn23786_.htm].
+    
+    
+ 2. 
+ 3. Locate the errors.  * Global Cache interactions are logged in the Global Cache Activity Log [http://www.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/bj23784_.htm].
+     * Informational messages and unhandled exceptions are written to the IIB Syslog [http://www.ibm.com/support/knowledgecenter/SSKM8N_8.0.0/com.ibm.etools.mft.doc/an04230_.htm]. This will also contain a number of BIP71** messages relating to startup/connection of cache components, and whether any of them have failed.
+     * Some messages may be written to the 'stderr' and 'stdout' files [http://www.ibm.com/support/knowledgecenter/SSKM8N_8.0.0/com.ibm.etools.mft.doc/au14165_.htm], located under the Broker's (Integration Node's) workpath.
+    
+    
+ 4. 
+ 5. Check for known issues and solutions.  * General information regarding the Global Cache [http://www.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/bc23789_.htm] is available in the product documentation, as well as instructions on how to configure the cache [http://www.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/bn23780_.htm] via the provided tooling.
+     * Review how to access the Global Cache from a JavaCompute node [http://www.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/bc23770_.htm].
+     * The IIB development and support teams regularly update the IIB DeveloperWorks Blog with Global Cache solutions [https://developer.ibm.com/integration/blog/].
+     * Your problem may have been discussed on the IIB dWAnswers forum [https://developer.ibm.com/answers/?community=iib].
+     * 
+     * 
+     * WebSphere Message Broker support site
+    
+    
+
+
+
+STEP 2: COLLECT DATA
+
+ 1.  mqsidc
+     See: mqsidc usage instructions [http://www.ibm.com/support/knowledgecenter/SSKM8N_8.0.0/com.ibm.etools.mft.doc/bu46012_.htm]
+      * When running the tool, select the option for 'Broker Collector', when prompted.
+     
+     
+ 2.  
+ 3.  
+ 4.  Global Cache details
+     Export a current view of your Global Cache with these commands.
+     See: mqsicacheadmin command [http://www.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/bn23783_.htm]  * mqsicacheadmin <broker> -c listHosts
+      * mqsicacheadmin <broker> -c showMapSizes
+      * mqsicacheadmin <broker> -c showPlacement
+      * mqsireportproperties <broker> -b cachemanager -o CacheManager -r
+      * mqsireportproperties <broker> -e <EG> -o ComIbmCacheManager -r
+     
+     
+ 5.  
+ 6.  
+ 7.  Traces
+     If the problem occurs during a runtime test or with the Toolkit test facility,
+     an Execution Group service level trace [http://www-01.ibm.com/support/docview.wss?rs=849&uid=swg21177321#2] can be used to gain a better understanding of the problem.
+     
+     Note: For issues with Global Cache, broker service trace contains WXS trace. However, you may sometimes be advised to set a specific WXS trace string. Moreover, for startup issues, a WXS trace string must be specified, as well as enabling service trace.  * For startup issues, run this command prior to tracing:
+        mqsichangeproperties <broker> -e <EG> -o ComIbmCacheManager -n overrideTraceSpec -v ObjectGrid*=fine=enabled
+      * To capture all information (very verbose), run this command prior to tracing:
+        mqsichangeproperties <broker> -e <EG> -o ComIbmCacheManager -n overrideTraceSpec -v ObjectGrid*=all=enabled
+     
+     
+ 8.  
+ 9.  
+ 10. Project Interchange files for the problematic message flow
+      * You can export your Message Flow and Java project(s) into an archive file for easy transmission to IBM Support.
+        See: Exporting your message flow projects from the Toolkit [http://www-01.ibm.com/support/docview.wss?uid=swg21418121] 
+     
+     
+ 11. 
+ 12. 
+
+
+
+ATTENTION: A good problem description is one of the most important tools IBM needs to analyze your data!
+When sending data to IBM, be sure to update your PMR or send a note with the following information:
+
+ *  Tell us what errors you saw, where you saw them, and what time they happened Let us know if you made any changes to WebSphere Message Broker or the system before the problem Share any other observations which you think will help us to better understand the problem 
+
+
+
+STEP 3: SUBMIT DATA TO IBM
+
+ * Use IBM Service Request [http://www.ibm.com/support/servicerequest/] to open or view a problem record with IBM.
+ * Send your data to IBM [http://www.ibm.com/support/docview.wss?uid=swg21392217] for further analysis.
+
+
+
+
+Please see the IBM Software Support Handbook [http://www14.software.ibm.com/webapp/set2/sas/f/handbook/home.html] for more information on working with IBM support.
+
+
+
+Back to top
+
+
+
+PRODUCT ALIAS/SYNONYM
+ IIB WMB WXS GC
+
+STEwebcastDocument; lste_webcast; Tech Exchange; STEwebcast; openmic call; open microphone call; discussion; conference call; customer call; Citrix; submit; ask the experts; discuss; open mic; questions; answers; questions and answers; q&a; replay; recording; webcast; FAQ; best practice; transcript; IBM Lotus Notes on Citrix environments WEBCAST
+
+ABSTRACT
+ IBM hosted an Open Mic Webcast with Lotus Development and Support Engineers on 28 September 2011. The topic was "IBM Lotus Notes in Citrix XenApp environments." Check back for the Q&A transcript. 
+
+CONTENT
+ 
+
+For more information about our Open Mic webcasts, visit the IBM Collaboration Solutions Support Open Mics [http://www.ibm.com/software/lotus/support/lotus-open-mics/] page.
+
+
+
+Presentation & Audio Recording 
+Presentation 
+[/support/docview.wss?uid=swg27022065&aid=2]OpenMic_NotesCitrix_09_28_2011.pdf [/support/docview.wss?uid=swg27022065&aid=1] 
+
+
+Audio recording 
+Lotus_Notes_on_Citrix_XenApp_OpenMic_Sept282011.mp3 [ftp://public.dhe.ibm.com/software/lotus/info/notes/Lotus_Notes_on_Citrix_XenApp_OpenMic_Sept282011.mp3] 
+
+
+
+Q&A 
+Q. Since ID Vault is not supported in Citrix environments until Notes 8.5.3, does that mean it’s known to not work in prior versions? 
+A. The statement about support of 8.5.3 just implies that we tested it formally in 8.5.3 and that no testing has been done on previous releases. It doesn’t mean that if used prior to 8.5.3 you’ll find any issues or that there are functional issues with it. 
+
+Q. I’m planning to upgrade a Notes installation on a Presentation Server 4.5 from Notes 7.0.2 to 8.5.2 Fix Pack 1. Any advice or pitfalls or best practices we should be aware of prior to doing that? Is an upgrade preferable or a clean install? 
+A . With 7.0.2 you should have had the Single User Install because we didn’t support multi-user until 8.5.1, so I would recommend uninstalling Notes 7.x and then doing an install of Notes 8.5.1 or 8.5.2. Then, any subsequent upgrades you could just do an in-place upgrade without backing out the previous build. 
+
+Q.Intermittently, users are not able to log in and we receive an error message that “the Administration program could not be used while the Domino server is running”. 
+A. I’ve found that if users completely terminate their ICA session that will leave Notes running in their session. And when the user tries to launch Notes again the error will occur. 
+
+If you’re publishing it as an application, advise users to do a File > Exit to cleanly close the ICA session and to avoid leaving ghost sessions on the XenApp server. You may also want to check with Citrix to see if they have suggestions on handling cases where ICA sessions are terminated but the processes are still running. 
+
+Q. Regarding the recommendation to leverage file server roaming capability where possible, is Domino roaming preferred for that versus Domino file server roaming? For example we want to implement using Domino server because we think it’s easier and we’ve already got a connection established to the mail server to roam to that server, but in the presentation the recommendation was to leverage file server roaming. 
+A. You can use either one. The presentation focused on file server roaming because you can implement it using a policy and you don’t need to have a Domino application installed on that server in order to set it up as a roaming server. From the client side it’s still the same functionality for the most part. For example, some customers don’t want to have that application running on that remote server. 
+
+Q.Regarding Notes Shared Login not being supported for Citrix environments, will it work but it just not supported? 
+A. Not reliably. It may appear to work but you cannot rely on it working. Note that the technology we’re looking at for supporting Shared Login in the future not only will proivde support in the Citrix environment but also provide support in Mac and Linux as well. So we’ll have a much more comprehensive solution going forward. 
+We’re actively working on that solution. At Lotusphere 2012 you’ll hear a lot more on that solution and its potential availability. 
+
+Q. Are there recommendations on how to easily move to a multi-user installation from a single-user installation of Notes 8.5.1 Fix Pack 2 in a XenApp 5.0 environmen? 
+A. Run the Multi-user Migration Assistant tool, which is available in the Deployment Toolkit with 8.5.3. 
+
+Q. I read in the forum that the Admin client and the Designer client are not supported on Citrix. Is that correct? 
+A. Correct, neither the Domino Administrator client nor the Domino Designer clients are supported on Citrix. 
+
+
+
+ORIGINAL PUBLICATION DATE
+ 2011/7/1
+
+WMB IIB SECURITY BULLETIN
+
+SUMMARY
+ WebSphere Message Broker and IBM Integration Bus; web user interface error page returns detailed error information. 
+
+VULNERABILITY DETAILS
+
+CVE-ID: CVE-2014-4819
+CVSS Base Score: 4
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/95456 [https://exchange.xforce.ibmcloud.com/vulnerabilities/95456] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector: (AV:N/AC:L/Au:S/C:P/I:N/A:N)
+
+AFFECTED PRODUCTS AND VERSIONS
+ WebSphere Message Broker V8.0 
+
+ IBM Integration Bus V9.0 
+
+REMEDIATION/FIXES
+Apply APAR IT03097
+
+For IBM Integration Bus V9.0, the APAR is targeted to be available in fix pack 9.0.0.3
+For WebSphere Message Broker V8.0, the APAR is targeted to be available in fix pack 8.0.0.6
+
+Prior to fix pack availability the APAR can be obtained on request from IBM Support.
+
+WORKAROUNDS AND MITIGATIONS
+None known
+
+GET NOTIFIED ABOUT FUTURE SECURITY BULLETINS
+ Subscribe to My Notifications [ http://www-01.ibm.com/software/support/einfo.html] to be notified of important product support alerts like this. 
+
+IMPORTANT NOTE
+ IBM strongly suggests that all System z customers be subscribed to the System z Security Portal to receive the latest critical System z security and integrity service. If you are not subscribed, see the instructions on the System z Security web site [http://www.ibm.com/systems/z/solutions/security_subintegrity.html]. Security and integrity APARs and associated fixes will be posted to this portal. IBM suggests reviewing the CVSS scores and applying all security or integrity fixes as soon as possible to minimize any potential risk. 
+
+REFERENCES
+Complete CVSS v2 Guide [http://www.first.org/cvss/v2/guide] 
+On-line Calculator v2 [http://nvd.nist.gov/CVSS-v2-Calculator] 
+
+RELATED INFORMATION
+IBM Secure Engineering Web Portal [http://www.ibm.com/security/secure-engineering/bulletins.html] 
+IBM Product Security Incident Response Blog [http://www.ibm.com/blogs/psirt] 
+
+ACKNOWLEDGEMENT
+None 
+
+CHANGE HISTORY
+ 10-September- 2014 - Original version Published 
+
+*The CVSS Environment Score is customer environment specific and will ultimately impact the Overall CVSS Score. Customers can evaluate the impact of this vulnerability in their environments by accessing the links in the Reference section of this Security Bulletin. 
+
+DISCLAIMER
+According to the Forum of Incident Response and Security Teams (FIRST), the Common Vulnerability Scoring System (CVSS) is an "industry open standard designed to convey vulnerability severity and help to determine urgency and priority of response." IBM PROVIDES THE CVSS SCORES "AS IS" WITHOUT WARRANTY OF ANY KIND, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. CUSTOMERS ARE RESPONSIBLE FOR ASSESSING THE IMPACT OF ANY ACTUAL OR POTENTIAL SECURITY VULNERABILITY. 
+
+RELATED INFORMATION
+ A Japanese translation is available [http://www.ibm.com/support/docview.wss?uid=swg21684383]
+
+
+
+
+
+
+
+Cross reference information Segment Product Component Platform Version Edition Business Integration IBM Integration Bus Web User Interface AIX, HP-UX, Linux, Solaris, Windows 9.0 
+PRODUCT ALIAS/SYNONYM
+ WMB IIB
